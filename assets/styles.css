@@ -173,6 +173,44 @@ code {
   color: #fff;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.download-hub-bar {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.download-hub-text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.download-hub-text span {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.download-hub-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .icon-btn {
   border: 1px solid var(--border-col);
   background: var(--bg-soft);

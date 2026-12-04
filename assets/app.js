@@ -72,7 +72,8 @@
             <p class="book-desc">${b.description}</p>
             <div class="book-actions">
               <button class="btn btn-primary btn-sm" data-open-book="${b.id}">📖 Leer en Atril</button>
-              <a class="btn btn-sm" href="${b.pdf}" target="_blank" rel="noopener">⬇️ PDF</a>
+              <a class="btn btn-secondary btn-sm" href="${b.pdf}" download title="Guardar archivo PDF en tu dispositivo">⬇️ Descargar PDF</a>
+              <a class="btn btn-sm" href="${b.pdf}" target="_blank" rel="noopener" title="Abrir PDF en pestaña nueva">↗ Ver PDF</a>
               ${b.pieceCategory ? `<button class="btn btn-ghost btn-sm" data-filter-cat="${b.pieceCategory}">🎧 Audios</button>` : ''}
             </div>
           </div>
@@ -110,6 +111,7 @@
     state.activeBookId = book.id;
 
     el('readerDownloadPdf').href = book.pdf;
+    if (el('readerOpenPdf')) el('readerOpenPdf').href = book.pdf;
     el('totPageNum').textContent = book.pages.length;
 
     const thumbs = el('readerThumbs');
@@ -136,6 +138,7 @@
               <button class="mini-btn" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.label}</button>
             `).join('')}
             <button class="mini-btn" data-modal-slug="${p.slug}" title="Ver partitura individual">🎼</button>
+            <a class="mini-btn" href="${p.scorePdf}" download title="Descargar partitura PDF">PDF</a>
             <a class="mini-btn" href="${p.mscz}" download title="Descargar MuseScore 4 (.mscz)">.mscz</a>
           </div>
         </div>
@@ -236,8 +239,8 @@
             `).join('')}
           </div>
           <div class="piece-downloads">
+            <a class="dl-chip" href="${piece.scorePdf}" download>⬇️ Partitura PDF</a>
             <a class="dl-chip" href="${piece.mscz}" download>🎼 MuseScore 4 (.mscz)</a>
-            <a class="dl-chip" href="${piece.scorePdf}" target="_blank" rel="noopener">📄 Partitura PDF</a>
             <a class="dl-chip" href="${piece.musicxml}" download>🧾 MusicXML</a>
             <a class="dl-chip" href="${piece.ly}" download>🌿 LilyPond (.ly)</a>
           </div>
@@ -289,8 +292,8 @@
             <button class="mini-btn" data-modal-slug="${p.slug}">🎼 Ver Partitura</button>
           </div>
           <div class="piece-downloads">
+            <a class="dl-chip" href="${p.scorePdf}" download>⬇️ PDF</a>
             <a class="dl-chip" href="${p.mscz}" download>🎼 .mscz</a>
-            <a class="dl-chip" href="${p.scorePdf}" target="_blank" rel="noopener">📄 PDF</a>
             <a class="dl-chip" href="${p.musicxml}" download>🧾 XML</a>
             <a class="dl-chip" href="${p.ly}" download>🌿 .ly</a>
           </div>
@@ -311,9 +314,10 @@
           <span class="badge ${pl.group === 'Moderna' ? 'badge-primary' : 'badge-green'}">${pl.tag}</span>
           <h3 style="font-size:18px; margin:6px 0 4px 0;">${pl.title}</h3>
           <p class="muted-small" style="margin-bottom:10px;">${pl.description}</p>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" data-modal-img="${pl.img}" data-modal-title="${pl.title}" data-modal-pdf="${pl.pdf}">🔍 Ampliar Lámina</button>
-            <a class="btn btn-sm" href="${pl.pdf}" target="_blank" rel="noopener">⬇️ PDF Vectorial</a>
+            <a class="btn btn-secondary btn-sm" href="${pl.pdf}" download>⬇️ Descargar PDF</a>
+            <a class="btn btn-sm" href="${pl.pdf}" target="_blank" rel="noopener">↗ Ver PDF</a>
           </div>
         </div>
       </article>
@@ -331,8 +335,8 @@
       ${p.speeds.map((sp, sIdx) => `
         <button class="btn btn-sm btn-ghost" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.icon} ${sp.label} (${sp.bpm})</button>
       `).join('')}
+      <a class="btn btn-sm btn-secondary" href="${p.scorePdf}" download>⬇️ Descargar PDF</a>
       <a class="btn btn-sm btn-primary" href="${p.mscz}" download>⬇️ .mscz</a>
-      <a class="btn btn-sm" href="${p.scorePdf}" target="_blank" rel="noopener">⬇️ PDF</a>
     `;
     el('scoreModal').hidden = false;
   }
@@ -342,7 +346,7 @@
     el('modalTitle').textContent = title;
     el('modalImg').src = imgSrc;
     el('modalActions').innerHTML = pdfUrl
-      ? `<a class="btn btn-sm btn-primary" href="${pdfUrl}" target="_blank" rel="noopener">⬇️ Descargar PDF Vectorial</a>`
+      ? `<a class="btn btn-sm btn-secondary" href="${pdfUrl}" download>⬇️ Descargar PDF Vectorial</a>`
       : '';
     el('scoreModal').hidden = false;
   }
@@ -385,6 +389,7 @@
     el('dockSub').textContent = `${sp.icon} Modo ${sp.label} (${sp.bpm} BPM) · Compás ${piece.timeSig}`;
     el('dockViewScoreBtn').hidden = false;
     el('dockDownloadMp3').href = sp.url;
+    if (el('dockDownloadPdf')) el('dockDownloadPdf').href = piece.scorePdf;
     el('dockDownloadMscz').href = piece.mscz;
 
     const pillsBox = el('dockSpeedPills');
