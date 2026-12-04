@@ -1,6 +1,6 @@
 # 𝄞 Escuela Moderna de Bandola Llanera — Portal Digital Interactivo
 
-Portal web completo de acceso libre desde cualquier computador, tableta o teléfono con **todos los volúmenes en PDF, las 12 Nuevas Técnicas explicadas en detalle comparado, los 12 Estudios de Concierto (`Opus 1` y `Opus 2`), `193` partituras (`Sol 8vb + TAB`), `193` archivos editables de MuseScore 4 (`.mscz`), fuentes `LilyPond / MusicXML` y `419` pistas MP3 de estudio**.
+Portal web completo de acceso libre desde cualquier computador, tableta o teléfono con **todos los volúmenes en PDF, las 12 Nuevas Técnicas explicadas en detalle comparado, los 12 Estudios de Concierto (`Opus 1` y `Opus 2`), `193` partituras (`Sol 8vb + TAB`), `193` archivos editables de MuseScore 4 (`.mscz`), fuentes `LilyPond / MusicXML` y `425` pistas MP3 de estudio**.
 
 ## 🌐 Acceso Directo a la Plataforma Web (Modo Atril + Reproductor en 3 Velocidades)
 

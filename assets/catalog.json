@@ -3,7 +3,7 @@
     "totalBooks": 19,
     "totalPlates": 15,
     "totalPieces": 193,
-    "totalMp3Files": 419
+    "totalMp3Files": 425
   },
   "shelves": [
     {
@@ -1370,15 +1370,15 @@
     {
       "slug": "L1_Lecc_01_Cuatro_Cuerdas_Apoyado",
       "badge": "1",
-      "title": "Lección 1 — Las Cuatro Cuerdas al Aire en Golpe Apoyado (Método Llobet-Sagreras)",
-      "shortTitle": "Las Cuatro Cuerdas al Aire en Golpe Apoyado (Método Llobet-Sagreras)",
+      "title": "Lección 1 — El Golpe Libre Hacia Abajo (∏) en las 4 Cuerdas",
+      "shortTitle": "El Golpe Libre Hacia Abajo (∏) en las 4 Cuerdas",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 66,
-      "bars": 4,
+      "bpm": 62,
+      "bars": 8,
       "scorePdf": "files/partituras_pdf/L1_Lecc_01_Cuatro_Cuerdas_Apoyado_score.pdf",
       "mscz": "files/musescore/L1_Lecc_01_Cuatro_Cuerdas_Apoyado.mscz",
       "musicxml": "files/fuentes/L1_Lecc_01_Cuatro_Cuerdas_Apoyado.musicxml",
@@ -1387,22 +1387,22 @@
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 52,
-          "url": "files/audios_mp3/L1_Lecc_01_Cuatro_Cuerdas_Apoyado_lento_52bpm.mp3",
+          "bpm": 50,
+          "url": "files/audios_mp3/L1_Lecc_01_Cuatro_Cuerdas_Apoyado_lento_50bpm.mp3",
           "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 64,
-          "url": "files/audios_mp3/L1_Lecc_01_Cuatro_Cuerdas_Apoyado_medio_64bpm.mp3",
+          "bpm": 62,
+          "url": "files/audios_mp3/L1_Lecc_01_Cuatro_Cuerdas_Apoyado_medio_62bpm.mp3",
           "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 76,
-          "url": "files/audios_mp3/L1_Lecc_01_Cuatro_Cuerdas_Apoyado_objetivo_76bpm.mp3",
+          "bpm": 74,
+          "url": "files/audios_mp3/L1_Lecc_01_Cuatro_Cuerdas_Apoyado_objetivo_74bpm.mp3",
           "baseRate": 1.0
         }
       ],
@@ -1411,15 +1411,15 @@
     {
       "slug": "L1_Lecc_02_Viajes_de_Antebrazo",
       "badge": "2",
-      "title": "Lección 2 — Viajes del Antebrazo entre Cuerdas Lejanas y Vecinas",
-      "shortTitle": "Viajes del Antebrazo entre Cuerdas Lejanas y Vecinas",
+      "title": "Lección 2 — El Péndulo (∏ ∨) Sobre una Misma Cuerda",
+      "shortTitle": "El Péndulo (∏ ∨) Sobre una Misma Cuerda",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 70,
-      "bars": 4,
+      "bpm": 64,
+      "bars": 8,
       "scorePdf": "files/partituras_pdf/L1_Lecc_02_Viajes_de_Antebrazo_score.pdf",
       "mscz": "files/musescore/L1_Lecc_02_Viajes_de_Antebrazo.mscz",
       "musicxml": "files/fuentes/L1_Lecc_02_Viajes_de_Antebrazo.musicxml",
@@ -1429,21 +1429,21 @@
           "label": "Lento",
           "icon": "🐢",
           "bpm": 52,
-          "url": "files/audios_mp3/L1_Lecc_02_Viajes_de_Antebrazo_objetivo_70bpm.mp3",
-          "baseRate": 0.75
+          "url": "files/audios_mp3/L1_Lecc_02_Viajes_de_Antebrazo_lento_52bpm.mp3",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 62,
-          "url": "files/audios_mp3/L1_Lecc_02_Viajes_de_Antebrazo_objetivo_70bpm.mp3",
-          "baseRate": 0.88
+          "bpm": 64,
+          "url": "files/audios_mp3/L1_Lecc_02_Viajes_de_Antebrazo_medio_64bpm.mp3",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 70,
-          "url": "files/audios_mp3/L1_Lecc_02_Viajes_de_Antebrazo_objetivo_70bpm.mp3",
+          "bpm": 76,
+          "url": "files/audios_mp3/L1_Lecc_02_Viajes_de_Antebrazo_objetivo_76bpm.mp3",
           "baseRate": 1.0
         }
       ],
@@ -1452,15 +1452,15 @@
     {
       "slug": "L1_Lecc_03_Susurro_y_Press_Alternado",
       "badge": "3",
-      "title": "Lección 3 — El Susurro Superficial (40°) y Primer Alternado",
-      "shortTitle": "El Susurro Superficial (40°) y Primer Alternado",
+      "title": "Lección 3 — El Golpe Apoyado (∏ ap.) en Bordones vs. Libre en 1ª",
+      "shortTitle": "El Golpe Apoyado (∏ ap.) en Bordones vs. Libre en 1ª",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 76,
-      "bars": 4,
+      "bpm": 62,
+      "bars": 8,
       "scorePdf": "files/partituras_pdf/L1_Lecc_03_Susurro_y_Press_Alternado_score.pdf",
       "mscz": "files/musescore/L1_Lecc_03_Susurro_y_Press_Alternado.mscz",
       "musicxml": "files/fuentes/L1_Lecc_03_Susurro_y_Press_Alternado.musicxml",
@@ -1469,22 +1469,22 @@
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 57,
-          "url": "files/audios_mp3/L1_Lecc_03_Susurro_y_Press_Alternado_objetivo_76bpm.mp3",
-          "baseRate": 0.75
+          "bpm": 50,
+          "url": "files/audios_mp3/L1_Lecc_03_Susurro_y_Press_Alternado_lento_50bpm.mp3",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 67,
-          "url": "files/audios_mp3/L1_Lecc_03_Susurro_y_Press_Alternado_objetivo_76bpm.mp3",
-          "baseRate": 0.88
+          "bpm": 62,
+          "url": "files/audios_mp3/L1_Lecc_03_Susurro_y_Press_Alternado_medio_62bpm.mp3",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 76,
-          "url": "files/audios_mp3/L1_Lecc_03_Susurro_y_Press_Alternado_objetivo_76bpm.mp3",
+          "bpm": 74,
+          "url": "files/audios_mp3/L1_Lecc_03_Susurro_y_Press_Alternado_objetivo_74bpm.mp3",
           "baseRate": 1.0
         }
       ],
@@ -1493,14 +1493,14 @@
     {
       "slug": "L1_Lecc_04_Igualacion_Arrancando_Arriba",
       "badge": "4",
-      "title": "Lección 4 — Igualación de Sonido Iniciando Hacia Arriba (∨ ∏)",
-      "shortTitle": "Igualación de Sonido Iniciando Hacia Arriba (∨ ∏)",
+      "title": "Lección 4 — Alternado en Corcheas (∏ ∨) e Inversión (∨ ∏)",
+      "shortTitle": "Alternado en Corcheas (∏ ∨) e Inversión (∨ ∏)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 74,
+      "bpm": 68,
       "bars": 4,
       "scorePdf": "files/partituras_pdf/L1_Lecc_04_Igualacion_Arrancando_Arriba_score.pdf",
       "mscz": "files/musescore/L1_Lecc_04_Igualacion_Arrancando_Arriba.mscz",
@@ -1510,22 +1510,22 @@
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 58,
-          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_lento_58bpm.mp3",
+          "bpm": 56,
+          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_lento_56bpm.mp3",
           "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 72,
-          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_medio_72bpm.mp3",
+          "bpm": 68,
+          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_medio_68bpm.mp3",
           "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 86,
-          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_objetivo_86bpm.mp3",
+          "bpm": 82,
+          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_objetivo_82bpm.mp3",
           "baseRate": 1.0
         }
       ],
@@ -1534,14 +1534,14 @@
     {
       "slug": "L1_Lecc_05_Cruces_Externos_e_Internos",
       "badge": "5",
-      "title": "Lección 5 — Cruces Externos vs. Internos en Cuerdas Abiertas",
-      "shortTitle": "Cruces Externos vs. Internos en Cuerdas Abiertas",
+      "title": "Lección 5 — Saltos en Negras y Cruces entre Cuerdas Vecinas",
+      "shortTitle": "Saltos en Negras y Cruces entre Cuerdas Vecinas",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 76,
+      "bpm": 68,
       "bars": 4,
       "scorePdf": "files/partituras_pdf/L1_Lecc_05_Cruces_Externos_e_Internos_score.pdf",
       "mscz": "files/musescore/L1_Lecc_05_Cruces_Externos_e_Internos.mscz",
@@ -1551,22 +1551,22 @@
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 57,
-          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_objetivo_76bpm.mp3",
-          "baseRate": 0.75
+          "bpm": 56,
+          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_lento_56bpm.mp3",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 67,
-          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_objetivo_76bpm.mp3",
-          "baseRate": 0.88
+          "bpm": 68,
+          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_medio_68bpm.mp3",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 76,
-          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_objetivo_76bpm.mp3",
+          "bpm": 80,
+          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_objetivo_80bpm.mp3",
           "baseRate": 1.0
         }
       ],
@@ -1582,7 +1582,7 @@
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "3/4",
-      "bpm": 82,
+      "bpm": 76,
       "bars": 8,
       "scorePdf": "files/partituras_pdf/L1_Lecc_06_Preludio_Brisa_del_Meta_score.pdf",
       "mscz": "files/musescore/L1_Lecc_06_Preludio_Brisa_del_Meta.mscz",

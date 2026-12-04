@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 74
+        \tempo 4 = 68
         \key d \major
         \time 4/4
-        d8\downbow^\markup { \sans \bold \small "Normal (∏ ∨)" } d8\upbow d8\downbow d8\upbow a8\downbow a8\upbow a8\downbow a8\upbow | d8\upbow^\markup { \sans \bold \small "Inverso (∨ ∏)" } d8\downbow d8\upbow d8\downbow a8\upbow a8\downbow a8\upbow a8\downbow | e'8\upbow^\markup { \sans \bold \small "En prima (∨ ∏)" } e'8\downbow e'8\upbow e'8\downbow a8\upbow a8\downbow a8\upbow a8\downbow | d4\downbow^\markup { \sans \bold \small "Simetría 1=1" } d4\upbow a4\downbow d4\downbow^\markup { \tiny \italic "ap." } | \bar "|."
+        a,8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" }^\markup { \sans \bold \small "4ª y 3ª (∏ ∨)" } a,8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a,8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a,8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } d8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } | a8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" }^\markup { \sans \bold \small "2ª y 1ª" } a8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } e'8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e'8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e'8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e'8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } | d8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" }^\markup { \sans \bold \small "Inverso (∨ ∏)" } d8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } a8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a8\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a8\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } | d4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" }^\markup { \sans \bold \small "Cierre" } d4\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } a4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } d4\downbow^\markup { \tiny \italic "ap." }_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -33,7 +33,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \time 4/4
-        <d\3>8 <d\3>8 <d\3>8 <d\3>8 <a\2>8 <a\2>8 <a\2>8 <a\2>8 | <d\3>8 <d\3>8 <d\3>8 <d\3>8 <a\2>8 <a\2>8 <a\2>8 <a\2>8 | <e'\1>8 <e'\1>8 <e'\1>8 <e'\1>8 <a\2>8 <a\2>8 <a\2>8 <a\2>8 | <d\3>4 <d\3>4 <a\2>4 <d\3>4 | \bar "|."
+        <a,\4>8 <a,\4>8 <a,\4>8 <a,\4>8 <d\3>8 <d\3>8 <d\3>8 <d\3>8 | <a\2>8 <a\2>8 <a\2>8 <a\2>8 <e'\1>8 <e'\1>8 <e'\1>8 <e'\1>8 | <d\3>8 <d\3>8 <d\3>8 <d\3>8 <a\2>8 <a\2>8 <a\2>8 <a\2>8 | <d\3>4 <d\3>4 <a\2>4 <d\3>4 | \bar "|."
       }
     >>
     
