@@ -1,0 +1,47 @@
+\version "2.24.4"
+#(set-global-staff-size 17.6)
+
+\paper {
+  paper-width = 175\mm
+  left-margin = 0\mm
+  right-margin = 8\mm
+  indent = 12\mm
+  short-indent = 5\mm
+  tagline = ##f
+}
+
+bandolaTuning = \stringTuning <a, d a e'>
+
+\score {
+  <<
+    \new StaffGroup \with {
+      instrumentName = \markup { \bold \normalsize "33" }
+      shortInstrumentName = \markup { \bold \tiny "Bdla." }
+    } <<
+      \new Staff \with {
+        midiInstrument = "acoustic guitar (nylon)"
+      } {
+        \clef "treble_8"
+        \tempo 4. = 60
+        \key d \major
+        \time 6/8
+        b8-4\downbow^\markup { \circle \tiny \bold "3" }^\markup { \sans \bold \small "D (3ª pisada + 2ª aire + 1ª aire)" } a8_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } a8-2\downbow^\markup { \circle \tiny \bold "3" } a8_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } | d8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G/D" } fis'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } e'8-2\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } d'8-1_\markup { \italic \bold "m↑" } | g8-1\downbow^\markup { \circle \tiny \bold "3" }^\markup { \sans \bold \small "Em7 → A7" } a8_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } a,8\downbow^\markup { \tiny \italic "ap." } cis'8-1_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } e'8-3\downbow^\markup { \circle \tiny \bold "2" } fis'8-1_\markup { \italic \bold "a↑" } <d e' fis'>4._\markup { \halign #0.55 \tiny \italic \bold "P+m+a" } | \bar "|."
+      }
+      \new TabStaff \with {
+        stringTunings = #bandolaTuning
+        tablatureFormat = #fret-number-tablature-format
+        midiInstrument = "acoustic guitar (nylon)"
+      } {
+        \time 6/8
+        <b\3>8 <a\2>8 <e'\1>8 <a\3>8 <a\2>8 <e'\1>8 | <d\4>8 <fis'\2>8 <e'\1>8 <e'\2>8 <e'\1>8 <d'\2>8 | <g\3>8 <a\2>8 <e'\1>8 <a,\4>8 <cis'\2>8 <e'\1>8 | <d\3>8 <e'\2>8 <fis'\1>8 <d\3 e'\2 fis'\1>4. | \bar "|."
+      }
+    >>
+    
+  >>
+  \layout {
+    \context {
+      \TabStaff
+      \revert TimeSignature.stencil
+    }
+  }
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escuela Moderna de Bandola Llanera — Tratado, Libros, Partituras y Audios</title>
+  <meta name="description" content="Portal digital interactivo del Gran Método y Escuela Moderna de Bandola Llanera: 18 volúmenes PDF, Tratado de las 12 Nuevas Técnicas, 12 Estudios de Concierto, 193 partituras Sol 8vb + TAB, archivos MuseScore 4 (.mscz) y más de 400 pistas MP3." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Ir al inicio">
+        <div class="brand-emblem">𝄞</div>
+        <div class="brand-text">
+          <span class="brand-kicker">Conservatorio Digital · Sol 8vb + TAB</span>
+          <h1 class="brand-title">Escuela Moderna de Bandola Llanera</h1>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Secciones principales">
+        <button class="nav-btn active" data-view="home">🏛️ Biblioteca <span class="nav-pill" id="countBooks">18</span></button>
+        <button class="nav-btn" data-view="reader">📖 Lector en Atril</button>
+        <button class="nav-btn" data-view="techniques">🔬 12 Nuevas Técnicas</button>
+        <button class="nav-btn" data-view="studio">🎵 Partituras y Audios <span class="nav-pill" id="countPieces">193</span></button>
+        <button class="nav-btn" data-view="plates">📐 Atlas Visuales <span class="nav-pill" id="countPlates">14</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="Alternar Modo Papel / Modo Escenario Nocturno">🌙 Escenario</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- ==================== VIEW 1: HOME / BIBLIOTECA ==================== -->
+    <section class="view active" id="view-home">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-eyebrow">Serie Moderna (Estilo Julio S. Sagreras &amp; William Leavitt) + Edición Clásica Aguado</span>
+          <h2 class="hero-heading">Todo el Método, las 12 Innovaciones Técnicas, Partituras Editables y Audios en un Solo Atril Digital</h2>
+          <p class="hero-lead">
+            Diseñado para lectores de partitura (<code>Sol 8vb + TAB</code> de 4 órdenes: <code>4ª La2 · 3ª Re3 · 2ª La3 · 1ª Mi4</code>).
+            Estudia desde cualquier computador, tableta o teléfono con visor página por página sin cortes, reproductor en
+            <strong>tres velocidades con bucle</strong> y descarga directa de PDFs, <code>.mscz</code> (MuseScore 4), <code>.musicxml</code> y <code>.ly</code>.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" data-jump-book="tratado_12_estudios">📖 Abrir Tratado y 12 Estudios (30 págs.)</button>
+            <button class="btn btn-secondary" data-go-view="techniques">🔬 Explorar las 12 Nuevas Técnicas</button>
+            <button class="btn btn-outline" data-go-view="studio">🎧 Ir al Estudio de 193 Piezas y Audios</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-box"><span class="stat-num">18</span><span class="stat-lbl">Volúmenes PDF</span></div>
+          <div class="stat-box"><span class="stat-num">12</span><span class="stat-lbl">Nuevas Técnicas y Estudios Op. 1–2</span></div>
+          <div class="stat-box"><span class="stat-num">193</span><span class="stat-lbl">Partituras + Archivos .mscz</span></div>
+          <div class="stat-box"><span class="stat-num" id="statMp3Total">419</span><span class="stat-lbl">Pistas MP3 de Estudio</span></div>
+        </div>
+      </div>
+
+      <div id="booksShelvesContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: LECTOR DE LIBROS EN ATRIL ==================== -->
+    <section class="view" id="view-reader">
+      <div class="reader-toolbar">
+        <div class="reader-select-group">
+          <label for="readerBookSelect" class="sr-only">Seleccionar volumen</label>
+          <select id="readerBookSelect" class="reader-select"></select>
+        </div>
+
+        <div class="reader-pager">
+          <button class="btn btn-sm" id="prevPageBtn" title="Página anterior (Flecha ←)">◀ Anterior</button>
+          <span class="page-indicator">Pág. <strong id="curPageNum">1</strong> de <span id="totPageNum">1</span></span>
+          <button class="btn btn-sm" id="nextPageBtn" title="Página siguiente (Flecha →)">Siguiente ▶</button>
+        </div>
+
+        <div class="reader-zoom-actions">
+          <button class="btn btn-sm" id="zoomOutBtn" title="Reducir zoom">➖</button>
+          <button class="btn btn-sm" id="zoomResetBtn" title="Ajustar al ancho">100%</button>
+          <button class="btn btn-sm" id="zoomInBtn" title="Ampliar zoom">➕</button>
+          <button class="btn btn-sm" id="fullscreenReaderBtn" title="Pantalla completa para atril">⛶ Atril</button>
+          <a class="btn btn-primary btn-sm" id="readerDownloadPdf" href="#" target="_blank" rel="noopener">⬇️ PDF Original</a>
+        </div>
+      </div>
+
+      <div class="reader-workspace" id="readerWorkspace">
+        <aside class="reader-thumbs" id="readerThumbs" aria-label="Miniaturas de páginas"></aside>
+        <div class="reader-stage" id="readerStage">
+          <img id="readerPageImg" src="" alt="Página del volumen seleccionado" class="reader-page-img" />
+        </div>
+        <aside class="reader-audios" id="readerAudios">
+          <div class="reader-audios-head">
+            <h3>🎧 Audios y .mscz de este Volumen</h3>
+            <p class="muted-small">Toca una velocidad para escuchar sin salir de la página</p>
+          </div>
+          <div id="readerAudioList" class="reader-audio-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LAS 12 NUEVAS TECNICAS ==================== -->
+    <section class="view" id="view-techniques">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Síntesis Crítica de 247 Métodos en 8 Idiomas · Opus 1 y Opus 2</span>
+          <h2>Laboratorio de las 12 Nuevas Técnicas y Ciclo de los 12 Estudios de Concierto</h2>
+          <p class="section-sub">Selecciona cualquiera de las 12 innovaciones para estudiar su génesis comparada, biomecánica sin lesión, método Cortot, partitura completa de 24 compases y audios en 3 velocidades.</p>
+        </div>
+        <div class="section-header-actions">
+          <button class="btn btn-secondary btn-sm" data-jump-book="tratado_12_estudios">📖 Ver Tratado Impreso (30 págs.)</button>
+        </div>
+      </div>
+
+      <div class="tech-pills" id="techPills"></div>
+      <div class="tech-workbench" id="techWorkbench"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: ESTUDIO DE LAS 193 PIEZAS Y AUDIOS ==================== -->
+    <section class="view" id="view-studio">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Catálogo Completo Interactuable · 100% con Audio MP3 y MuseScore 4 (.mscz)</span>
+          <h2>Estudio de Lecciones, Escalas, Gimnasio, Tríos y Estudios de Concierto</h2>
+        </div>
+      </div>
+
+      <div class="studio-controls">
+        <div class="search-wrap">
+          <input type="search" id="studioSearch" class="search-input" placeholder="🔍 Buscar por título, técnica, golpe o número (ej. Pajarillo, Carmentea, Campanella, Cejilla, Lección 36, Op.1)..." />
+        </div>
+        <div class="filter-pills" id="studioFilterPills"></div>
+      </div>
+
+      <div class="results-meta" id="studioResultsMeta"></div>
+      <div class="pieces-grid" id="piecesGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: GALERIA DE ATLAS VISUALES ==================== -->
+    <section class="view" id="view-plates">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Geometría de la Púa, Postura, Diapasón, Lectura TAB y Biomecánica Articular</span>
+          <h2>Galería de las 14 Láminas y Atlas Vectoriales</h2>
+          <p class="section-sub">Haz clic sobre cualquier lámina para inspeccionarla en alta resolución o descargar su archivo PDF vectorial.</p>
+        </div>
+      </div>
+      <div class="plates-grid" id="platesGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE PARTITURA / LAMINA EN ALTA RESOLUCION -->
+  <div class="modal-backdrop" id="scoreModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-terra" id="modalBadge">Partitura</span>
+          <h3 id="modalTitle">Título de la pieza</h3>
+        </div>
+        <div class="modal-header-actions" id="modalActions"></div>
+        <button class="btn btn-sm" id="closeModalBtn" aria-label="Cerrar ventana">✕ Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="Vista ampliada" class="modal-score-img" />
+      </div>
+    </div>
+  </div>
+
+  <!-- REPRODUCTOR FIJO DE ESTUDIO EN 3 VELOCIDADES -->
+  <footer class="audio-dock" id="audioDock">
+    <audio id="audioEngine" preload="metadata"></audio>
+    <div class="dock-inner">
+      <div class="dock-info">
+        <span class="badge badge-primary" id="dockBadge">Listo</span>
+        <div class="dock-titles">
+          <strong id="dockTitle">Selecciona cualquier lección o estudio para escuchar</strong>
+          <span id="dockSub" class="muted-small">3 velocidades de estudio · Bucle · Descarga .mscz y MP3</span>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="dockViewScoreBtn" hidden title="Ver partitura de la pieza actual">🎼 Partitura</button>
+      </div>
+
+      <div class="dock-transport">
+        <div class="transport-btns">
+          <button class="dock-btn" id="prevTrackBtn" title="Pieza anterior">⏮</button>
+          <button class="dock-btn" id="seekBackBtn" title="Retroceder 5 segundos">-5s</button>
+          <button class="dock-play-btn" id="playPauseBtn" title="Reproducir / Pausar (Espacio)">▶</button>
+          <button class="dock-btn" id="seekFwdBtn" title="Avanzar 5 segundos">+5s</button>
+          <button class="dock-btn" id="nextTrackBtn" title="Pieza siguiente">⏭</button>
+          <button class="dock-btn" id="loopToggleBtn" title="Repetir pieza en bucle infinito">🔁 Bucle</button>
+        </div>
+        <div class="scrubber-row">
+          <span class="time-lbl" id="curTimeLbl">0:00</span>
+          <input type="range" id="seekSlider" min="0" max="1000" value="0" class="seek-slider" aria-label="Progreso del audio" />
+          <span class="time-lbl" id="durTimeLbl">0:00</span>
+        </div>
+      </div>
+
+      <div class="dock-speeds">
+        <div class="speed-pills" id="dockSpeedPills">
+          <button class="speed-pill" data-speed-idx="0">🐢 Lento</button>
+          <button class="speed-pill" data-speed-idx="1">🚶 Medio</button>
+          <button class="speed-pill active" data-speed-idx="2">🔥 Concierto</button>
+        </div>
+        <div class="rate-row">
+          <label for="fineRateSlider" class="muted-small">Ajuste fino: <strong id="fineRateLbl">1.00×</strong></label>
+          <input type="range" id="fineRateSlider" min="65" max="125" value="100" class="rate-slider" />
+          <a id="dockDownloadMp3" class="dock-dl" href="#" download title="Descargar MP3 actual">⬇️ MP3</a>
+          <a id="dockDownloadMscz" class="dock-dl" href="#" download title="Descargar editable MuseScore 4 (.mscz)">⬇️ .mscz</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
