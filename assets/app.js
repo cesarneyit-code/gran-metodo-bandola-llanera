@@ -624,7 +624,7 @@
 
   // ==================== BOOTSTRAP ====================
   async function init() {
-    const res = await fetch('assets/catalog.json');
+    const res = await fetch(`assets/catalog.json?t=${Date.now()}`, { cache: 'no-store' });
     state.catalog = await res.json();
 
     el('countBooks').textContent = state.catalog.books.length;
