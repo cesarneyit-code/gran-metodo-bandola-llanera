@@ -1,5 +1,5 @@
 \version "2.24.4"
-#(set-global-staff-size 17.8)
+#(set-global-staff-size 16.5)
 
 \paper {
   paper-width = 175\mm
@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 78
+        \tempo 4 = 70
         \key d \major
         \time 4/4
-        a,4\downbow a,4\upbow b,4-1\downbow b,4-1\upbow | cis4-3\downbow cis4-3\upbow d4\downbow d4\upbow | e4-1\downbow e4-1\upbow fis4-3\downbow fis4-3\upbow | g4-4\downbow g4-4\upbow fis4-3\downbow e4-1\upbow | d2\downbow^\markup { \tiny \italic "ap." } cis4-3\downbow d4\downbow^\markup { \tiny \italic "ap." } | \bar "|."
+        a,4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" }^\markup { \sans \bold \small "4ª cuerda (2 por nota)" } a,4\upbow b,4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Si" } b,4\upbow | cis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Do#" }^\markup { \sans \bold \small "Paso externo a 3ª" } cis4\upbow d4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d4\upbow | e4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" }^\markup { \sans \bold \small "3ª cuerda" } e4\upbow fis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } fis4\upbow | g4-4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Sol" }^\markup { \sans \bold \small "Cumbre y vuelta" } g4\upbow fis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } fis4\upbow | \break e4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" }^\markup { \sans \bold \small "Descenso simétrico" } e4\upbow d4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d4\upbow | cis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Do#" }^\markup { \sans \bold \small "Regreso a 4ª" } cis4\upbow b,4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Si" } b,4\upbow | a,4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" } a,4\upbow b,4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Si" } b,4\upbow | cis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Do#" }^\markup { \sans \bold \small "Cierre" } cis4\upbow d2\downbow^\markup { \tiny \italic "ap." }_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -33,7 +33,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \time 4/4
-        <a,\4>4 <a,\4>4 <b,\4>4 <b,\4>4 | <cis\4>4 <cis\4>4 <d\3>4 <d\3>4 | <e\3>4 <e\3>4 <fis\3>4 <fis\3>4 | <g\3>4 <g\3>4 <fis\3>4 <e\3>4 | <d\3>2 <cis\4>4 <d\3>4 | \bar "|."
+        <a,\4>4 <a,\4>4 <b,\4>4 <b,\4>4 | <cis\4>4 <cis\4>4 <d\3>4 <d\3>4 | <e\3>4 <e\3>4 <fis\3>4 <fis\3>4 | <g\3>4 <g\3>4 <fis\3>4 <fis\3>4 | <e\3>4 <e\3>4 <d\3>4 <d\3>4 | <cis\4>4 <cis\4>4 <b,\4>4 <b,\4>4 | <a,\4>4 <a,\4>4 <b,\4>4 <b,\4>4 | <cis\4>4 <cis\4>4 <d\3>2 | \bar "|."
       }
     >>
     

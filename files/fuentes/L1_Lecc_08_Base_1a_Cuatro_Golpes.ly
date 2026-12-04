@@ -1,5 +1,5 @@
 \version "2.24.4"
-#(set-global-staff-size 17.8)
+#(set-global-staff-size 14.7)
 
 \paper {
   paper-width = 175\mm
@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 76
+        \tempo 4 = 68
         \key d \major
         \time 4/4
-        d4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d4\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d4\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } | e4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e4-1\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e4-1\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } | fis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } fis4-3\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } fis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } fis4-3\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } | g4-4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Sol" } g4-4\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Sol" } fis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } fis4-3\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } | e4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e4-1\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } cis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Do#" } cis4-3\upbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Do#" } | d1\downbow^\markup { \tiny \italic "ap." }_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } | \bar "|."
+        a,4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "La" }^\markup { \sans \bold \small "4ª cuerda (4 por nota)" } a,4\upbow a,4\downbow a,4\upbow | b,4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Si" } b,4\upbow b,4\downbow b,4\upbow | cis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Do#" } cis4\upbow cis4\downbow cis4\upbow | d4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" }^\markup { \sans \bold \small "Paso a 3ª (suelta 4ª)" } d4\upbow d4\downbow d4\upbow | \break e4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e4\upbow e4\downbow e4\upbow | fis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" } fis4\upbow fis4\downbow fis4\upbow | g4-4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Sol" }^\markup { \sans \bold \small "Cumbre (afloja 1 y 3)" } g4\upbow g4\downbow g4\upbow | fis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Fa#" }^\markup { \sans \bold \small "Descenso preparado" } fis4\upbow fis4\downbow fis4\upbow | \break e4-1\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Mi" } e4\upbow e4\downbow e4\upbow | d4\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" } d4\upbow d4\downbow d4\upbow | cis4-3\downbow_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Do#" }^\markup { \sans \bold \small "Sensible en 4ª" } cis4\upbow cis4\downbow cis4\upbow | d1\downbow^\markup { \tiny \italic "ap." }_\markup { \tiny \sans \with-color #(rgb-color 0.22 0.34 0.48) "Re" }^\markup { \sans \bold \small "Reposo tónico" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -33,7 +33,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \time 4/4
-        <d\3>4 <d\3>4 <d\3>4 <d\3>4 | <e\3>4 <e\3>4 <e\3>4 <e\3>4 | <fis\3>4 <fis\3>4 <fis\3>4 <fis\3>4 | <g\3>4 <g\3>4 <fis\3>4 <fis\3>4 | <e\3>4 <e\3>4 <cis\4>4 <cis\4>4 | <d\3>1 | \bar "|."
+        <a,\4>4 <a,\4>4 <a,\4>4 <a,\4>4 | <b,\4>4 <b,\4>4 <b,\4>4 <b,\4>4 | <cis\4>4 <cis\4>4 <cis\4>4 <cis\4>4 | <d\3>4 <d\3>4 <d\3>4 <d\3>4 | <e\3>4 <e\3>4 <e\3>4 <e\3>4 | <fis\3>4 <fis\3>4 <fis\3>4 <fis\3>4 | <g\3>4 <g\3>4 <g\3>4 <g\3>4 | <fis\3>4 <fis\3>4 <fis\3>4 <fis\3>4 | <e\3>4 <e\3>4 <e\3>4 <e\3>4 | <d\3>4 <d\3>4 <d\3>4 <d\3>4 | <cis\4>4 <cis\4>4 <cis\4>4 <cis\4>4 | <d\3>1 | \bar "|."
       }
     >>
     

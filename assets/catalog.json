@@ -3,7 +3,7 @@
     "totalBooks": 19,
     "totalPlates": 15,
     "totalPieces": 193,
-    "totalMp3Files": 425
+    "totalMp3Files": 435
   },
   "shelves": [
     {
@@ -35,7 +35,7 @@
       "badgeClass": "badge-terra",
       "title": "Las Primeras Lecciones de Bandola Llanera — Parte 1 (La Bandola, la Púa y Lecciones 1 a 30)",
       "description": "¡Empieza aquí! Incluye Guía Visual 0 (Anatomía de la Bandola Llanera y sus 4 cuerdas), Guías I–IV (tipos de púa, agarre en 5 pasos, postura y lectura Sol 8vb + TAB) y Lecciones 1 a 30.",
-      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=ff49d110",
+      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=172c1542",
       "pages": [
         "img/paginas/libro1_p1/p-01.webp?v=61779cb9",
         "img/paginas/libro1_p1/p-02.webp?v=c00936db",
@@ -47,9 +47,9 @@
         "img/paginas/libro1_p1/p-08.webp?v=64886526",
         "img/paginas/libro1_p1/p-09.webp?v=6cfcf86b",
         "img/paginas/libro1_p1/p-10.webp?v=49a75cfc",
-        "img/paginas/libro1_p1/p-11.webp?v=ddb8a586",
-        "img/paginas/libro1_p1/p-12.webp?v=a8dc974c",
-        "img/paginas/libro1_p1/p-13.webp?v=89a8a322",
+        "img/paginas/libro1_p1/p-11.webp?v=765fdee2",
+        "img/paginas/libro1_p1/p-12.webp?v=b844f1ca",
+        "img/paginas/libro1_p1/p-13.webp?v=abcd30f4",
         "img/paginas/libro1_p1/p-14.webp?v=1f42d0ba",
         "img/paginas/libro1_p1/p-15.webp?v=31770639",
         "img/paginas/libro1_p1/p-16.webp?v=9cae9003",
@@ -104,7 +104,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento I — Cuaderno de Escalas e Intervalos (Nivel 1: E.1 a E.6)",
       "description": "Escalas mayores, menores melódicas/armónicas y terceras/sextas llaneras en primera posición.",
-      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=c6883b8d",
+      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=36f63ce3",
       "pages": [
         "img/paginas/sup1_n1/p-01.webp?v=5f54290b",
         "img/paginas/sup1_n1/p-02.webp?v=f1ba1060",
@@ -120,7 +120,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento II — Gimnasio Diario de la Púa y Arpegios P-m-a-c (Nivel 1: G.1 a G.6)",
       "description": "Rutinas diarias de cruces de púa, independencia P-m-a-c y coordinación mecánica.",
-      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=49b0a670",
+      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=3fad372f",
       "pages": [
         "img/paginas/sup2_n1/p-01.webp?v=d797ca34",
         "img/paginas/sup2_n1/p-02.webp?v=ce4cec95",
@@ -136,7 +136,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento III — Primeros Estudios Característicos (Nivel 1: Estudios I a IV)",
       "description": "Cuatro estudios melódicos sobre zonas tímbricas Z1–Z4, ligados, arpegios y jalao con bordón.",
-      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=717f61fc",
+      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=fe415698",
       "pages": [
         "img/paginas/sup3_n1/p-01.webp?v=c10517eb",
         "img/paginas/sup3_n1/p-02.webp?v=3f933541"
@@ -1616,248 +1616,248 @@
     {
       "slug": "L1_Lecc_07_Base_1a_Bordones_Redondas",
       "badge": "7",
-      "title": "Lección 7 — Base 1ª: Escala de La2 a Sol3 en los Bordones (Posición II)",
-      "shortTitle": "Base 1ª: Escala de La2 a Sol3 en los Bordones (Posición II)",
+      "title": "Lección 7 — Base 1ª en Posición II: De La2 a Sol3 en los Bordones",
+      "shortTitle": "Base 1ª en Posición II: De La2 a Sol3 en los Bordones",
+      "category": "LIBRO_1",
+      "categoryLabel": "Libro Primero (Lecc. 1–60)",
+      "categoryShort": "Libro I",
+      "bookId": "libro1_p1",
+      "timeSig": "4/4",
+      "bpm": 64,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_07_Base_1a_Bordones_Redondas_score.pdf?v=d6d735f3",
+      "mscz": "files/musescore/L1_Lecc_07_Base_1a_Bordones_Redondas.mscz?v=0631b6c2",
+      "musicxml": "files/fuentes/L1_Lecc_07_Base_1a_Bordones_Redondas.musicxml?v=96216890",
+      "ly": "files/fuentes/L1_Lecc_07_Base_1a_Bordones_Redondas.ly?v=a45e3b26",
+      "speeds": [
+        {
+          "label": "Lento",
+          "icon": "🐢",
+          "bpm": 52,
+          "url": "files/audios_mp3/L1_Lecc_07_Base_1a_Bordones_Redondas_lento_52bpm.mp3?v=cb8532a1",
+          "baseRate": 1.0
+        },
+        {
+          "label": "Medio",
+          "icon": "🚶",
+          "bpm": 64,
+          "url": "files/audios_mp3/L1_Lecc_07_Base_1a_Bordones_Redondas_medio_64bpm.mp3?v=da375abc",
+          "baseRate": 1.0
+        },
+        {
+          "label": "Objetivo",
+          "icon": "🔥",
+          "bpm": 76,
+          "url": "files/audios_mp3/L1_Lecc_07_Base_1a_Bordones_Redondas_objetivo_76bpm.mp3?v=1a2db23f",
+          "baseRate": 1.0
+        }
+      ],
+      "scoreImg": "img/partituras/L1_Lecc_07_Base_1a_Bordones_Redondas.webp?v=19867935"
+    },
+    {
+      "slug": "L1_Lecc_08_Base_1a_Cuatro_Golpes",
+      "badge": "8",
+      "title": "Lección 8 — Base 1ª Completa a Cuatro Golpes por Nota (∏ ∨ ∏ ∨)",
+      "shortTitle": "Base 1ª Completa a Cuatro Golpes por Nota (∏ ∨ ∏ ∨)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
       "bpm": 68,
-      "bars": 6,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_07_Base_1a_Bordones_Redondas_score.pdf?v=b5a3e659",
-      "mscz": "files/musescore/L1_Lecc_07_Base_1a_Bordones_Redondas.mscz?v=9ae1e889",
-      "musicxml": "files/fuentes/L1_Lecc_07_Base_1a_Bordones_Redondas.musicxml?v=4379bd1f",
-      "ly": "files/fuentes/L1_Lecc_07_Base_1a_Bordones_Redondas.ly?v=64aec631",
+      "bars": 12,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_08_Base_1a_Cuatro_Golpes_score.pdf?v=fbd7b4bb",
+      "mscz": "files/musescore/L1_Lecc_08_Base_1a_Cuatro_Golpes.mscz?v=5ce14e2c",
+      "musicxml": "files/fuentes/L1_Lecc_08_Base_1a_Cuatro_Golpes.musicxml?v=90c26c81",
+      "ly": "files/fuentes/L1_Lecc_08_Base_1a_Cuatro_Golpes.ly?v=8a809ed1",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 51,
-          "url": "files/audios_mp3/L1_Lecc_07_Base_1a_Bordones_Redondas_objetivo_68bpm.mp3?v=d92b0bb0",
-          "baseRate": 0.75
+          "bpm": 54,
+          "url": "files/audios_mp3/L1_Lecc_08_Base_1a_Cuatro_Golpes_lento_54bpm.mp3?v=ad5ceff6",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 60,
-          "url": "files/audios_mp3/L1_Lecc_07_Base_1a_Bordones_Redondas_objetivo_68bpm.mp3?v=d92b0bb0",
-          "baseRate": 0.88
-        },
-        {
-          "label": "Objetivo",
-          "icon": "🔥",
           "bpm": 68,
-          "url": "files/audios_mp3/L1_Lecc_07_Base_1a_Bordones_Redondas_objetivo_68bpm.mp3?v=d92b0bb0",
+          "url": "files/audios_mp3/L1_Lecc_08_Base_1a_Cuatro_Golpes_medio_68bpm.mp3?v=c137be2f",
           "baseRate": 1.0
-        }
-      ],
-      "scoreImg": "img/partituras/L1_Lecc_07_Base_1a_Bordones_Redondas.webp?v=a2a12a12"
-    },
-    {
-      "slug": "L1_Lecc_08_Base_1a_Cuatro_Golpes",
-      "badge": "8",
-      "title": "Lección 8 — Base 1ª a Cuatro Golpes por Nota (Sistema Sagreras)",
-      "shortTitle": "Base 1ª a Cuatro Golpes por Nota (Sistema Sagreras)",
-      "category": "LIBRO_1",
-      "categoryLabel": "Libro Primero (Lecc. 1–60)",
-      "categoryShort": "Libro I",
-      "bookId": "libro1_p1",
-      "timeSig": "4/4",
-      "bpm": 76,
-      "bars": 6,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_08_Base_1a_Cuatro_Golpes_score.pdf?v=a6a2eb9c",
-      "mscz": "files/musescore/L1_Lecc_08_Base_1a_Cuatro_Golpes.mscz?v=cc5d1269",
-      "musicxml": "files/fuentes/L1_Lecc_08_Base_1a_Cuatro_Golpes.musicxml?v=4c577f90",
-      "ly": "files/fuentes/L1_Lecc_08_Base_1a_Cuatro_Golpes.ly?v=568015a3",
-      "speeds": [
-        {
-          "label": "Lento",
-          "icon": "🐢",
-          "bpm": 57,
-          "url": "files/audios_mp3/L1_Lecc_08_Base_1a_Cuatro_Golpes_objetivo_76bpm.mp3?v=d07a4713",
-          "baseRate": 0.75
-        },
-        {
-          "label": "Medio",
-          "icon": "🚶",
-          "bpm": 67,
-          "url": "files/audios_mp3/L1_Lecc_08_Base_1a_Cuatro_Golpes_objetivo_76bpm.mp3?v=d07a4713",
-          "baseRate": 0.88
-        },
-        {
-          "label": "Objetivo",
-          "icon": "🔥",
-          "bpm": 76,
-          "url": "files/audios_mp3/L1_Lecc_08_Base_1a_Cuatro_Golpes_objetivo_76bpm.mp3?v=d07a4713",
-          "baseRate": 1.0
-        }
-      ],
-      "scoreImg": "img/partituras/L1_Lecc_08_Base_1a_Cuatro_Golpes.webp?v=f6ce2f6f"
-    },
-    {
-      "slug": "L1_Lecc_09_Base_1a_Dos_Golpes",
-      "badge": "9",
-      "title": "Lección 9 — Base 1ª a Dos Golpes por Nota",
-      "shortTitle": "Base 1ª a Dos Golpes por Nota",
-      "category": "LIBRO_1",
-      "categoryLabel": "Libro Primero (Lecc. 1–60)",
-      "categoryShort": "Libro I",
-      "bookId": "libro1_p1",
-      "timeSig": "4/4",
-      "bpm": 78,
-      "bars": 5,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_09_Base_1a_Dos_Golpes_score.pdf?v=6c94812a",
-      "mscz": "files/musescore/L1_Lecc_09_Base_1a_Dos_Golpes.mscz?v=36fc12de",
-      "musicxml": "files/fuentes/L1_Lecc_09_Base_1a_Dos_Golpes.musicxml?v=83679df4",
-      "ly": "files/fuentes/L1_Lecc_09_Base_1a_Dos_Golpes.ly?v=8262e1fb",
-      "speeds": [
-        {
-          "label": "Lento",
-          "icon": "🐢",
-          "bpm": 58,
-          "url": "files/audios_mp3/L1_Lecc_09_Base_1a_Dos_Golpes_objetivo_78bpm.mp3?v=6f02c44e",
-          "baseRate": 0.75
-        },
-        {
-          "label": "Medio",
-          "icon": "🚶",
-          "bpm": 69,
-          "url": "files/audios_mp3/L1_Lecc_09_Base_1a_Dos_Golpes_objetivo_78bpm.mp3?v=6f02c44e",
-          "baseRate": 0.88
-        },
-        {
-          "label": "Objetivo",
-          "icon": "🔥",
-          "bpm": 78,
-          "url": "files/audios_mp3/L1_Lecc_09_Base_1a_Dos_Golpes_objetivo_78bpm.mp3?v=6f02c44e",
-          "baseRate": 1.0
-        }
-      ],
-      "scoreImg": "img/partituras/L1_Lecc_09_Base_1a_Dos_Golpes.webp?v=ada4598a"
-    },
-    {
-      "slug": "L1_Lecc_10_Base_1a_Un_Golpe_Fluido",
-      "badge": "10",
-      "title": "Lección 10 — Base 1ª a Un Golpe por Nota (Fluidez Lineal)",
-      "shortTitle": "Base 1ª a Un Golpe por Nota (Fluidez Lineal)",
-      "category": "LIBRO_1",
-      "categoryLabel": "Libro Primero (Lecc. 1–60)",
-      "categoryShort": "Libro I",
-      "bookId": "libro1_p1",
-      "timeSig": "4/4",
-      "bpm": 82,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_score.pdf?v=c87aa608",
-      "mscz": "files/musescore/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.mscz?v=7709ea98",
-      "musicxml": "files/fuentes/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.musicxml?v=f8db010e",
-      "ly": "files/fuentes/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.ly?v=85361c9a",
-      "speeds": [
-        {
-          "label": "Lento",
-          "icon": "🐢",
-          "bpm": 62,
-          "url": "files/audios_mp3/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_objetivo_82bpm.mp3?v=b03d20f9",
-          "baseRate": 0.75
-        },
-        {
-          "label": "Medio",
-          "icon": "🚶",
-          "bpm": 72,
-          "url": "files/audios_mp3/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_objetivo_82bpm.mp3?v=b03d20f9",
-          "baseRate": 0.88
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
           "bpm": 82,
-          "url": "files/audios_mp3/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_objetivo_82bpm.mp3?v=b03d20f9",
+          "url": "files/audios_mp3/L1_Lecc_08_Base_1a_Cuatro_Golpes_objetivo_82bpm.mp3?v=564dc171",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.webp?v=7627f4e3"
+      "scoreImg": "img/partituras/L1_Lecc_08_Base_1a_Cuatro_Golpes.webp?v=174d89fa"
+    },
+    {
+      "slug": "L1_Lecc_09_Base_1a_Dos_Golpes",
+      "badge": "9",
+      "title": "Lección 9 — Base 1ª Completa a Dos Golpes por Nota (∏ ∨)",
+      "shortTitle": "Base 1ª Completa a Dos Golpes por Nota (∏ ∨)",
+      "category": "LIBRO_1",
+      "categoryLabel": "Libro Primero (Lecc. 1–60)",
+      "categoryShort": "Libro I",
+      "bookId": "libro1_p1",
+      "timeSig": "4/4",
+      "bpm": 70,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_09_Base_1a_Dos_Golpes_score.pdf?v=26961248",
+      "mscz": "files/musescore/L1_Lecc_09_Base_1a_Dos_Golpes.mscz?v=a7856d4f",
+      "musicxml": "files/fuentes/L1_Lecc_09_Base_1a_Dos_Golpes.musicxml?v=7c79b8b5",
+      "ly": "files/fuentes/L1_Lecc_09_Base_1a_Dos_Golpes.ly?v=66d1bada",
+      "speeds": [
+        {
+          "label": "Lento",
+          "icon": "🐢",
+          "bpm": 56,
+          "url": "files/audios_mp3/L1_Lecc_09_Base_1a_Dos_Golpes_lento_56bpm.mp3?v=af7869a9",
+          "baseRate": 1.0
+        },
+        {
+          "label": "Medio",
+          "icon": "🚶",
+          "bpm": 70,
+          "url": "files/audios_mp3/L1_Lecc_09_Base_1a_Dos_Golpes_medio_70bpm.mp3?v=51e4229a",
+          "baseRate": 1.0
+        },
+        {
+          "label": "Objetivo",
+          "icon": "🔥",
+          "bpm": 84,
+          "url": "files/audios_mp3/L1_Lecc_09_Base_1a_Dos_Golpes_objetivo_84bpm.mp3?v=c3e3acf0",
+          "baseRate": 1.0
+        }
+      ],
+      "scoreImg": "img/partituras/L1_Lecc_09_Base_1a_Dos_Golpes.webp?v=5e0ca472"
+    },
+    {
+      "slug": "L1_Lecc_10_Base_1a_Un_Golpe_Fluido",
+      "badge": "10",
+      "title": "Lección 10 — Base 1ª a Un Golpe por Nota y Paso Libre de 3 Notas",
+      "shortTitle": "Base 1ª a Un Golpe por Nota y Paso Libre de 3 Notas",
+      "category": "LIBRO_1",
+      "categoryLabel": "Libro Primero (Lecc. 1–60)",
+      "categoryShort": "Libro I",
+      "bookId": "libro1_p1",
+      "timeSig": "4/4",
+      "bpm": 72,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_score.pdf?v=6563591a",
+      "mscz": "files/musescore/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.mscz?v=aaf0f944",
+      "musicxml": "files/fuentes/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.musicxml?v=a7ab34b8",
+      "ly": "files/fuentes/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.ly?v=4e21e867",
+      "speeds": [
+        {
+          "label": "Lento",
+          "icon": "🐢",
+          "bpm": 58,
+          "url": "files/audios_mp3/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_lento_58bpm.mp3?v=9094b21a",
+          "baseRate": 1.0
+        },
+        {
+          "label": "Medio",
+          "icon": "🚶",
+          "bpm": 72,
+          "url": "files/audios_mp3/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_medio_72bpm.mp3?v=47cd933d",
+          "baseRate": 1.0
+        },
+        {
+          "label": "Objetivo",
+          "icon": "🔥",
+          "bpm": 86,
+          "url": "files/audios_mp3/L1_Lecc_10_Base_1a_Un_Golpe_Fluido_objetivo_86bpm.mp3?v=393c2f45",
+          "baseRate": 1.0
+        }
+      ],
+      "scoreImg": "img/partituras/L1_Lecc_10_Base_1a_Un_Golpe_Fluido.webp?v=81b26a31"
     },
     {
       "slug": "L1_Lecc_11_Canto_del_Cabrestero",
       "badge": "11",
-      "title": "Lección 11 — Canto del Cabrestero en los Bordones (Péndulo 3/4)",
-      "shortTitle": "Canto del Cabrestero en los Bordones (Péndulo 3/4)",
+      "title": "Lección 11 — Canto del Cabrestero en los Bordones (3/4)",
+      "shortTitle": "Canto del Cabrestero en los Bordones (3/4)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "3/4",
-      "bpm": 84,
+      "bpm": 76,
       "bars": 8,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_11_Canto_del_Cabrestero_score.pdf?v=20005188",
-      "mscz": "files/musescore/L1_Lecc_11_Canto_del_Cabrestero.mscz?v=cec09437",
-      "musicxml": "files/fuentes/L1_Lecc_11_Canto_del_Cabrestero.musicxml?v=feec85d0",
-      "ly": "files/fuentes/L1_Lecc_11_Canto_del_Cabrestero.ly?v=7c03cb9b",
+      "scorePdf": "files/partituras_pdf/L1_Lecc_11_Canto_del_Cabrestero_score.pdf?v=eaf01277",
+      "mscz": "files/musescore/L1_Lecc_11_Canto_del_Cabrestero.mscz?v=3e586c69",
+      "musicxml": "files/fuentes/L1_Lecc_11_Canto_del_Cabrestero.musicxml?v=27f96eae",
+      "ly": "files/fuentes/L1_Lecc_11_Canto_del_Cabrestero.ly?v=8e2000d4",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
           "bpm": 60,
-          "url": "files/audios_mp3/L1_Lecc_11_Canto_del_Cabrestero_lento_60bpm.mp3?v=92fb4f0f",
+          "url": "files/audios_mp3/L1_Lecc_11_Canto_del_Cabrestero_lento_60bpm.mp3?v=29032b2a",
           "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
           "bpm": 76,
-          "url": "files/audios_mp3/L1_Lecc_11_Canto_del_Cabrestero_medio_76bpm.mp3?v=25d0263c",
+          "url": "files/audios_mp3/L1_Lecc_11_Canto_del_Cabrestero_medio_76bpm.mp3?v=8a50542f",
           "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
           "bpm": 92,
-          "url": "files/audios_mp3/L1_Lecc_11_Canto_del_Cabrestero_objetivo_92bpm.mp3?v=f51e9f03",
+          "url": "files/audios_mp3/L1_Lecc_11_Canto_del_Cabrestero_objetivo_92bpm.mp3?v=7cd91006",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_11_Canto_del_Cabrestero.webp?v=e42bf34b"
+      "scoreImg": "img/partituras/L1_Lecc_11_Canto_del_Cabrestero.webp?v=69cbfc6e"
     },
     {
       "slug": "L1_Lecc_12_Entrada_de_Anacrusa_Pasaje",
       "badge": "12",
-      "title": "Lección 12 — El Silencio de Corchea y la Entrada Hacia Arriba (∨)",
-      "shortTitle": "El Silencio de Corchea y la Entrada Hacia Arriba (∨)",
+      "title": "Lección 12 — El Silencio de Corchea (∏) y la Entrada Hacia Arriba (∨)",
+      "shortTitle": "El Silencio de Corchea (∏) y la Entrada Hacia Arriba (∨)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "3/4",
-      "bpm": 84,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_score.pdf?v=3fac9083",
-      "mscz": "files/musescore/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.mscz?v=c6758dc7",
-      "musicxml": "files/fuentes/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.musicxml?v=55412680",
-      "ly": "files/fuentes/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.ly?v=30410469",
+      "bpm": 72,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_score.pdf?v=19186a5b",
+      "mscz": "files/musescore/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.mscz?v=3b2382b3",
+      "musicxml": "files/fuentes/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.musicxml?v=352fbe21",
+      "ly": "files/fuentes/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.ly?v=080ebbe8",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 63,
-          "url": "files/audios_mp3/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_objetivo_84bpm.mp3?v=6efcd289",
-          "baseRate": 0.75
+          "bpm": 58,
+          "url": "files/audios_mp3/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_lento_58bpm.mp3?v=48e188f5",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 74,
-          "url": "files/audios_mp3/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_objetivo_84bpm.mp3?v=6efcd289",
-          "baseRate": 0.88
+          "bpm": 72,
+          "url": "files/audios_mp3/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_medio_72bpm.mp3?v=4291b2b3",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 84,
-          "url": "files/audios_mp3/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_objetivo_84bpm.mp3?v=6efcd289",
+          "bpm": 86,
+          "url": "files/audios_mp3/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje_objetivo_86bpm.mp3?v=365daf4b",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.webp?v=b58f6944"
+      "scoreImg": "img/partituras/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.webp?v=10952f63"
     },
     {
       "slug": "L1_Lecc_13_Espejo_de_Octavas_4a_y_2a",
