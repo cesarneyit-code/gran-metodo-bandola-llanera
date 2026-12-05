@@ -1,6 +1,81 @@
 (() => {
   'use strict';
 
+  const ENSEMBLE_MODES = [
+    {
+      id: 'bdla',
+      withBdla: true,
+      acc: 'sola',
+      shortLabel: '🪕 Sola',
+      dockLabel: '🪕 Bandola sola',
+      desc: 'Escuchar únicamente la Bandola solista',
+      gains: [1.0, 0.0, 0.0],
+      scoreKey: 'sola',
+    },
+    {
+      id: 'bdla_mrc',
+      withBdla: true,
+      acc: 'mrc',
+      shortLabel: '🪇 +Maracas',
+      dockLabel: '🪇 Bandola + Maracas',
+      desc: 'Bandola acompañada por Maracas llaneras (Macho y Hembra)',
+      gains: [1.0, 0.0, 1.0],
+      scoreKey: 'maracas',
+    },
+    {
+      id: 'bdla_ctro',
+      withBdla: true,
+      acc: 'ctro',
+      shortLabel: '🎸 +Cuatro',
+      dockLabel: '🎸 Bandola + Cuatro',
+      desc: 'Bandola acompañada por Cuatro llanero (y Bajo en piezas de trío)',
+      gains: [1.0, 0.88, 0.0],
+      scoreKey: 'cuatro',
+    },
+    {
+      id: 'bdla_all',
+      withBdla: true,
+      acc: 'all',
+      shortLabel: '🎶 +Conjunto',
+      dockLabel: '🎶 Conjunto con Bandola',
+      desc: 'Conjunto completo: Bandola + Cuatro y Maracas llaneras',
+      gains: [1.0, 0.84, 0.96],
+      scoreKey: 'conjunto',
+    },
+    {
+      id: 'no_bdla_mrc',
+      withBdla: false,
+      acc: 'mrc',
+      shortLabel: '🪇 Solo Maracas',
+      dockLabel: '🎯 SIN Bandola · Solo Maracas',
+      desc: 'Modo Práctica SIN Bandola: claqueta previa + Maracas solas para que toques tú la Bandola',
+      gains: [0.0, 0.0, 1.18],
+      scoreKey: 'maracas',
+    },
+    {
+      id: 'no_bdla_ctro',
+      withBdla: false,
+      acc: 'ctro',
+      shortLabel: '🎸 Solo Cuatro',
+      dockLabel: '🎯 SIN Bandola · Solo Cuatro',
+      desc: 'Modo Práctica SIN Bandola: claqueta previa + Cuatro solo (y Bajo en tríos) para que toques tú la Bandola',
+      gains: [0.0, 1.12, 0.0],
+      scoreKey: 'cuatro',
+    },
+    {
+      id: 'no_bdla_all',
+      withBdla: false,
+      acc: 'all',
+      shortLabel: '🎶 Cuatro y Maracas',
+      dockLabel: '🎯 SIN Bandola · Cuatro y Maracas',
+      desc: 'Modo Práctica SIN Bandola: pista completa de Cuatro y Maracas con claqueta previa para tocar encima',
+      gains: [0.0, 1.06, 1.08],
+      scoreKey: 'conjunto',
+    },
+  ];
+
+  const MODE_BY_ID = Object.fromEntries(ENSEMBLE_MODES.map((m) => [m.id, m]));
+
   const state = {
     catalog: null,
     activeView: 'home',
@@ -17,35 +92,62 @@
     // Audio dock state
     currentPiece: null,
     currentSpeedIdx: 2, // 0=lento, 1=medio, 2=concierto/objetivo
-    pieceVariantIdx: {}, // slug -> active accompaniment index (0=sola, 1=maracas, 2=cuatro, 3=conjunto)
+    pieceModeMap: {}, // slug -> mode id in ENSEMBLE_MODES
     fineRate: 1.0,
     loop: false,
   };
 
-  function getVarIdx(piece) {
-    if (!piece || !piece.variants || !piece.variants.length) return 0;
-    const idx = state.pieceVariantIdx[piece.slug] || 0;
-    return Math.max(0, Math.min(idx, piece.variants.length - 1));
+  function getPieceModeId(piece) {
+    if (!piece || !piece.hasEnsemble) return 'bdla';
+    const saved = state.pieceModeMap[piece.slug];
+    if (saved && MODE_BY_ID[saved]) return saved;
+    return piece.isTrio ? 'bdla_ctro' : 'bdla';
   }
 
-  function getActiveSource(piece) {
+  function getPieceMode(piece) {
+    return MODE_BY_ID[getPieceModeId(piece)] || ENSEMBLE_MODES[0];
+  }
+
+  function getActiveScoreAssets(piece) {
     if (!piece) return null;
-    if (piece.variants && piece.variants.length) {
-      return piece.variants[getVarIdx(piece)];
+    if (piece.scoreVariants) {
+      const m = getPieceMode(piece);
+      if (piece.scoreVariants[m.scoreKey]) {
+        return { ...piece, ...piece.scoreVariants[m.scoreKey] };
+      }
     }
     return piece;
   }
 
   function renderVariantBarHtml(piece, compact = false) {
-    if (!piece.variants || piece.variants.length <= 1) return '';
-    const curV = getVarIdx(piece);
+    if (!piece || !piece.hasEnsemble) return '';
+    const curId = getPieceModeId(piece);
+    const ctroSuffix = piece.isTrio ? '+Bajo' : '';
+    const withBdlaModes = ENSEMBLE_MODES.filter((m) => m.withBdla);
+    const noBdlaModes = ENSEMBLE_MODES.filter((m) => !m.withBdla);
+
+    const fmtLbl = (m) => {
+      if (!piece.isTrio) return m.shortLabel;
+      if (m.id === 'bdla_ctro') return `🎸 +Cuatro${ctroSuffix}`;
+      if (m.id === 'no_bdla_ctro') return `🎸 Cuatro${ctroSuffix}`;
+      return m.shortLabel;
+    };
+
     return `
-      <div class="variant-bar">
-        <span class="variant-lbl">${compact ? '🎧 Acompañamiento llanero (4 etapas):' : '🧪 Laboratorio Llanero — Elige acompañamiento (cambia en vivo):'}</span>
-        <div class="variant-pills">
-          ${piece.variants.map((vr, vIdx) => `
-            <button class="variant-pill ${vIdx === curV ? 'active' : ''}" data-variant-slug="${piece.slug}" data-variant-idx="${vIdx}" title="${vr.desc}">
-              ${vr.shortLabel}
+      <div class="variant-bar" data-ensemble-bar="${piece.slug}">
+        <div class="variant-row">
+          <span class="variant-lbl">${compact ? '🔊 Con Bandola:' : '🔊 Escuchar con Bandola:'}</span>
+          ${withBdlaModes.map((m) => `
+            <button class="variant-pill ${m.id === curId ? 'active' : ''}" data-mode-slug="${piece.slug}" data-mode-id="${m.id}" title="${m.desc}">
+              ${fmtLbl(m)}
+            </button>
+          `).join('')}
+        </div>
+        <div class="variant-row variant-row-practice">
+          <span class="variant-lbl practice-lbl">${compact ? '🎯 Sin Bandola:' : '🎯 Practicar SIN Bandola (tú tocas):'}</span>
+          ${noBdlaModes.map((m) => `
+            <button class="variant-pill practice-pill ${m.id === curId ? 'active' : ''}" data-mode-slug="${piece.slug}" data-mode-id="${m.id}" title="${m.desc}">
+              ${fmtLbl(m)}
             </button>
           `).join('')}
         </div>
@@ -163,15 +265,15 @@
       audioBox.innerHTML = `<p class="muted-small" style="padding-top:8px;">Este volumen es documental/visual o sus piezas se consultan en el catálogo general.</p>`;
     } else {
       audioBox.innerHTML = bookPieces.map((p) => {
-        const src = getActiveSource(p);
-        const isPlaying = state.currentPiece && state.currentPiece.slug === p.slug;
+        const src = getActiveScoreAssets(p);
+        const isCurrent = state.currentPiece && state.currentPiece.slug === p.slug;
         return `
         <div class="reader-audio-item" data-piece-slug="${p.slug}">
           <span class="reader-audio-title"><span class="badge badge-terra">${p.badge}</span> ${p.shortTitle}</span>
           ${renderVariantBarHtml(p, true)}
           <div class="mini-speed-row">
-            ${src.speeds.map((sp, sIdx) => `
-              <button class="mini-btn ${isPlaying && state.currentSpeedIdx === sIdx ? 'playing' : ''}" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.label}</button>
+            ${p.speeds.map((sp, sIdx) => `
+              <button class="mini-btn ${isCurrent && state.currentSpeedIdx === sIdx ? 'playing' : ''}" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.label}</button>
             `).join('')}
             <button class="mini-btn" data-modal-slug="${p.slug}" title="Ver partitura individual">🎼</button>
             <a class="mini-btn" href="${src.scorePdf}" download title="Descargar partitura PDF">PDF</a>
@@ -268,6 +370,7 @@
         <p style="font-size:12px; color:var(--green); margin:4px 0 10px 0;"><strong>Filiación clásica:</strong> ${tech.etudeLin}</p>
 
         ${piece ? `
+          ${renderVariantBarHtml(piece, false)}
           <div class="piece-speeds" style="margin-bottom:10px;">
             ${piece.speeds.map((sp, sIdx) => `
               <button class="btn btn-sm ${sIdx === 2 ? 'btn-primary' : 'btn-ghost'}" data-play-slug="${piece.slug}" data-speed-idx="${sIdx}">
@@ -303,27 +406,31 @@
     const cat = state.studioFilter;
 
     state.filteredPieces = state.catalog.pieces.filter((p) => {
-      if (cat !== 'ALL' && p.category !== cat) return false;
+      if (cat === 'ENSEMBLE') {
+        if (!p.hasEnsemble) return false;
+      } else if (cat !== 'ALL' && p.category !== cat) {
+        return false;
+      }
       if (!q) return true;
       return norm(`${p.title} ${p.badge} ${p.categoryLabel} ${p.timeSig} ${p.slug}`).includes(q);
     });
 
-    el('studioResultsMeta').textContent = `Mostrando ${state.filteredPieces.length} de ${state.catalog.pieces.length} partituras con audio y archivos editables`;
+    el('studioResultsMeta').textContent = `Mostrando ${state.filteredPieces.length} de ${state.catalog.pieces.length} partituras (${state.catalog.stats.totalEnsemblePieces || 194} con Conjunto Llanero interactivo y modo Sin Bandola)`;
 
     const grid = el('piecesGrid');
     grid.innerHTML = state.filteredPieces.map((p) => {
       const isPlaying = state.currentPiece && state.currentPiece.slug === p.slug;
-      const src = getActiveSource(p);
+      const src = getActiveScoreAssets(p);
       return `
         <article class="piece-card ${isPlaying ? 'playing-card' : ''}" data-card-slug="${p.slug}">
           <div class="piece-top">
             <span class="badge ${p.category.startsWith('CONCIERTO') ? 'badge-terra' : 'badge-primary'}">${p.categoryShort} · ${p.badge}</span>
-            <span class="piece-meta-mono">${p.timeSig} · ${p.bars} comp.</span>
+            <span class="piece-meta-mono">${p.timeSig} · ${p.bars} comp.${p.hasEnsemble ? ' · 🎶 Conjunto' : ''}</span>
           </div>
           <div class="piece-title">${p.title}</div>
           ${renderVariantBarHtml(p, false)}
           <div class="piece-speeds">
-            ${src.speeds.map((sp, sIdx) => `
+            ${p.speeds.map((sp, sIdx) => `
               <button class="mini-btn ${isPlaying && state.currentSpeedIdx === sIdx ? 'playing' : ''}" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">
                 ▶ ${sp.icon} ${sp.label} (${sp.bpm})
               </button>
@@ -367,23 +474,26 @@
   function openScoreModalByPiece(slug) {
     const p = state.catalog.pieces.find((x) => x.slug === slug);
     if (!p) return;
-    const src = getActiveSource(p);
+    const src = getActiveScoreAssets(p);
+    const curMode = getPieceMode(p);
     el('scoreModal').setAttribute('data-open-slug', p.slug);
     el('modalBadge').textContent = `${p.categoryShort} · ${p.badge}`;
-    el('modalTitle').textContent = p.variants && p.variants.length > 1
-      ? `${p.title} — [${src.label}]`
+    el('modalTitle').textContent = p.hasEnsemble
+      ? `${p.title} — [${curMode.dockLabel}]`
       : p.title;
     el('modalImg').src = src.scoreImg;
-    const varPills = (p.variants && p.variants.length > 1)
-      ? p.variants.map((vr, vIdx) => `
-          <button class="variant-pill ${vIdx === getVarIdx(p) ? 'active' : ''}" data-variant-slug="${p.slug}" data-variant-idx="${vIdx}" title="${vr.desc}">
-            ${vr.shortLabel}
+
+    const modalModesHtml = p.hasEnsemble
+      ? ENSEMBLE_MODES.map((m) => `
+          <button class="variant-pill ${!m.withBdla ? 'practice-pill' : ''} ${m.id === curMode.id ? 'active' : ''}" data-mode-slug="${p.slug}" data-mode-id="${m.id}" title="${m.desc}">
+            ${m.withBdla ? m.shortLabel : `🎯 ${m.shortLabel}`}
           </button>
         `).join('')
       : '';
+
     el('modalActions').innerHTML = `
-      ${varPills}
-      ${src.speeds.map((sp, sIdx) => `
+      ${modalModesHtml}
+      ${p.speeds.map((sp, sIdx) => `
         <button class="btn btn-sm btn-ghost" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.icon} ${sp.label} (${sp.bpm})</button>
       `).join('')}
       <a class="btn btn-sm btn-secondary" href="${src.scorePdf}" download>⬇️ Descargar PDF</a>
@@ -403,34 +513,402 @@
     el('scoreModal').hidden = false;
   }
 
-  // ==================== AUDIO ENGINE & DOCK ====================
+  // ==================== DUAL AUDIO ENGINE (HTML5 <audio> + WEB AUDIO MULTI-STEM MIXER) ====================
   const audio = el('audioEngine');
+
+  const stemEngine = {
+    ctx: null,
+    comp: null,
+    gains: null, // [gainBdla, gainCtro, gainMrc]
+    sources: null, // [srcBdla, srcCtro, srcMrc]
+    cache: new Map(), // key `${slug}::${speedIdx}` -> { bdla: AudioBuffer, ctro: AudioBuffer, mrc: AudioBuffer, duration: number }
+    maxCacheEntries: 6,
+    activeKey: null,
+    buffers: null,
+    duration: 0,
+    offsetSec: 0,
+    startedAtCtxTime: 0,
+    effRate: 1.0,
+    isPlaying: false,
+    isLoading: false,
+    loadToken: 0,
+    genId: 0,
+    rafId: null,
+  };
+
+  function ensureAudioContext() {
+    if (!stemEngine.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -1.5;
+      comp.knee.value = 6;
+      comp.ratio.value = 12;
+      comp.attack.value = 0.003;
+      comp.release.value = 0.08;
+      comp.connect(ctx.destination);
+
+      const gB = ctx.createGain();
+      const gC = ctx.createGain();
+      const gM = ctx.createGain();
+      gB.connect(comp);
+      gC.connect(comp);
+      gM.connect(comp);
+
+      stemEngine.ctx = ctx;
+      stemEngine.comp = comp;
+      stemEngine.gains = [gB, gC, gM];
+    }
+    if (stemEngine.ctx.state === 'suspended') {
+      stemEngine.ctx.resume().catch(() => {});
+    }
+    return stemEngine.ctx;
+  }
+
+  function isUsingStems() {
+    return Boolean(state.currentPiece && state.currentPiece.hasEnsemble);
+  }
+
+  function isPlayerPaused() {
+    if (isUsingStems()) return !stemEngine.isPlaying;
+    return audio.paused;
+  }
+
+  function getStemCurrentTime() {
+    if (!stemEngine.buffers) return stemEngine.offsetSec || 0;
+    if (!stemEngine.isPlaying || !stemEngine.ctx) {
+      return Math.max(0, Math.min(stemEngine.offsetSec, stemEngine.duration || 0));
+    }
+    const elapsed = Math.max(0, stemEngine.ctx.currentTime - stemEngine.startedAtCtxTime) * stemEngine.effRate;
+    const raw = stemEngine.offsetSec + elapsed;
+    if (state.loop && stemEngine.duration > 0) {
+      return raw % stemEngine.duration;
+    }
+    return Math.min(raw, stemEngine.duration);
+  }
+
+  function stopStemSourcesOnly() {
+    stemEngine.genId += 1;
+    if (stemEngine.sources) {
+      stemEngine.sources.forEach((s) => {
+        if (s) {
+          try { s.onended = null; s.stop(); } catch (_) {}
+          try { s.disconnect(); } catch (_) {}
+        }
+      });
+      stemEngine.sources = null;
+    }
+    stemEngine.isPlaying = false;
+    if (stemEngine.rafId) {
+      cancelAnimationFrame(stemEngine.rafId);
+      stemEngine.rafId = null;
+    }
+  }
+
+  function applyStemGains(piece, immediate = false) {
+    if (!stemEngine.gains || !stemEngine.ctx) return;
+    const mode = getPieceMode(piece);
+    const now = stemEngine.ctx.currentTime;
+    mode.gains.forEach((gVal, idx) => {
+      const param = stemEngine.gains[idx].gain;
+      param.cancelScheduledValues(now);
+      if (immediate) {
+        param.setValueAtTime(gVal, now);
+      } else {
+        param.setTargetAtTime(gVal, now, 0.015);
+      }
+    });
+  }
+
+  function updateScrubberUi(curSec, durSec) {
+    el('curTimeLbl').textContent = fmtTime(curSec);
+    el('durTimeLbl').textContent = fmtTime(durSec);
+    if (durSec > 0) {
+      el('seekSlider').value = Math.round((curSec / durSec) * 1000);
+    } else {
+      el('seekSlider').value = 0;
+    }
+  }
+
+  function tickStemProgress() {
+    if (!stemEngine.isPlaying) return;
+    const cur = getStemCurrentTime();
+    updateScrubberUi(cur, stemEngine.duration);
+    if (!state.loop && stemEngine.duration > 0 && cur >= stemEngine.duration - 0.02) {
+      stopStemSourcesOnly();
+      stemEngine.offsetSec = 0;
+      el('playPauseBtn').textContent = '▶';
+      updateScrubberUi(0, stemEngine.duration);
+      return;
+    }
+    stemEngine.rafId = requestAnimationFrame(tickStemProgress);
+  }
+
+  function startStemPlaybackFromOffset(offsetSec) {
+    if (!stemEngine.buffers || !state.currentPiece) return;
+    const ctx = ensureAudioContext();
+    stopStemSourcesOnly();
+
+    const dur = stemEngine.duration;
+    const safeOffset = Math.max(0, Math.min(offsetSec, Math.max(0, dur - 0.05)));
+    stemEngine.offsetSec = safeOffset;
+
+    const sp = state.currentPiece.speeds[state.currentSpeedIdx] || state.currentPiece.speeds[0];
+    const baseRate = sp ? (sp.baseRate || 1.0) : 1.0;
+    const eff = Math.max(0.45, Math.min(1.6, baseRate * state.fineRate));
+    stemEngine.effRate = eff;
+
+    applyStemGains(state.currentPiece, true);
+
+    const myGen = stemEngine.genId;
+    const bufs = [stemEngine.buffers.bdla, stemEngine.buffers.ctro, stemEngine.buffers.mrc];
+    const srcs = bufs.map((buf, idx) => {
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = state.loop;
+      src.playbackRate.value = eff;
+      src.connect(stemEngine.gains[idx]);
+      return src;
+    });
+
+    srcs[0].onended = () => {
+      if (stemEngine.genId !== myGen) return;
+      if (!state.loop) {
+        stopStemSourcesOnly();
+        stemEngine.offsetSec = 0;
+        el('playPauseBtn').textContent = '▶';
+        updateScrubberUi(0, stemEngine.duration);
+      }
+    };
+
+    const tStart = ctx.currentTime + 0.012;
+    srcs.forEach((s) => s.start(tStart, safeOffset));
+    stemEngine.sources = srcs;
+    stemEngine.startedAtCtxTime = tStart;
+    stemEngine.isPlaying = true;
+    el('playPauseBtn').textContent = '⏸';
+    stemEngine.rafId = requestAnimationFrame(tickStemProgress);
+  }
+
+  function pauseStemPlayback() {
+    if (!stemEngine.isPlaying) return;
+    stemEngine.offsetSec = getStemCurrentTime();
+    stopStemSourcesOnly();
+    el('playPauseBtn').textContent = '▶';
+  }
+
+  function seekPlayerTo(targetSec) {
+    if (isUsingStems()) {
+      const clamped = Math.max(0, Math.min(targetSec, stemEngine.duration || 0));
+      if (stemEngine.isPlaying) {
+        startStemPlaybackFromOffset(clamped);
+      } else {
+        stemEngine.offsetSec = clamped;
+        updateScrubberUi(clamped, stemEngine.duration || 0);
+      }
+    } else if (audio.duration) {
+      audio.currentTime = Math.max(0, Math.min(targetSec, audio.duration));
+    }
+  }
+
+  async function fetchAndDecodeStemSet(piece, speedIdx) {
+    const cacheKey = `${piece.slug}::${speedIdx}`;
+    if (stemEngine.cache.has(cacheKey)) {
+      const hit = stemEngine.cache.get(cacheKey);
+      stemEngine.cache.delete(cacheKey);
+      stemEngine.cache.set(cacheKey, hit);
+      return hit;
+    }
+
+    const ctx = ensureAudioContext();
+    const sp = piece.speeds[speedIdx];
+    const urls = [sp.stems.bdla, sp.stems.ctro, sp.stems.mrc];
+    const decoded = await Promise.all(
+      urls.map(async (u) => {
+        const r = await fetch(u);
+        if (!r.ok) throw new Error(`HTTP ${r.status} loading ${u}`);
+        const ab = await r.arrayBuffer();
+        return ctx.decodeAudioData(ab);
+      })
+    );
+
+    const entry = {
+      bdla: decoded[0],
+      ctro: decoded[1],
+      mrc: decoded[2],
+      duration: Math.max(decoded[0].duration, decoded[1].duration, decoded[2].duration),
+    };
+
+    if (stemEngine.cache.size >= stemEngine.maxCacheEntries) {
+      const oldestKey = stemEngine.cache.keys().next().value;
+      stemEngine.cache.delete(oldestKey);
+    }
+    stemEngine.cache.set(cacheKey, entry);
+    return entry;
+  }
 
   function applyEffectivePlaybackRate() {
     if (!state.currentPiece) return;
-    const src = getActiveSource(state.currentPiece);
-    const sp = src.speeds[state.currentSpeedIdx] || src.speeds[0];
+    const sp = state.currentPiece.speeds[state.currentSpeedIdx] || state.currentPiece.speeds[0];
     const baseRate = sp ? (sp.baseRate || 1.0) : 1.0;
     const eff = Math.max(0.45, Math.min(1.6, baseRate * state.fineRate));
-    audio.preservesPitch = true;
-    audio.mozPreservesPitch = true;
-    audio.webkitPreservesPitch = true;
-    audio.playbackRate = eff;
     el('fineRateLbl').textContent = `${state.fineRate.toFixed(2)}×`;
+
+    if (isUsingStems()) {
+      if (stemEngine.isPlaying && stemEngine.ctx && stemEngine.sources) {
+        stemEngine.offsetSec = getStemCurrentTime();
+        stemEngine.startedAtCtxTime = stemEngine.ctx.currentTime;
+        stemEngine.effRate = eff;
+        stemEngine.sources.forEach((s) => {
+          if (s) s.playbackRate.value = eff;
+        });
+      } else {
+        stemEngine.effRate = eff;
+      }
+    } else {
+      audio.preservesPitch = true;
+      audio.mozPreservesPitch = true;
+      audio.webkitPreservesPitch = true;
+      audio.playbackRate = eff;
+    }
   }
 
-  function loadAndPlayPiece(slug, speedIdx = 2, autoPlay = true, preserveTime = false) {
+  function updateDockMetadataAndControls() {
+    const piece = state.currentPiece;
+    if (!piece) return;
+    const src = getActiveScoreAssets(piece);
+    const sp = piece.speeds[state.currentSpeedIdx] || piece.speeds[0];
+    const mode = getPieceMode(piece);
+
+    el('dockBadge').textContent = `${piece.categoryShort} · ${piece.badge}`;
+    el('dockTitle').textContent = piece.title;
+    const ensLabel = piece.hasEnsemble ? ` · ${mode.dockLabel}` : '';
+    el('dockSub').textContent = `${sp.icon} ${sp.label} (${sp.bpm} BPM)${ensLabel} · Compás ${piece.timeSig}`;
+    el('dockViewScoreBtn').hidden = false;
+    el('dockDownloadMp3').href = sp.url;
+    if (el('dockDownloadPdf')) el('dockDownloadPdf').href = src.scorePdf;
+    el('dockDownloadMscz').href = src.mscz;
+
+    const dockVarBox = el('dockVariantPills');
+    if (dockVarBox) {
+      if (piece.hasEnsemble) {
+        dockVarBox.hidden = false;
+        const flipTargetId = mode.withBdla
+          ? (mode.acc === 'sola' ? 'no_bdla_all' : `no_bdla_${mode.acc}`)
+          : `bdla_${mode.acc}`;
+        dockVarBox.innerHTML = `
+          ${ENSEMBLE_MODES.filter((m) => m.withBdla).map((m) => {
+            const targetId = (!mode.withBdla && m.acc !== 'sola') ? `no_bdla_${m.acc}` : m.id;
+            const targetMode = MODE_BY_ID[targetId];
+            const isActive = (targetId === mode.id);
+            const extraCls = (!mode.withBdla && m.acc !== 'sola') ? 'practice-pill' : '';
+            return `<button class="variant-pill ${extraCls} ${isActive ? 'active' : ''}" data-mode-slug="${piece.slug}" data-mode-id="${targetId}" title="${targetMode.desc}">${targetMode.shortLabel}</button>`;
+          }).join('')}
+          <button class="variant-pill mute-toggle-pill ${!mode.withBdla ? 'active' : ''}" data-mode-slug="${piece.slug}" data-mode-id="${flipTargetId}" title="Alternar al instante Con Bandola / SIN Bandola (pista para tocar tú encima)">
+            ${mode.withBdla ? '🎯 Practicar SIN Bandola' : '🔊 Volver CON Bandola'}
+          </button>
+        `;
+      } else {
+        dockVarBox.hidden = true;
+        dockVarBox.innerHTML = '';
+      }
+    }
+
+    const pillsBox = el('dockSpeedPills');
+    pillsBox.innerHTML = piece.speeds.map((sItem, idx) => `
+      <button class="speed-pill ${idx === state.currentSpeedIdx ? 'active' : ''}" data-dock-speed="${idx}">
+        ${sItem.icon} ${sItem.label} (${sItem.bpm})
+      </button>
+    `).join('');
+  }
+
+  function refreshActiveViewsForModeChange(slug) {
+    updateDockMetadataAndControls();
+    // Update active state of any visible mode buttons for this slug without full scroll jump!
+    const piece = state.catalog.pieces.find((x) => x.slug === slug);
+    if (!piece) return;
+    const curId = getPieceModeId(piece);
+    document.querySelectorAll(`[data-ensemble-bar="${slug}"] [data-mode-id]`).forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.modeId === curId);
+    });
+    if (!el('scoreModal').hidden && el('scoreModal').getAttribute('data-open-slug') === slug) {
+      openScoreModalByPiece(slug);
+    }
+  }
+
+  async function loadAndPlayPiece(slug, speedIdx = 2, autoPlay = true, preserveTime = false) {
     const piece = state.catalog.pieces.find((p) => p.slug === slug);
     if (!piece) return;
-    const src = getActiveSource(piece);
-    const validIdx = Math.max(0, Math.min(speedIdx, src.speeds.length - 1));
-    const sp = src.speeds[validIdx];
+    const validIdx = Math.max(0, Math.min(speedIdx, piece.speeds.length - 1));
+    const sp = piece.speeds[validIdx];
 
-    const prevTime = preserveTime ? (audio.currentTime || 0) : 0;
-    const sameUrl = state.currentPiece && state.currentPiece.slug === slug && audio.getAttribute('data-src') === sp.url;
+    const prevTime = preserveTime
+      ? (isUsingStems() ? getStemCurrentTime() : (audio.currentTime || 0))
+      : 0;
+
     state.currentPiece = piece;
     state.currentSpeedIdx = validIdx;
+    updateDockMetadataAndControls();
 
+    if (state.activeView === 'studio') {
+      renderStudioGrid();
+    } else if (state.activeView === 'reader') {
+      renderReaderBook();
+    }
+
+    // ---- BRANCH A: MULTI-STEM ENSEMBLE ENGINE (194 MUSICAL PIECES) ----
+    if (piece.hasEnsemble && sp.stems) {
+      if (!audio.paused) audio.pause();
+      const targetKey = `${slug}::${validIdx}`;
+      const myToken = ++stemEngine.loadToken;
+
+      if (stemEngine.activeKey === targetKey && stemEngine.buffers) {
+        applyStemGains(piece, false);
+        if (autoPlay && !stemEngine.isPlaying) {
+          startStemPlaybackFromOffset(preserveTime ? prevTime : stemEngine.offsetSec);
+        } else if (!autoPlay) {
+          updateScrubberUi(stemEngine.offsetSec, stemEngine.duration);
+        }
+        return;
+      }
+
+      stopStemSourcesOnly();
+      stemEngine.isLoading = true;
+      el('dockSub').textContent = `⏳ Cargando pistas de conjunto (${sp.label} ${sp.bpm} BPM)...`;
+
+      try {
+        const entry = await fetchAndDecodeStemSet(piece, validIdx);
+        if (myToken !== stemEngine.loadToken) return;
+        stemEngine.isLoading = false;
+        stemEngine.activeKey = targetKey;
+        stemEngine.buffers = entry;
+        stemEngine.duration = entry.duration;
+        stemEngine.offsetSec = (preserveTime && prevTime < entry.duration - 0.2) ? prevTime : 0;
+        updateDockMetadataAndControls();
+        updateScrubberUi(stemEngine.offsetSec, entry.duration);
+        if (autoPlay) {
+          startStemPlaybackFromOffset(stemEngine.offsetSec);
+        } else {
+          el('playPauseBtn').textContent = '▶';
+        }
+      } catch (err) {
+        console.error('Fallback a MP3 simple por error en stems:', err);
+        stemEngine.isLoading = false;
+        audio.src = sp.url;
+        audio.loop = state.loop;
+        applyEffectivePlaybackRate();
+        if (autoPlay) audio.play().catch(() => {});
+      }
+      return;
+    }
+
+    // ---- BRANCH B: STANDARD HTML5 <audio> ENGINE (MECHANICAL EXERCISES) ----
+    stopStemSourcesOnly();
+    stemEngine.activeKey = null;
+    stemEngine.buffers = null;
+    el('playPauseBtn').textContent = '▶';
+
+    const sameUrl = audio.getAttribute('data-src') === sp.url;
     if (!sameUrl) {
       audio.src = sp.url;
       audio.setAttribute('data-src', sp.url);
@@ -446,47 +924,116 @@
     }
     audio.loop = state.loop;
     applyEffectivePlaybackRate();
-
-    // Update Dock UI
-    el('dockBadge').textContent = `${piece.categoryShort} · ${piece.badge}`;
-    el('dockTitle').textContent = piece.title;
-    const varSuffix = (piece.variants && piece.variants.length > 1) ? ` · ${src.shortLabel}` : '';
-    el('dockSub').textContent = `${sp.icon} Modo ${sp.label} (${sp.bpm} BPM)${varSuffix} · Compás ${piece.timeSig}`;
-    el('dockViewScoreBtn').hidden = false;
-    el('dockDownloadMp3').href = sp.url;
-    if (el('dockDownloadPdf')) el('dockDownloadPdf').href = src.scorePdf;
-    el('dockDownloadMscz').href = src.mscz;
-
-    const dockVarBox = el('dockVariantPills');
-    if (dockVarBox) {
-      if (piece.variants && piece.variants.length > 1) {
-        const curV = getVarIdx(piece);
-        dockVarBox.hidden = false;
-        dockVarBox.innerHTML = piece.variants.map((vr, idx) => `
-          <button class="variant-pill ${idx === curV ? 'active' : ''}" data-variant-slug="${piece.slug}" data-variant-idx="${idx}" title="${vr.desc}">
-            ${vr.shortLabel}
-          </button>
-        `).join('');
-      } else {
-        dockVarBox.hidden = true;
-        dockVarBox.innerHTML = '';
-      }
-    }
-
-    const pillsBox = el('dockSpeedPills');
-    pillsBox.innerHTML = src.speeds.map((sItem, idx) => `
-      <button class="speed-pill ${idx === validIdx ? 'active' : ''}" data-dock-speed="${idx}">
-        ${sItem.icon} ${sItem.label} (${sItem.bpm})
-      </button>
-    `).join('');
-
     if (autoPlay) {
       audio.play().catch(() => {});
     }
-    if (state.activeView === 'studio') {
-      renderStudioGrid();
-    } else if (state.activeView === 'reader') {
-      renderReaderBook();
+  }
+
+  function selectEnsembleMode(slug, modeId) {
+    if (!MODE_BY_ID[modeId]) return;
+    state.pieceModeMap[slug] = modeId;
+    const isCur = state.currentPiece && state.currentPiece.slug === slug;
+
+    if (isCur && stemEngine.buffers && stemEngine.activeKey === `${slug}::${state.currentSpeedIdx}`) {
+      applyStemGains(state.currentPiece, false);
+      refreshActiveViewsForModeChange(slug);
+      if (!stemEngine.isPlaying) {
+        startStemPlaybackFromOffset(stemEngine.offsetSec);
+      }
+      return;
+    }
+
+    const spIdx = isCur ? state.currentSpeedIdx : 1; // Medio por defecto al iniciar práctica de conjunto
+    loadAndPlayPiece(slug, spIdx, true, false);
+    if (!el('scoreModal').hidden && el('scoreModal').getAttribute('data-open-slug') === slug) {
+      openScoreModalByPiece(slug);
+    }
+  }
+
+  // Client-side stereo WAV mix exporter so students can download any `Sin Bandola` or `Conjunto` mix!
+  async function downloadCurrentActiveTrack(e) {
+    const piece = state.currentPiece;
+    if (!piece || !piece.hasEnsemble) return; // let native <a download> handle plain MP3
+    const mode = getPieceMode(piece);
+    if (mode.id === 'bdla' && !piece.isTrio) return; // plain solo MP3 already matches!
+
+    e.preventDefault();
+    const origText = el('dockDownloadMp3').textContent;
+    el('dockDownloadMp3').textContent = '⏳ Mezclando...';
+    try {
+      const entry = await fetchAndDecodeStemSet(piece, state.currentSpeedIdx);
+      const sr = entry.bdla.sampleRate;
+      const len = Math.max(entry.bdla.length, entry.ctro.length, entry.mrc.length);
+      const [gB, gC, gM] = mode.gains;
+
+      const getCh = (buf, ch) => buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1));
+      const bL = getCh(entry.bdla, 0), bR = getCh(entry.bdla, 1);
+      const cL = getCh(entry.ctro, 0), cR = getCh(entry.ctro, 1);
+      const mL = getCh(entry.mrc, 0), mR = getCh(entry.mrc, 1);
+
+      const wavBytes = 44 + len * 4;
+      const ab = new ArrayBuffer(wavBytes);
+      const dv = new DataView(ab);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+
+      writeStr(0, 'RIFF');
+      dv.setUint32(4, wavBytes - 8, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      dv.setUint32(16, 16, true);
+      dv.setUint16(20, 1, true); // PCM
+      dv.setUint16(22, 2, true); // Stereo
+      dv.setUint32(24, sr, true);
+      dv.setUint32(28, sr * 4, true);
+      dv.setUint16(32, 4, true);
+      dv.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      dv.setUint32(40, len * 4, true);
+
+      let pos = 44;
+      for (let i = 0; i < len; i++) {
+        let sL = (i < bL.length ? bL[i] * gB : 0) + (i < cL.length ? cL[i] * gC : 0) + (i < mL.length ? mL[i] * gM : 0);
+        let sR = (i < bR.length ? bR[i] * gB : 0) + (i < cR.length ? cR[i] * gC : 0) + (i < mR.length ? mR[i] * gM : 0);
+        if (sL > 0.96) sL = 0.96; else if (sL < -0.96) sL = -0.96;
+        if (sR > 0.96) sR = 0.96; else if (sR < -0.96) sR = -0.96;
+        dv.setInt16(pos, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+        dv.setInt16(pos + 2, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+        pos += 4;
+      }
+
+      const sp = piece.speeds[state.currentSpeedIdx];
+      const blob = new Blob([ab], { type: 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${piece.slug}_${mode.id}_${sp.label.toLowerCase()}_${sp.bpm}bpm.wav`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (err) {
+      console.error('Error exportando mezcla WAV:', err);
+    } finally {
+      el('dockDownloadMp3').textContent = origText;
+    }
+  }
+
+  function togglePlayPause() {
+    if (!state.currentPiece && state.catalog?.pieces?.length) {
+      loadAndPlayPiece(state.catalog.pieces[0].slug, 2, true);
+      return;
+    }
+    if (isUsingStems()) {
+      if (stemEngine.isPlaying) {
+        pauseStemPlayback();
+      } else if (stemEngine.buffers && stemEngine.activeKey === `${state.currentPiece.slug}::${state.currentSpeedIdx}`) {
+        startStemPlaybackFromOffset(stemEngine.offsetSec);
+      } else {
+        loadAndPlayPiece(state.currentPiece.slug, state.currentSpeedIdx, true);
+      }
+    } else {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
     }
   }
 
@@ -566,17 +1113,9 @@
         return;
       }
 
-      const varBtn = e.target.closest('[data-variant-slug]');
-      if (varBtn) {
-        const vSlug = varBtn.dataset.variantSlug;
-        const vIdx = parseInt(varBtn.dataset.variantIdx || '0', 10);
-        state.pieceVariantIdx[vSlug] = vIdx;
-        const isCur = state.currentPiece && state.currentPiece.slug === vSlug;
-        const spIdx = isCur ? state.currentSpeedIdx : 1; // default to Medio (92 BPM) when starting fresh!
-        loadAndPlayPiece(vSlug, spIdx, true, isCur && !audio.paused);
-        if (!el('scoreModal').hidden && el('scoreModal').getAttribute('data-open-slug') === vSlug) {
-          openScoreModalByPiece(vSlug);
-        }
+      const modeBtn = e.target.closest('[data-mode-slug]');
+      if (modeBtn) {
+        selectEnsembleMode(modeBtn.dataset.modeSlug, modeBtn.dataset.modeId);
         return;
       }
 
@@ -588,7 +1127,7 @@
 
       const dockSp = e.target.closest('[data-dock-speed]');
       if (dockSp && state.currentPiece) {
-        const wasPlaying = !audio.paused;
+        const wasPlaying = !isPlayerPaused();
         loadAndPlayPiece(state.currentPiece.slug, parseInt(dockSp.dataset.dockSpeed, 10), wasPlaying);
         return;
       }
@@ -651,30 +1190,40 @@
     });
 
     // Dock controls
-    el('playPauseBtn').addEventListener('click', () => {
-      if (!state.currentPiece && state.catalog?.pieces?.length) {
-        loadAndPlayPiece(state.catalog.pieces[0].slug, 2, true);
-        return;
-      }
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
+    el('playPauseBtn').addEventListener('click', togglePlayPause);
+    el('seekBackBtn').addEventListener('click', () => {
+      const cur = isUsingStems() ? getStemCurrentTime() : (audio.currentTime || 0);
+      seekPlayerTo(cur - 5);
     });
-    el('seekBackBtn').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 5); });
-    el('seekFwdBtn').addEventListener('click', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5); });
+    el('seekFwdBtn').addEventListener('click', () => {
+      const cur = isUsingStems() ? getStemCurrentTime() : (audio.currentTime || 0);
+      seekPlayerTo(cur + 5);
+    });
     el('prevTrackBtn').addEventListener('click', () => stepAdjacentPiece(-1));
     el('nextTrackBtn').addEventListener('click', () => stepAdjacentPiece(1));
     el('loopToggleBtn').addEventListener('click', () => {
       state.loop = !state.loop;
       audio.loop = state.loop;
+      if (stemEngine.sources) {
+        if (stemEngine.isPlaying) {
+          // Capture modular offset before toggling loop flag on active buffer sources
+          const cur = getStemCurrentTime();
+          stemEngine.offsetSec = cur;
+          if (stemEngine.ctx) stemEngine.startedAtCtxTime = stemEngine.ctx.currentTime;
+        }
+        stemEngine.sources.forEach((s) => { if (s) s.loop = state.loop; });
+      }
       el('loopToggleBtn').classList.toggle('active', state.loop);
     });
     el('dockViewScoreBtn').addEventListener('click', () => {
       if (state.currentPiece) openScoreModalByPiece(state.currentPiece.slug);
     });
+    el('dockDownloadMp3').addEventListener('click', downloadCurrentActiveTrack);
 
     el('seekSlider').addEventListener('input', (e) => {
-      if (audio.duration) {
-        audio.currentTime = (parseFloat(e.target.value) / 1000) * audio.duration;
+      const dur = isUsingStems() ? stemEngine.duration : audio.duration;
+      if (dur) {
+        seekPlayerTo((parseFloat(e.target.value) / 1000) * dur);
       }
     });
     el('fineRateSlider').addEventListener('input', (e) => {
@@ -682,16 +1231,17 @@
       applyEffectivePlaybackRate();
     });
 
-    audio.addEventListener('play', () => { el('playPauseBtn').textContent = '⏸'; });
-    audio.addEventListener('pause', () => { el('playPauseBtn').textContent = '▶'; });
+    audio.addEventListener('play', () => { if (!isUsingStems()) el('playPauseBtn').textContent = '⏸'; });
+    audio.addEventListener('pause', () => { if (!isUsingStems()) el('playPauseBtn').textContent = '▶'; });
     audio.addEventListener('loadedmetadata', () => {
-      el('durTimeLbl').textContent = fmtTime(audio.duration);
-      applyEffectivePlaybackRate();
+      if (!isUsingStems()) {
+        el('durTimeLbl').textContent = fmtTime(audio.duration);
+        applyEffectivePlaybackRate();
+      }
     });
     audio.addEventListener('timeupdate', () => {
-      el('curTimeLbl').textContent = fmtTime(audio.currentTime);
-      if (audio.duration) {
-        el('seekSlider').value = Math.round((audio.currentTime / audio.duration) * 1000);
+      if (!isUsingStems()) {
+        updateScrubberUi(audio.currentTime, audio.duration || 0);
       }
     });
 
@@ -713,8 +1263,7 @@
       }
       if (e.code === 'Space' && state.currentPiece) {
         e.preventDefault();
-        if (audio.paused) audio.play().catch(() => {});
-        else audio.pause();
+        togglePlayPause();
       }
     });
   }
@@ -741,9 +1290,13 @@
     renderPlatesGallery();
     bindEvents();
 
-    // Pre-select Concert Etude No. 1 in Dock (without autoplay) so player is ready on 1st click
+    // Pre-select Concert Etude No. 1 metadata in Dock without network fetch until user clicks Play!
     const firstEtude = state.catalog.pieces.find((p) => p.slug.startsWith('Concierto_Estudio_01'));
-    if (firstEtude) loadAndPlayPiece(firstEtude.slug, 2, false);
+    if (firstEtude) {
+      state.currentPiece = firstEtude;
+      state.currentSpeedIdx = 2;
+      updateDockMetadataAndControls();
+    }
   }
 
   init().catch((err) => {

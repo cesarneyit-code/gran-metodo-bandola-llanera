@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=54bd56fb" />
+  <link rel="stylesheet" href="assets/styles.css?v=f2e479e4" />
 </head>
 <body>
   <!-- HEADER -->
@@ -52,7 +52,8 @@
           <p class="hero-lead">
             Diseñado para lectores de partitura (<code>Sol 8vb + TAB</code> de 4 órdenes: <code>4ª La2 · 3ª Re3 · 2ª La3 · 1ª Mi4</code>).
             Estudia desde cualquier computador, tableta o teléfono con visor página por página sin cortes, reproductor en
-            <strong>tres velocidades con claqueta previa y bucle</strong> y descarga directa de PDFs, <code>.mscz</code> (MuseScore 4), <code>.musicxml</code> y <code>.ly</code>.
+            <strong>tres velocidades con claqueta previa, bucle y Conjunto Llanero interactivo (Cuatro y Maracas, con Bandola o pista SIN Bandola para practicar encima)</strong>,
+            y descarga directa de PDFs, <code>.mscz</code> (MuseScore 4), <code>.musicxml</code> y <code>.ly</code>.
           </p>
           <div class="hero-cta-row">
             <button class="btn btn-primary" data-jump-book="libro1_p1">📗 Leer desde Cero: Libro Primero (La Bandola, Púa y Lecc. 1–30)</button>
@@ -64,7 +65,7 @@
           <div class="stat-box"><span class="stat-num" id="statBooksTotal">28</span><span class="stat-lbl">Volúmenes PDF (+ 1 Unificado)</span></div>
           <div class="stat-box"><span class="stat-num">6 + 15</span><span class="stat-lbl">6 Libros + 15 Cuadernos Suplementarios</span></div>
           <div class="stat-box"><span class="stat-num" id="statPiecesTotal">361</span><span class="stat-lbl">Partituras + Archivos .mscz</span></div>
-          <div class="stat-box"><span class="stat-num" id="statMp3Total">1092</span><span class="stat-lbl">Pistas MP3 con Claqueta</span></div>
+          <div class="stat-box"><span class="stat-num" id="statMp3Total">1083</span><span class="stat-lbl">Pistas MP3 con Claqueta</span></div>
         </div>
       </div>
 
@@ -237,7 +238,7 @@
         <div class="rate-row">
           <label for="fineRateSlider" class="muted-small">Ajuste fino: <strong id="fineRateLbl">1.00×</strong></label>
           <input type="range" id="fineRateSlider" min="65" max="125" value="100" class="rate-slider" />
-          <a id="dockDownloadMp3" class="dock-dl" href="#" download title="Descargar MP3 actual">⬇️ MP3</a>
+          <a id="dockDownloadMp3" class="dock-dl" href="#" download title="Descargar pista actual (mezcla seleccionada con o sin Bandola)">⬇️ Pista</a>
           <a id="dockDownloadPdf" class="dock-dl" href="#" download title="Descargar Partitura en PDF">⬇️ PDF</a>
           <a id="dockDownloadMscz" class="dock-dl" href="#" download title="Descargar editable MuseScore 4 (.mscz)">⬇️ .mscz</a>
         </div>
@@ -245,6 +246,6 @@
     </div>
   </footer>
 
-  <script src="assets/app.js?v=35b3acad"></script>
+  <script src="assets/app.js?v=47bcd5f8"></script>
 </body>
 </html>

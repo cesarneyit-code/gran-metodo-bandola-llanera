@@ -1092,23 +1092,41 @@ code {
   color: #fff;
 }
 
-/* ACCOMPANIMENT VARIATION SELECTOR (EXPERIMENTAL ENSEMBLE LAB) */
+/* ACCOMPANIMENT & PRACTICE-WITHOUT-BANDOLA MIXER BAR (194 MUSICAL PIECES) */
 .variant-bar {
-  margin: 6px 0 7px 0;
-  padding: 6px 8px;
+  margin: 6px 0 8px 0;
+  padding: 7px 9px;
   border-radius: 8px;
   background: var(--bg-warm);
   border: 1px solid var(--border-col);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.variant-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.variant-row-practice {
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-col);
 }
 
 .variant-lbl {
-  display: block;
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  color: var(--green);
+  margin-right: 3px;
+}
+
+.variant-lbl.practice-lbl {
   color: var(--terra);
-  margin-bottom: 4px;
 }
 
 .variant-pills {
@@ -1123,6 +1141,7 @@ code {
 
 .dock-variants {
   justify-content: flex-end;
+  align-items: center;
 }
 
 .variant-pill {
@@ -1130,7 +1149,7 @@ code {
   background: var(--bg-surface);
   color: var(--ink-main);
   border-radius: 99px;
-  padding: 3px 9px;
+  padding: 3px 8px;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -1145,6 +1164,29 @@ code {
 .variant-pill.active {
   background: var(--green);
   border-color: var(--green);
+  color: #fff;
+}
+
+.variant-pill.practice-pill:hover {
+  border-color: var(--terra);
+  color: var(--terra);
+}
+
+.variant-pill.practice-pill.active {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--terra-soft);
+}
+
+.variant-pill.mute-toggle-pill {
+  border-color: var(--terra);
+  color: var(--terra);
+}
+
+.variant-pill.mute-toggle-pill.active {
+  background: var(--terra);
+  border-color: var(--terra);
   color: #fff;
 }
 
