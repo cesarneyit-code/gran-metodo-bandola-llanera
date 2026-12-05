@@ -1,5 +1,5 @@
 \version "2.24.4"
-#(set-global-staff-size 17.6)
+#(set-global-staff-size 15.8)
 
 \paper {
   paper-width = 175\mm
@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 82
+        \tempo 4 = 76
         \key d \major
         \time 3/4
-        d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D (1: Guía mudo -1)" } b8-1\downbow d'8^\markup { \tiny \bold "-1" }\upbow a'4-1\downbow | g'4-1\downbow^\markup { \sans \bold \small "G (2: Arrastre cantado /)" }\glissando b'4-1\downbow a'4-1\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } cis'4-1\downbow\glissando e'4-1\downbow | d'4^\markup { \tiny \bold "-1" }\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D (1: Guía mudo -1)" } b8-1\downbow d'8^\markup { \tiny \bold "-1" }\upbow a'4-1\downbow | g'4-1\downbow^\markup { \sans \bold \small "G (2: Arrastre cantado /)" }\glissando b'4-1\downbow a'4-1\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } cis'4-1\downbow\glissando e'4-1\downbow | d'2^\markup { \tiny \bold "-1" }\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } d4\downbow^\markup { \tiny \italic "ap." } | \break b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm (Guía mudo -1)" } fis'8-1\downbow a'8^\markup { \tiny \bold "-1" }\upbow b'4-3\downbow | e4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em (Arrastre cantado /)" } g'4-2\downbow\glissando b'4-2\downbow | a'8-1\downbow^\markup { \sans \bold \small "A7" } g'8^\markup { \tiny \bold "-1" }\upbow e'4\downbow cis'4-3\downbow | d'4-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -33,7 +33,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \time 3/4
-        <d\3>4 <b\2>8 <d'\2>8 <a'\1>4 | <g'\1>4\glissando <b'\1>4 <a'\1>4 | <a,\4>4 <cis'\2>4\glissando <e'\2>4 | <d'\2>4 <d\4 fis\3 d'\2 a'\1>2 | \bar "|."
+        <d\3>4 <b\2>8 <d'\2>8 <a'\1>4 | <g'\1>4\glissando <b'\1>4 <a'\1>4 | <a,\4>4 <cis'\2>4\glissando <e'\2>4 | <d'\2>2 <d\3>4 | <b,\4>4 <fis'\1>8 <a'\1>8 <b'\1>4 | <e\3>4 <g'\1>4\glissando <b'\1>4 | <a'\1>8 <g'\1>8 <e'\1>4 <cis'\2>4 | <d'\2>4 <d\4 fis\3 d'\2 a'\1>2 | \bar "|."
       }
     >>
     

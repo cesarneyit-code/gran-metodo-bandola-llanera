@@ -1,5 +1,5 @@
 \version "2.24.4"
-#(set-global-staff-size 17.6)
+#(set-global-staff-size 15.8)
 
 \paper {
   paper-width = 175\mm
@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 92
+        \tempo 4 = 84
         \key d \major
         \time 3/4
-        << \new Voice { \voiceOne r4^\markup { \sans \bold \small "D" } fis'8-1\downbow a'8^\markup { \tiny \bold "-1" }\upbow cis''4-3\downbow | \voiceOne b'4.-1\downbow^\markup { \sans \bold \small "Bm" } a'8^\markup { \tiny \bold "-1" }\upbow e'4-3\downbow^\markup { \circle \tiny \bold "2" } | \voiceOne r4^\markup { \sans \bold \small "Em (Pos. III)" } g'8-1\downbow a'8-3\upbow b'4-4\downbow | \voiceOne a'4-2\downbow(^\markup { \tiny \bold "P.O." }^\markup { \sans \bold \small "A7" } g'4)-1 cis'4-2\downbow | \voiceOne d'4-2\downbow^\markup { \circle \tiny \bold "2" }^\markup { \sans \bold \small "D/F#" } <e' cis''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | \voiceOne <b g'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G" } g'8-2\downbow(^\markup { \tiny \bold "H" } a'8)-4 g'4-2\downbow | \voiceOne cis'8-3\downbow^\markup { \sans \bold \small "A7" } b8-1\upbow a4\downbow e'4_\markup { \italic \bold "a↑" } | \voiceOne <a fis'>2._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "D" } | \bar "|." } \new Voice { \voiceTwo d2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,2.-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo e2.-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo fis2.-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo g2.-3\downbow^\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo d2.\downbow^\markup { \tiny \italic "ap." } | } >>
+        << \new Voice { \voiceOne r4^\markup { \sans \bold \small "D" } fis'8-1\downbow a'8^\markup { \tiny \bold "-1" }\upbow cis''4-3\downbow-> | \voiceOne b'4.-1\downbow^\markup { \sans \bold \small "Bm" } a'8^\markup { \tiny \bold "-1" }\upbow e'4-3\downbow^\markup { \circle \tiny \bold "2" } | \voiceOne r4^\markup { \sans \bold \small "Em (Pos. III)" } g'8-1\downbow a'8-3\upbow b'4-4\downbow | \voiceOne a'4-2\downbow(^\markup { \tiny \bold "P.O." }^\markup { \sans \bold \small "A7" } g'4)-1 cis'4-2\downbow | \break \voiceOne d'4-2\downbow^\markup { \circle \tiny \bold "2" }^\markup { \sans \bold \small "D/F#" } <e' cis''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | \voiceOne <b g'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G" } g'8-2\downbow(^\markup { \tiny \bold "H" } a'8)-4 g'4-2\downbow | \voiceOne cis'8-3\downbow^\markup { \sans \bold \small "A7" } b8-1\upbow a4\downbow e'4_\markup { \italic \bold "a↑" } | \voiceOne <a fis'>2._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "D" } | \bar "|." } \new Voice { \voiceTwo d2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,2.-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo e2.-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo fis2.-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo g2.-3\downbow^\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo d2.\downbow^\markup { \tiny \italic "ap." } | } >>
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
