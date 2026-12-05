@@ -35,18 +35,18 @@
       "badgeClass": "badge-terra",
       "title": "Las Primeras Lecciones de Bandola Llanera — Parte 1 (La Bandola, la Púa y Lecciones 1 a 30)",
       "description": "¡Empieza aquí! Incluye Guía Visual 0 (Anatomía de la Bandola Llanera y sus 4 cuerdas), Guías I–IV (tipos de púa, agarre en 5 pasos, postura y lectura Sol 8vb + TAB) y Lecciones 1 a 30.",
-      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=c5f568c7",
+      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=7ef80120",
       "pages": [
         "img/paginas/libro1_p1/p-01.webp?v=61779cb9",
-        "img/paginas/libro1_p1/p-02.webp?v=c00936db",
-        "img/paginas/libro1_p1/p-03.webp?v=27ecf3b0",
+        "img/paginas/libro1_p1/p-02.webp?v=2f8132c1",
+        "img/paginas/libro1_p1/p-03.webp?v=13654b60",
         "img/paginas/libro1_p1/p-04.webp?v=5ff6f377",
         "img/paginas/libro1_p1/p-05.webp?v=4e3dedfa",
-        "img/paginas/libro1_p1/p-06.webp?v=c10dce92",
+        "img/paginas/libro1_p1/p-06.webp?v=cfefdd47",
         "img/paginas/libro1_p1/p-07.webp?v=15d0459d",
-        "img/paginas/libro1_p1/p-08.webp?v=64886526",
-        "img/paginas/libro1_p1/p-09.webp?v=6cfcf86b",
-        "img/paginas/libro1_p1/p-10.webp?v=49a75cfc",
+        "img/paginas/libro1_p1/p-08.webp?v=8a19cbfd",
+        "img/paginas/libro1_p1/p-09.webp?v=d77950a2",
+        "img/paginas/libro1_p1/p-10.webp?v=29647b90",
         "img/paginas/libro1_p1/p-11.webp?v=765fdee2",
         "img/paginas/libro1_p1/p-12.webp?v=b844f1ca",
         "img/paginas/libro1_p1/p-13.webp?v=abcd30f4",
@@ -54,9 +54,9 @@
         "img/paginas/libro1_p1/p-15.webp?v=70ceab45",
         "img/paginas/libro1_p1/p-16.webp?v=c7e66dd9",
         "img/paginas/libro1_p1/p-17.webp?v=7506a2b9",
-        "img/paginas/libro1_p1/p-18.webp?v=282ec608",
+        "img/paginas/libro1_p1/p-18.webp?v=b5a18d38",
         "img/paginas/libro1_p1/p-19.webp?v=958766ea",
-        "img/paginas/libro1_p1/p-20.webp?v=89173c16",
+        "img/paginas/libro1_p1/p-20.webp?v=b2601fad",
         "img/paginas/libro1_p1/p-21.webp?v=a7e1dbb6",
         "img/paginas/libro1_p1/p-22.webp?v=cea840cd",
         "img/paginas/libro1_p1/p-23.webp?v=890431d4",
@@ -104,7 +104,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento I — Cuaderno de Escalas e Intervalos (Nivel 1: E.1 a E.6)",
       "description": "Escalas mayores, menores melódicas/armónicas y terceras/sextas llaneras en primera posición.",
-      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=a511475d",
+      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=60022098",
       "pages": [
         "img/paginas/sup1_n1/p-01.webp?v=5f54290b",
         "img/paginas/sup1_n1/p-02.webp?v=f1ba1060",
@@ -120,7 +120,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento II — Gimnasio Diario de la Púa y Arpegios P-m-a-c (Nivel 1: G.1 a G.6)",
       "description": "Rutinas diarias de cruces de púa, independencia P-m-a-c y coordinación mecánica.",
-      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=5997d40b",
+      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=d082b255",
       "pages": [
         "img/paginas/sup2_n1/p-01.webp?v=d797ca34",
         "img/paginas/sup2_n1/p-02.webp?v=ce4cec95",
@@ -136,7 +136,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento III — Primeros Estudios Característicos (Nivel 1: Estudios I a IV)",
       "description": "Cuatro estudios melódicos sobre zonas tímbricas Z1–Z4, ligados, arpegios y jalao con bordón.",
-      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=6793e0e7",
+      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=287c5108",
       "pages": [
         "img/paginas/sup3_n1/p-01.webp?v=c10517eb",
         "img/paginas/sup3_n1/p-02.webp?v=3f933541"
@@ -477,8 +477,8 @@
       "tag": "★ Guía Visual 0 · La Bandola",
       "title": "Guía Visual 0 — Anatomía de la Bandola Llanera: Caja Piriforme, Cuerdas y Afinación",
       "description": "Partes ilustradas del instrumento, maderas, tiro vibrante (46–50 cm), los 4 órdenes simples y equivalencia directa con la guitarra clásica.",
-      "pdf": "files/laminas_pdf/lamina_pua_0_Lamina_Pua_0.pdf?v=1c54f668",
-      "img": "img/laminas/lamina_pua_0/p-01.webp?v=d81b178b"
+      "pdf": "files/laminas_pdf/lamina_pua_0_Lamina_Pua_0.pdf?v=dcb4a1e0",
+      "img": "img/laminas/lamina_pua_0/p-01.webp?v=6757d98b"
     },
     {
       "id": "lamina_pua_1",
@@ -486,7 +486,7 @@
       "tag": "Guía Visual I · Púa",
       "title": "Guía Visual I — Tipos de Púa: Formas, Materiales, Calibres y Biseles",
       "description": "Comparativa acústica de nylon texturizado, Ultex, carey sintético, grosores (0.88–1.5 mm) y geometría de puntas.",
-      "pdf": "files/laminas_pdf/lamina_pua_1_Lamina_Pua_I.pdf?v=2cdb03c4",
+      "pdf": "files/laminas_pdf/lamina_pua_1_Lamina_Pua_I.pdf?v=4f6466f5",
       "img": "img/laminas/lamina_pua_1/p-01.webp?v=02d9fbe2"
     },
     {
@@ -495,7 +495,7 @@
       "tag": "Guía Visual II · Agarre",
       "title": "Guía Visual II — Cómo Agarrar la Púa en 5 Pasos y Cuatro Escuelas",
       "description": "Pinza de gatillo lateral p+i con uña retraída ≥4 mm, óvalo tenar blando (2–3/10) y abanico libre m-a-c.",
-      "pdf": "files/laminas_pdf/lamina_pua_2_Lamina_Pua_II.pdf?v=6a4737a0",
+      "pdf": "files/laminas_pdf/lamina_pua_2_Lamina_Pua_II.pdf?v=ca4e4eca",
       "img": "img/laminas/lamina_pua_2/p-01.webp?v=ea9fe94c"
     },
     {
@@ -504,8 +504,8 @@
       "tag": "Guía Visual III · Postura",
       "title": "Guía Visual III — Postura con Correa, Muñeca Neutra y Zonas Z1–Z4",
       "description": "Los 3 puntos de contacto, puente del 75% desde la guitarra clásica y las 4 zonas tímbricas de Fernando Sor.",
-      "pdf": "files/laminas_pdf/lamina_pua_3_Lamina_Pua_III.pdf?v=06646038",
-      "img": "img/laminas/lamina_pua_3/p-01.webp?v=3853f6df"
+      "pdf": "files/laminas_pdf/lamina_pua_3_Lamina_Pua_III.pdf?v=be371e2b",
+      "img": "img/laminas/lamina_pua_3/p-01.webp?v=678f41c6"
     },
     {
       "id": "lamina_pua_4",
@@ -1461,10 +1461,10 @@
       "timeSig": "4/4",
       "bpm": 62,
       "bars": 8,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_03_Susurro_y_Press_Alternado_score.pdf?v=ba90e07e",
-      "mscz": "files/musescore/L1_Lecc_03_Susurro_y_Press_Alternado.mscz?v=0adc56e9",
+      "scorePdf": "files/partituras_pdf/L1_Lecc_03_Susurro_y_Press_Alternado_score.pdf?v=0b3f947e",
+      "mscz": "files/musescore/L1_Lecc_03_Susurro_y_Press_Alternado.mscz?v=af7ae8e7",
       "musicxml": "files/fuentes/L1_Lecc_03_Susurro_y_Press_Alternado.musicxml?v=fa55c303",
-      "ly": "files/fuentes/L1_Lecc_03_Susurro_y_Press_Alternado.ly?v=9ff71574",
+      "ly": "files/fuentes/L1_Lecc_03_Susurro_y_Press_Alternado.ly?v=bb8cb742",
       "speeds": [
         {
           "label": "Lento",
@@ -1488,89 +1488,89 @@
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_03_Susurro_y_Press_Alternado.webp?v=8ee0ff9d"
+      "scoreImg": "img/partituras/L1_Lecc_03_Susurro_y_Press_Alternado.webp?v=630cfca8"
     },
     {
       "slug": "L1_Lecc_04_Igualacion_Arrancando_Arriba",
       "badge": "4",
-      "title": "Lección 4 — Alternado en Corcheas (∏ ∨) e Inversión (∨ ∏)",
-      "shortTitle": "Alternado en Corcheas (∏ ∨) e Inversión (∨ ∏)",
+      "title": "Lección 4 — Alternado en Corcheas (∏ ∨) e Inversión Completa (∨ ∏)",
+      "shortTitle": "Alternado en Corcheas (∏ ∨) e Inversión Completa (∨ ∏)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
       "bpm": 68,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_04_Igualacion_Arrancando_Arriba_score.pdf?v=b82400cd",
-      "mscz": "files/musescore/L1_Lecc_04_Igualacion_Arrancando_Arriba.mscz?v=fd6b92a9",
-      "musicxml": "files/fuentes/L1_Lecc_04_Igualacion_Arrancando_Arriba.musicxml?v=a1c6d051",
-      "ly": "files/fuentes/L1_Lecc_04_Igualacion_Arrancando_Arriba.ly?v=ed908616",
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_04_Igualacion_Arrancando_Arriba_score.pdf?v=1009be71",
+      "mscz": "files/musescore/L1_Lecc_04_Igualacion_Arrancando_Arriba.mscz?v=feb3147a",
+      "musicxml": "files/fuentes/L1_Lecc_04_Igualacion_Arrancando_Arriba.musicxml?v=d211fce5",
+      "ly": "files/fuentes/L1_Lecc_04_Igualacion_Arrancando_Arriba.ly?v=982e5795",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
           "bpm": 56,
-          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_lento_56bpm.mp3?v=615d8ac0",
+          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_lento_56bpm.mp3?v=ef106166",
           "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
           "bpm": 68,
-          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_medio_68bpm.mp3?v=c9a0b0ff",
+          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_medio_68bpm.mp3?v=1baaeed6",
           "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
           "bpm": 82,
-          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_objetivo_82bpm.mp3?v=bae129b3",
+          "url": "files/audios_mp3/L1_Lecc_04_Igualacion_Arrancando_Arriba_objetivo_82bpm.mp3?v=6752a84d",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_04_Igualacion_Arrancando_Arriba.webp?v=101f446f"
+      "scoreImg": "img/partituras/L1_Lecc_04_Igualacion_Arrancando_Arriba.webp?v=7721a038"
     },
     {
       "slug": "L1_Lecc_05_Cruces_Externos_e_Internos",
       "badge": "5",
-      "title": "Lección 5 — Saltos en Negras y Cruces entre Cuerdas Vecinas",
-      "shortTitle": "Saltos en Negras y Cruces entre Cuerdas Vecinas",
+      "title": "Lección 5 — Saltos en Negras y Cruces Externos e Internos (Curva en U)",
+      "shortTitle": "Saltos en Negras y Cruces Externos e Internos (Curva en U)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
       "bpm": 68,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_05_Cruces_Externos_e_Internos_score.pdf?v=c80dd491",
-      "mscz": "files/musescore/L1_Lecc_05_Cruces_Externos_e_Internos.mscz?v=a38ff8ac",
-      "musicxml": "files/fuentes/L1_Lecc_05_Cruces_Externos_e_Internos.musicxml?v=b43461ba",
-      "ly": "files/fuentes/L1_Lecc_05_Cruces_Externos_e_Internos.ly?v=1157eb69",
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_05_Cruces_Externos_e_Internos_score.pdf?v=a1e0275e",
+      "mscz": "files/musescore/L1_Lecc_05_Cruces_Externos_e_Internos.mscz?v=0ba6ccfd",
+      "musicxml": "files/fuentes/L1_Lecc_05_Cruces_Externos_e_Internos.musicxml?v=aa31c3b6",
+      "ly": "files/fuentes/L1_Lecc_05_Cruces_Externos_e_Internos.ly?v=484845b4",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
           "bpm": 56,
-          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_lento_56bpm.mp3?v=8252abbd",
+          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_lento_56bpm.mp3?v=082f947c",
           "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
           "bpm": 68,
-          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_medio_68bpm.mp3?v=bc3e411b",
+          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_medio_68bpm.mp3?v=482cb3c8",
           "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
           "bpm": 80,
-          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_objetivo_80bpm.mp3?v=2eafa4aa",
+          "url": "files/audios_mp3/L1_Lecc_05_Cruces_Externos_e_Internos_objetivo_80bpm.mp3?v=acf82275",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_05_Cruces_Externos_e_Internos.webp?v=2bc3d26b"
+      "scoreImg": "img/partituras/L1_Lecc_05_Cruces_Externos_e_Internos.webp?v=98cb00a5"
     },
     {
       "slug": "L1_Lecc_06_Preludio_Brisa_del_Meta",
@@ -1584,10 +1584,10 @@
       "timeSig": "3/4",
       "bpm": 76,
       "bars": 8,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_06_Preludio_Brisa_del_Meta_score.pdf?v=ecc8aaf3",
-      "mscz": "files/musescore/L1_Lecc_06_Preludio_Brisa_del_Meta.mscz?v=8dbfad53",
+      "scorePdf": "files/partituras_pdf/L1_Lecc_06_Preludio_Brisa_del_Meta_score.pdf?v=383506bf",
+      "mscz": "files/musescore/L1_Lecc_06_Preludio_Brisa_del_Meta.mscz?v=d48f3379",
       "musicxml": "files/fuentes/L1_Lecc_06_Preludio_Brisa_del_Meta.musicxml?v=5a4fc9fd",
-      "ly": "files/fuentes/L1_Lecc_06_Preludio_Brisa_del_Meta.ly?v=7f773594",
+      "ly": "files/fuentes/L1_Lecc_06_Preludio_Brisa_del_Meta.ly?v=b005fc44",
       "speeds": [
         {
           "label": "Lento",
@@ -1611,7 +1611,7 @@
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_06_Preludio_Brisa_del_Meta.webp?v=94918d4a"
+      "scoreImg": "img/partituras/L1_Lecc_06_Preludio_Brisa_del_Meta.webp?v=be319ccf"
     },
     {
       "slug": "L1_Lecc_07_Base_1a_Bordones_Redondas",

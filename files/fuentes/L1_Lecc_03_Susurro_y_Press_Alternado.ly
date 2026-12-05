@@ -1,5 +1,5 @@
 \version "2.24.4"
-#(set-global-staff-size 16.5)
+#(set-global-staff-size 15.6)
 
 \paper {
   paper-width = 175\mm
