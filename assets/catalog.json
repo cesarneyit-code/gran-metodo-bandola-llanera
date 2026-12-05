@@ -3,7 +3,7 @@
     "totalBooks": 28,
     "totalPlates": 16,
     "totalPieces": 361,
-    "totalMp3Files": 1083
+    "totalMp3Files": 1092
   },
   "shelves": [
     {
@@ -45,7 +45,7 @@
       "badgeClass": "badge-terra",
       "title": "Las Primeras Lecciones de Bandola Llanera — Parte 1 (La Bandola, la Púa y Lecciones 1 a 30)",
       "description": "¡Empieza aquí! Incluye Guía Visual 0 (Anatomía de la Bandola Llanera y sus 4 cuerdas), Guías I–IV (tipos de púa, agarre en 5 pasos, postura y lectura Sol 8vb + TAB) y Lecciones 1 a 30.",
-      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=cd380727",
+      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=ed69fd97",
       "pages": [
         "img/paginas/libro1_p1/p-01.webp?v=61779cb9",
         "img/paginas/libro1_p1/p-02.webp?v=37fabba9",
@@ -56,7 +56,7 @@
         "img/paginas/libro1_p1/p-07.webp?v=0c2022e5",
         "img/paginas/libro1_p1/p-08.webp?v=ac156f07",
         "img/paginas/libro1_p1/p-09.webp?v=6e604bb6",
-        "img/paginas/libro1_p1/p-10.webp?v=d9a1971d",
+        "img/paginas/libro1_p1/p-10.webp?v=1ff1742e",
         "img/paginas/libro1_p1/p-11.webp?v=765fdee2",
         "img/paginas/libro1_p1/p-12.webp?v=b844f1ca",
         "img/paginas/libro1_p1/p-13.webp?v=7a330467",
@@ -114,7 +114,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento I — Cuaderno de Escalas e Intervalos (Nivel 1: E.1 a E.6)",
       "description": "Escalas mayores, menores melódicas/armónicas y terceras/sextas llaneras en primera posición.",
-      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=cff47494",
+      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=44203b9e",
       "pages": [
         "img/paginas/sup1_n1/p-01.webp?v=52ccdd39",
         "img/paginas/sup1_n1/p-02.webp?v=b81b22d5",
@@ -130,7 +130,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento II — Gimnasio Diario de la Púa y Arpegios P-m-a-c (Nivel 1: G.1 a G.6)",
       "description": "Rutinas diarias de cruces de púa, independencia P-m-a-c y coordinación mecánica.",
-      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=4f87ba7e",
+      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=8d83e232",
       "pages": [
         "img/paginas/sup2_n1/p-01.webp?v=294b1285",
         "img/paginas/sup2_n1/p-02.webp?v=232bc4b5",
@@ -146,7 +146,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento III — Primeros Estudios Característicos (Nivel 1: Estudios I a IV)",
       "description": "Cuatro estudios melódicos sobre zonas tímbricas Z1–Z4, ligados, arpegios y jalao con bordón.",
-      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=4a5b5b69",
+      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=f428d3e0",
       "pages": [
         "img/paginas/sup3_n1/p-01.webp?v=2744997e",
         "img/paginas/sup3_n1/p-02.webp?v=d20cb18e",
@@ -1901,7 +1901,145 @@
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_06_Preludio_Brisa_del_Meta.webp?v=2dcb9c76"
+      "scoreImg": "img/partituras/L1_Lecc_06_Preludio_Brisa_del_Meta.webp?v=2dcb9c76",
+      "variants": [
+        {
+          "id": "sola",
+          "label": "Bandola sola",
+          "shortLabel": "🪕 Sola",
+          "desc": "Cuerdas al aire sin acompañamiento",
+          "scorePdf": "files/partituras_pdf/L1_Lecc_06_Preludio_Brisa_del_Meta_score.pdf?v=b576d85e",
+          "scoreImg": "img/partituras/L1_Lecc_06_Preludio_Brisa_del_Meta.webp?v=2dcb9c76",
+          "mscz": "files/musescore/L1_Lecc_06_Preludio_Brisa_del_Meta.mscz?v=58ee52f4",
+          "musicxml": "files/fuentes/L1_Lecc_06_Preludio_Brisa_del_Meta.musicxml?v=ecf758a3",
+          "ly": "files/fuentes/L1_Lecc_06_Preludio_Brisa_del_Meta.ly?v=847f4e6a",
+          "speeds": [
+            {
+              "label": "Lento",
+              "icon": "🐢",
+              "bpm": 72,
+              "url": "files/audios_mp3/L1_Lecc_06_Preludio_Brisa_del_Meta_lento_72bpm.mp3?v=410afe02",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Medio",
+              "icon": "🚶",
+              "bpm": 92,
+              "url": "files/audios_mp3/L1_Lecc_06_Preludio_Brisa_del_Meta_medio_92bpm.mp3?v=b37fccf5",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Objetivo",
+              "icon": "🔥",
+              "bpm": 112,
+              "url": "files/audios_mp3/L1_Lecc_06_Preludio_Brisa_del_Meta_objetivo_112bpm.mp3?v=a33a43d0",
+              "baseRate": 1.0
+            }
+          ]
+        },
+        {
+          "id": "maracas",
+          "label": "+ Solo Maracas",
+          "shortLabel": "🪇 + Maracas",
+          "desc": "Pulso llanero de capachos (Macho y Hembra)",
+          "scorePdf": "files/partituras_pdf/L1_Lecc_06_Var1_Con_Maracas_score.pdf?v=80b336f3",
+          "scoreImg": "img/partituras/L1_Lecc_06_Var1_Con_Maracas.webp?v=687e09a9",
+          "mscz": "files/musescore/L1_Lecc_06_Var1_Con_Maracas.mscz?v=d815a019",
+          "musicxml": "files/fuentes/L1_Lecc_06_Var1_Con_Maracas.musicxml?v=314f6b37",
+          "ly": "files/fuentes/L1_Lecc_06_Var1_Con_Maracas.ly?v=97e7b338",
+          "speeds": [
+            {
+              "label": "Lento",
+              "icon": "🐢",
+              "bpm": 72,
+              "url": "files/audios_mp3/L1_Lecc_06_Var1_Con_Maracas_lento_72bpm.mp3?v=b3aee513",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Medio",
+              "icon": "🚶",
+              "bpm": 92,
+              "url": "files/audios_mp3/L1_Lecc_06_Var1_Con_Maracas_medio_92bpm.mp3?v=29d67056",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Objetivo",
+              "icon": "🔥",
+              "bpm": 112,
+              "url": "files/audios_mp3/L1_Lecc_06_Var1_Con_Maracas_objetivo_112bpm.mp3?v=93e5c650",
+              "baseRate": 1.0
+            }
+          ]
+        },
+        {
+          "id": "cuatro",
+          "label": "+ Solo Cuatro",
+          "shortLabel": "🎸 + Cuatro",
+          "desc": "Armonía de Cuatro llanero con frenao (ch)",
+          "scorePdf": "files/partituras_pdf/L1_Lecc_06_Var2_Con_Cuatro_score.pdf?v=ebf14533",
+          "scoreImg": "img/partituras/L1_Lecc_06_Var2_Con_Cuatro.webp?v=03b97670",
+          "mscz": "files/musescore/L1_Lecc_06_Var2_Con_Cuatro.mscz?v=dc884219",
+          "musicxml": "files/fuentes/L1_Lecc_06_Var2_Con_Cuatro.musicxml?v=91acd53a",
+          "ly": "files/fuentes/L1_Lecc_06_Var2_Con_Cuatro.ly?v=1b2fe05b",
+          "speeds": [
+            {
+              "label": "Lento",
+              "icon": "🐢",
+              "bpm": 72,
+              "url": "files/audios_mp3/L1_Lecc_06_Var2_Con_Cuatro_lento_72bpm.mp3?v=d59a9e3d",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Medio",
+              "icon": "🚶",
+              "bpm": 92,
+              "url": "files/audios_mp3/L1_Lecc_06_Var2_Con_Cuatro_medio_92bpm.mp3?v=b36ed3bc",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Objetivo",
+              "icon": "🔥",
+              "bpm": 112,
+              "url": "files/audios_mp3/L1_Lecc_06_Var2_Con_Cuatro_objetivo_112bpm.mp3?v=f28b73eb",
+              "baseRate": 1.0
+            }
+          ]
+        },
+        {
+          "id": "conjunto",
+          "label": "+ Cuatro y Maracas",
+          "shortLabel": "🎶 + Cuatro y Maracas",
+          "desc": "Conjunto completo con corte llanero en c. 8",
+          "scorePdf": "files/partituras_pdf/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas_score.pdf?v=2786e2a4",
+          "scoreImg": "img/partituras/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas.webp?v=8c5aa1c9",
+          "mscz": "files/musescore/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas.mscz?v=5add8108",
+          "musicxml": "files/fuentes/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas.musicxml?v=31278b91",
+          "ly": "files/fuentes/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas.ly?v=6af86750",
+          "speeds": [
+            {
+              "label": "Lento",
+              "icon": "🐢",
+              "bpm": 72,
+              "url": "files/audios_mp3/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas_lento_72bpm.mp3?v=d7b15404",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Medio",
+              "icon": "🚶",
+              "bpm": 92,
+              "url": "files/audios_mp3/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas_medio_92bpm.mp3?v=678b826f",
+              "baseRate": 1.0
+            },
+            {
+              "label": "Objetivo",
+              "icon": "🔥",
+              "bpm": 112,
+              "url": "files/audios_mp3/L1_Lecc_06_Var3_Con_Cuatro_y_Maracas_objetivo_112bpm.mp3?v=3ec314ca",
+              "baseRate": 1.0
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "L1_Lecc_07_Base_1a_Bordones_Redondas",

@@ -17,9 +17,41 @@
     // Audio dock state
     currentPiece: null,
     currentSpeedIdx: 2, // 0=lento, 1=medio, 2=concierto/objetivo
+    pieceVariantIdx: {}, // slug -> active accompaniment index (0=sola, 1=maracas, 2=cuatro, 3=conjunto)
     fineRate: 1.0,
     loop: false,
   };
+
+  function getVarIdx(piece) {
+    if (!piece || !piece.variants || !piece.variants.length) return 0;
+    const idx = state.pieceVariantIdx[piece.slug] || 0;
+    return Math.max(0, Math.min(idx, piece.variants.length - 1));
+  }
+
+  function getActiveSource(piece) {
+    if (!piece) return null;
+    if (piece.variants && piece.variants.length) {
+      return piece.variants[getVarIdx(piece)];
+    }
+    return piece;
+  }
+
+  function renderVariantBarHtml(piece, compact = false) {
+    if (!piece.variants || piece.variants.length <= 1) return '';
+    const curV = getVarIdx(piece);
+    return `
+      <div class="variant-bar">
+        <span class="variant-lbl">${compact ? '🎧 Acompañamiento llanero (4 etapas):' : '🧪 Laboratorio Llanero — Elige acompañamiento (cambia en vivo):'}</span>
+        <div class="variant-pills">
+          ${piece.variants.map((vr, vIdx) => `
+            <button class="variant-pill ${vIdx === curV ? 'active' : ''}" data-variant-slug="${piece.slug}" data-variant-idx="${vIdx}" title="${vr.desc}">
+              ${vr.shortLabel}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
 
   const el = (id) => document.getElementById(id);
   const norm = (str) => (str || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -130,19 +162,24 @@
     if (!bookPieces.length) {
       audioBox.innerHTML = `<p class="muted-small" style="padding-top:8px;">Este volumen es documental/visual o sus piezas se consultan en el catálogo general.</p>`;
     } else {
-      audioBox.innerHTML = bookPieces.map((p) => `
+      audioBox.innerHTML = bookPieces.map((p) => {
+        const src = getActiveSource(p);
+        const isPlaying = state.currentPiece && state.currentPiece.slug === p.slug;
+        return `
         <div class="reader-audio-item" data-piece-slug="${p.slug}">
           <span class="reader-audio-title"><span class="badge badge-terra">${p.badge}</span> ${p.shortTitle}</span>
+          ${renderVariantBarHtml(p, true)}
           <div class="mini-speed-row">
-            ${p.speeds.map((sp, sIdx) => `
-              <button class="mini-btn" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.label}</button>
+            ${src.speeds.map((sp, sIdx) => `
+              <button class="mini-btn ${isPlaying && state.currentSpeedIdx === sIdx ? 'playing' : ''}" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.label}</button>
             `).join('')}
             <button class="mini-btn" data-modal-slug="${p.slug}" title="Ver partitura individual">🎼</button>
-            <a class="mini-btn" href="${p.scorePdf}" download title="Descargar partitura PDF">PDF</a>
-            <a class="mini-btn" href="${p.mscz}" download title="Descargar MuseScore 4 (.mscz)">.mscz</a>
+            <a class="mini-btn" href="${src.scorePdf}" download title="Descargar partitura PDF">PDF</a>
+            <a class="mini-btn" href="${src.mscz}" download title="Descargar MuseScore 4 (.mscz)">.mscz</a>
           </div>
         </div>
-      `).join('');
+        `;
+      }).join('');
     }
   }
 
@@ -276,6 +313,7 @@
     const grid = el('piecesGrid');
     grid.innerHTML = state.filteredPieces.map((p) => {
       const isPlaying = state.currentPiece && state.currentPiece.slug === p.slug;
+      const src = getActiveSource(p);
       return `
         <article class="piece-card ${isPlaying ? 'playing-card' : ''}" data-card-slug="${p.slug}">
           <div class="piece-top">
@@ -283,8 +321,9 @@
             <span class="piece-meta-mono">${p.timeSig} · ${p.bars} comp.</span>
           </div>
           <div class="piece-title">${p.title}</div>
+          ${renderVariantBarHtml(p, false)}
           <div class="piece-speeds">
-            ${p.speeds.map((sp, sIdx) => `
+            ${src.speeds.map((sp, sIdx) => `
               <button class="mini-btn ${isPlaying && state.currentSpeedIdx === sIdx ? 'playing' : ''}" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">
                 ▶ ${sp.icon} ${sp.label} (${sp.bpm})
               </button>
@@ -292,10 +331,10 @@
             <button class="mini-btn" data-modal-slug="${p.slug}">🎼 Ver Partitura</button>
           </div>
           <div class="piece-downloads">
-            <a class="dl-chip" href="${p.scorePdf}" download>⬇️ PDF</a>
-            <a class="dl-chip" href="${p.mscz}" download>🎼 .mscz</a>
-            <a class="dl-chip" href="${p.musicxml}" download>🧾 XML</a>
-            <a class="dl-chip" href="${p.ly}" download>🌿 .ly</a>
+            <a class="dl-chip" href="${src.scorePdf}" download>⬇️ PDF</a>
+            <a class="dl-chip" href="${src.mscz}" download>🎼 .mscz</a>
+            <a class="dl-chip" href="${src.musicxml}" download>🧾 XML</a>
+            <a class="dl-chip" href="${src.ly}" download>🌿 .ly</a>
           </div>
         </article>
       `;
@@ -328,20 +367,33 @@
   function openScoreModalByPiece(slug) {
     const p = state.catalog.pieces.find((x) => x.slug === slug);
     if (!p) return;
+    const src = getActiveSource(p);
+    el('scoreModal').setAttribute('data-open-slug', p.slug);
     el('modalBadge').textContent = `${p.categoryShort} · ${p.badge}`;
-    el('modalTitle').textContent = p.title;
-    el('modalImg').src = p.scoreImg;
+    el('modalTitle').textContent = p.variants && p.variants.length > 1
+      ? `${p.title} — [${src.label}]`
+      : p.title;
+    el('modalImg').src = src.scoreImg;
+    const varPills = (p.variants && p.variants.length > 1)
+      ? p.variants.map((vr, vIdx) => `
+          <button class="variant-pill ${vIdx === getVarIdx(p) ? 'active' : ''}" data-variant-slug="${p.slug}" data-variant-idx="${vIdx}" title="${vr.desc}">
+            ${vr.shortLabel}
+          </button>
+        `).join('')
+      : '';
     el('modalActions').innerHTML = `
-      ${p.speeds.map((sp, sIdx) => `
+      ${varPills}
+      ${src.speeds.map((sp, sIdx) => `
         <button class="btn btn-sm btn-ghost" data-play-slug="${p.slug}" data-speed-idx="${sIdx}">▶ ${sp.icon} ${sp.label} (${sp.bpm})</button>
       `).join('')}
-      <a class="btn btn-sm btn-secondary" href="${p.scorePdf}" download>⬇️ Descargar PDF</a>
-      <a class="btn btn-sm btn-primary" href="${p.mscz}" download>⬇️ .mscz</a>
+      <a class="btn btn-sm btn-secondary" href="${src.scorePdf}" download>⬇️ Descargar PDF</a>
+      <a class="btn btn-sm btn-primary" href="${src.mscz}" download>⬇️ .mscz</a>
     `;
     el('scoreModal').hidden = false;
   }
 
   function openGenericModal(imgSrc, title, pdfUrl = '') {
+    el('scoreModal').removeAttribute('data-open-slug');
     el('modalBadge').textContent = 'Lámina Vectorial';
     el('modalTitle').textContent = title;
     el('modalImg').src = imgSrc;
@@ -356,7 +408,8 @@
 
   function applyEffectivePlaybackRate() {
     if (!state.currentPiece) return;
-    const sp = state.currentPiece.speeds[state.currentSpeedIdx] || state.currentPiece.speeds[0];
+    const src = getActiveSource(state.currentPiece);
+    const sp = src.speeds[state.currentSpeedIdx] || src.speeds[0];
     const baseRate = sp ? (sp.baseRate || 1.0) : 1.0;
     const eff = Math.max(0.45, Math.min(1.6, baseRate * state.fineRate));
     audio.preservesPitch = true;
@@ -366,12 +419,14 @@
     el('fineRateLbl').textContent = `${state.fineRate.toFixed(2)}×`;
   }
 
-  function loadAndPlayPiece(slug, speedIdx = 2, autoPlay = true) {
+  function loadAndPlayPiece(slug, speedIdx = 2, autoPlay = true, preserveTime = false) {
     const piece = state.catalog.pieces.find((p) => p.slug === slug);
     if (!piece) return;
-    const validIdx = Math.max(0, Math.min(speedIdx, piece.speeds.length - 1));
-    const sp = piece.speeds[validIdx];
+    const src = getActiveSource(piece);
+    const validIdx = Math.max(0, Math.min(speedIdx, src.speeds.length - 1));
+    const sp = src.speeds[validIdx];
 
+    const prevTime = preserveTime ? (audio.currentTime || 0) : 0;
     const sameUrl = state.currentPiece && state.currentPiece.slug === slug && audio.getAttribute('data-src') === sp.url;
     state.currentPiece = piece;
     state.currentSpeedIdx = validIdx;
@@ -379,6 +434,15 @@
     if (!sameUrl) {
       audio.src = sp.url;
       audio.setAttribute('data-src', sp.url);
+      if (preserveTime && prevTime > 0.08) {
+        const restoreOnce = () => {
+          if (audio.duration && prevTime < audio.duration - 0.1) {
+            audio.currentTime = prevTime;
+          }
+          audio.removeEventListener('loadedmetadata', restoreOnce);
+        };
+        audio.addEventListener('loadedmetadata', restoreOnce);
+      }
     }
     audio.loop = state.loop;
     applyEffectivePlaybackRate();
@@ -386,14 +450,31 @@
     // Update Dock UI
     el('dockBadge').textContent = `${piece.categoryShort} · ${piece.badge}`;
     el('dockTitle').textContent = piece.title;
-    el('dockSub').textContent = `${sp.icon} Modo ${sp.label} (${sp.bpm} BPM) · Compás ${piece.timeSig}`;
+    const varSuffix = (piece.variants && piece.variants.length > 1) ? ` · ${src.shortLabel}` : '';
+    el('dockSub').textContent = `${sp.icon} Modo ${sp.label} (${sp.bpm} BPM)${varSuffix} · Compás ${piece.timeSig}`;
     el('dockViewScoreBtn').hidden = false;
     el('dockDownloadMp3').href = sp.url;
-    if (el('dockDownloadPdf')) el('dockDownloadPdf').href = piece.scorePdf;
-    el('dockDownloadMscz').href = piece.mscz;
+    if (el('dockDownloadPdf')) el('dockDownloadPdf').href = src.scorePdf;
+    el('dockDownloadMscz').href = src.mscz;
+
+    const dockVarBox = el('dockVariantPills');
+    if (dockVarBox) {
+      if (piece.variants && piece.variants.length > 1) {
+        const curV = getVarIdx(piece);
+        dockVarBox.hidden = false;
+        dockVarBox.innerHTML = piece.variants.map((vr, idx) => `
+          <button class="variant-pill ${idx === curV ? 'active' : ''}" data-variant-slug="${piece.slug}" data-variant-idx="${idx}" title="${vr.desc}">
+            ${vr.shortLabel}
+          </button>
+        `).join('');
+      } else {
+        dockVarBox.hidden = true;
+        dockVarBox.innerHTML = '';
+      }
+    }
 
     const pillsBox = el('dockSpeedPills');
-    pillsBox.innerHTML = piece.speeds.map((sItem, idx) => `
+    pillsBox.innerHTML = src.speeds.map((sItem, idx) => `
       <button class="speed-pill ${idx === validIdx ? 'active' : ''}" data-dock-speed="${idx}">
         ${sItem.icon} ${sItem.label} (${sItem.bpm})
       </button>
@@ -404,6 +485,8 @@
     }
     if (state.activeView === 'studio') {
       renderStudioGrid();
+    } else if (state.activeView === 'reader') {
+      renderReaderBook();
     }
   }
 
@@ -480,6 +563,20 @@
         state.studioFilter = catPill.dataset.catId;
         initStudioFilters();
         renderStudioGrid();
+        return;
+      }
+
+      const varBtn = e.target.closest('[data-variant-slug]');
+      if (varBtn) {
+        const vSlug = varBtn.dataset.variantSlug;
+        const vIdx = parseInt(varBtn.dataset.variantIdx || '0', 10);
+        state.pieceVariantIdx[vSlug] = vIdx;
+        const isCur = state.currentPiece && state.currentPiece.slug === vSlug;
+        const spIdx = isCur ? state.currentSpeedIdx : 1; // default to Medio (92 BPM) when starting fresh!
+        loadAndPlayPiece(vSlug, spIdx, true, isCur && !audio.paused);
+        if (!el('scoreModal').hidden && el('scoreModal').getAttribute('data-open-slug') === vSlug) {
+          openScoreModalByPiece(vSlug);
+        }
         return;
       }
 
