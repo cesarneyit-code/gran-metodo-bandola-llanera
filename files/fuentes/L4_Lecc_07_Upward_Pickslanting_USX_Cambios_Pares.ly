@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 72
         \key d \major
         \time 2/4
-        d16-4\downbow^\markup { \tiny \bold "USX↗" }^\markup { \sans \bold \small "D (4 notas/cuerda)" } cis16-3\upbow b,16-1\downbow a,16\upbow^\markup { \tiny \bold "USX↗" } fis16-3\downbow e16-1\upbow d16\downbow e16-1\upbow^\markup { \tiny \bold "USX↗" } | a16\downbow^\markup { \sans \bold \small "G → A7 (2 notas/cuerda)" } b16-1\upbow^\markup { \tiny \bold "USX↗" } e'16\downbow fis'16-1\upbow g'16-2\downbow e'16\upbow^\markup { \tiny \bold "USX↗" } cis'16-3\downbow a16\upbow^\markup { \tiny \bold "USX↗" } | fis16-3\downbow^\markup { \sans \bold \small "D" } d16\upbow^\markup { \tiny \bold "USX↗" } a16\downbow d'16-4\upbow^\markup { \tiny \bold "USX↗" } fis'16-1\downbow a'16-4\upbow fis'8-1\downbow-> | g'16-2\downbow^\markup { \sans \bold \small "A7" } e'16\upbow^\markup { \tiny \bold "USX↗" } cis'16-3\downbow b16-1\upbow^\markup { \tiny \bold "USX↗" } e16-1\downbow d16\upbow^\markup { \tiny \bold "USX↗" } a,8\downbow^\markup { \tiny \italic "ap." } | \break b,16-1\downbow^\markup { \tiny \bold "USX↗" }^\markup { \sans \bold \small "Bm (Pos. II)" } cis16-3\upbow^\markup { \tiny \bold "USX↗" } d16\downbow fis16-3\upbow^\markup { \tiny \bold "USX↗" } b16-1\downbow d'16-4\upbow^\markup { \tiny \bold "USX↗" } fis'8-1\downbow-> | g'16-2\downbow^\markup { \sans \bold \small "Em" } e'16\upbow^\markup { \tiny \bold "USX↗" } b16-1\downbow a16\upbow^\markup { \tiny \bold "USX↗" } e16-1\downbow d16\upbow^\markup { \tiny \bold "USX↗" } b,8-1\downbow^\markup { \tiny \italic "ap." } | a,16\downbow^\markup { \sans \bold \small "A7" } cis16-3\upbow^\markup { \tiny \bold "USX↗" } e16-1\downbow g16-4\upbow^\markup { \tiny \bold "USX↗" } cis'16-3\downbow a16\upbow^\markup { \tiny \bold "USX↗" } e'8\downbow-> | fis'16-1\downbow^\markup { \sans \bold \small "D" } e'16\upbow^\markup { \tiny \bold "USX↗" } d'8-4\downbow^\markup { \tiny \italic "ap." } <d a fis'>4_\markup { \halign #0.55 \tiny \italic \bold "P+m+a" } | \bar "|."
+        d16-4\downbow^\markup { \tiny \bold "USX↗" }^\markup { \sans \bold \small "D (4 notas/cuerda)" } cis16-3\upbow b,16-1\downbow a,16\upbow^\markup { \tiny \bold "USX↗" } fis16-3\downbow e16-1\upbow d16\downbow e16-1\upbow^\markup { \tiny \bold "USX↗" } | a16\downbow^\markup { \sans \bold \small "G → A7 (2 notas/cuerda)" } b16-1\upbow^\markup { \tiny \bold "USX↗" } e'16\downbow fis'16-1\upbow g'16-2\downbow e'16\upbow^\markup { \tiny \bold "USX↗" } cis'16-3\downbow a16\upbow^\markup { \tiny \bold "USX↗" } | fis16-3\downbow^\markup { \sans \bold \small "D" } d16\upbow^\markup { \tiny \bold "USX↗" } a16\downbow d'16-4\upbow^\markup { \tiny \bold "USX↗" } fis'16-1\downbow a'16-4\upbow fis'8-1\downbow-> | g'16-2\downbow^\markup { \sans \bold \small "A7" } e'16\upbow^\markup { \tiny \bold "USX↗" } cis'16-3\downbow b16-1\upbow^\markup { \tiny \bold "USX↗" } e16-1\downbow d16\upbow^\markup { \tiny \bold "USX↗" } a,8\downbow^\markup { \tiny \italic "ap." } | \break b,16-1\downbow^\markup { \sans \bold \small "Bm (Pos. II)" } cis16-3\upbow^\markup { \tiny \bold "USX↗" } d16\downbow fis16-3\upbow^\markup { \tiny \bold "USX↗" } b16-1\downbow d'16-4\upbow^\markup { \tiny \bold "USX↗" } fis'8-1\downbow-> | g'16-2\downbow^\markup { \sans \bold \small "Em" } e'16\upbow^\markup { \tiny \bold "USX↗" } b16-1\downbow a16\upbow^\markup { \tiny \bold "USX↗" } e16-1\downbow d16\upbow^\markup { \tiny \bold "USX↗" } b,8-1\downbow^\markup { \tiny \italic "ap." } | a,16\downbow^\markup { \sans \bold \small "A7" } cis16-3\upbow^\markup { \tiny \bold "USX↗" } e16-1\downbow g16-4\upbow^\markup { \tiny \bold "USX↗" } cis'16-3\downbow a16\upbow^\markup { \tiny \bold "USX↗" } e'8\downbow-> | fis'16-1\downbow^\markup { \sans \bold \small "D" } e'16\upbow^\markup { \tiny \bold "USX↗" } d'8-4\downbow <d a fis'>4_\markup { \halign #0.55 \tiny \italic \bold "P+m+a" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

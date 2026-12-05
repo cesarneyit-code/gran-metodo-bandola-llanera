@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
-  <work><work-title>Fórmulas 5 y 6 — Bordón + Bloque Triádico (P + m-a-c) en Mayor y Menor</work-title></work>
+  <work><work-title>Fórmulas 5 y 6 — Bordón + Bloque Triádico (P + P+m+a / m-a-c) en Mayor y Menor</work-title></work>
   <part-list>
     <part-group type="start" number="1"><group-symbol>bracket</group-symbol></part-group>
     <score-part id="P1"><part-name>Bandola Llanera</part-name><score-instrument id="P1-I1"><instrument-name>Bandola Llanera</instrument-name></score-instrument><midi-instrument id="P1-I1"><midi-channel>1</midi-channel><midi-program>25</midi-program><volume>96</volume></midi-instrument></score-part>

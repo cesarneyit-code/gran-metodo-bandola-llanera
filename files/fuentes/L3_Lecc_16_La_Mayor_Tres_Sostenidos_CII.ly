@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 78
         \key a \major
         \time 3/4
-        a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } b,8-1\downbow cis8-3\upbow d4\downbow^\markup { \tiny \italic "ap." } | e8-1\downbow^\markup { \sans \bold \small "D → E7" } fis8-3\upbow gis4-4\downbow^\markup { \tiny \italic "ap." } a4\downbow | b8-1\downbow^\markup { \sans \bold \small "A (CII)" } cis'8-3\upbow e'8\downbow fis'8-1\upbow gis'4-3\downbow-> | a'4-4\downbow->^\markup { \sans \bold \small "E7 → A" } gis'8-3\downbow fis'8-1\upbow a'4-4\downbow-> | \break <cis fis a fis'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "F#m (CII)" } a'4-4_\markup { \italic \bold "c↑>" } fis'4-1_\markup { \italic \bold "a↑" } | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm → E7" } fis'8-1\downbow e'8\upbow d'4-4\downbow^\markup { \tiny \italic "ap." } | cis'4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A → E7" } e'8\downbow gis'8-3\upbow fis'4-1\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } <a, e cis' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        a,4\downbow^\markup { \sans \bold \small "A" } b,8-1\downbow cis8-3\upbow d4\downbow^\markup { \tiny \italic "ap." } | e8-1\downbow^\markup { \sans \bold \small "D → E7" } fis8-3\upbow gis4-4\downbow^\markup { \tiny \italic "ap." } a4\downbow | b8-1\downbow^\markup { \sans \bold \small "A (CII)" } cis'8-3\upbow e'8\downbow fis'8-1\upbow gis'4-3\downbow-> | a'4-4\downbow->^\markup { \sans \bold \small "E7 → A" } gis'8-3\downbow fis'8-1\upbow a'4-4\downbow-> | \break <cis fis a fis'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "F#m (CII)" } a'4-4_\markup { \italic \bold "c↑>" } fis'4-1_\markup { \italic \bold "a↑" } | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm → E7" } fis'8-1\downbow e'8\upbow d'4-4\downbow^\markup { \tiny \italic "ap." } | cis'4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A → E7" } e'8\downbow gis'8-3\upbow fis'4-1\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } <a, e cis' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 68
         \key g \major
         \time 3/4
-        << \new Voice { \oneVoice r8^\markup { \sans \bold \small "G (1ª Voz)" } a8_\markup { \italic \bold "m↑" } b8-1_\markup { \italic \bold "m↑" } c'8-2_\markup { \italic \bold "m↑" } d'4-4_\markup { \italic \bold "m↑>" } | \voiceOne r8^\markup { \sans \bold \small "D7 (2ª Voz en Tiple)" } e'8_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "a↑" } g'8-2_\markup { \italic \bold "c↑" } a'4-4_\markup { \italic \bold "c↑>" } | \voiceOne <a g'>2_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G → C (3ª Voz en Bajo)" } <c' e'>4_\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <c' fis'>2_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "D7 → G" } <a g'>4_\markup { \tiny \italic \bold "P+a↑" } | \break \voiceOne <b g'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "Em → Am" } <a e'>4_\markup { \tiny \italic \bold "P+a↑" } <c' a'>4_\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <c' fis'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "D7" } a'4-4_\markup { \italic \bold "c↑>" } <c' e'>4_\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <a g'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G → C → D7" } <c' e'>4_\markup { \tiny \italic \bold "P+a↑" } <a fis'>4_\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <b g'>2._\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G" } | \bar "|." } \new Voice { s2. | \voiceTwo c'2-2_\markup { \italic \bold "m↑" } a4_\markup { \italic \bold "m↑" } | \voiceTwo r8 b,8-1\downbow c8-2\upbow d8\downbow e4-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo d4\downbow^\markup { \tiny \italic "ap." } fis4-3\downbow^\markup { \tiny \italic "ap." } g4-4\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,4-1\downbow^\markup { \tiny \italic "ap." } e4-1\downbow^\markup { \tiny \italic "ap." } a,4\downbow^\markup { \tiny \italic "ap." } | \voiceTwo d4\downbow^\markup { \tiny \italic "ap." } fis4-3\downbow^\markup { \tiny \italic "ap." } a,4\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,4-1\downbow^\markup { \tiny \italic "ap." } c4-2\downbow^\markup { \tiny \italic "ap." } d4\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,2.-1\downbow^\markup { \tiny \italic "ap." } | } >>
+        << \new Voice { \oneVoice r8^\markup { \sans \bold \small "G (1ª Voz)" } a8_\markup { \italic \bold "m↑" } b8-1_\markup { \italic \bold "m↑" } c'8-2_\markup { \italic \bold "m↑" } d'4-4_\markup { \italic \bold "m↑>" } | \voiceOne r8^\markup { \sans \bold \small "D7 (2ª Voz en Tiple)" } e'8_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "a↑" } g'8-3_\markup { \italic \bold "c↑" } a'4-4_\markup { \italic \bold "c↑>" } | \voiceOne <b g'>2_\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G → C (3ª Voz en Bajo)" } <c' e'>4_\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <c' fis'>2_\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "D7 → G" } <b g'>4_\markup { \tiny \italic \bold "m+a↑" } | \break \voiceOne <b g'>4_\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "Em → Am" } <b e'>4_\markup { \tiny \italic \bold "m+a↑" } <c' a'>4_\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <c' fis'>4_\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "D7" } a'4-4_\markup { \italic \bold "c↑>" } <c' e'>4_\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <b g'>4_\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G → C → D7" } <c' e'>4_\markup { \tiny \italic \bold "m+a↑" } <c' fis'>4_\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <b g'>2._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G" } | \bar "|." } \new Voice { s2. | \voiceTwo c'2-2_\markup { \italic \bold "m↑" } a4_\markup { \italic \bold "m↑" } | \voiceTwo r8 b,8-1\downbow c8-2\upbow d8\downbow e4-1\downbow | \voiceTwo fis4-3\downbow d4\downbow g4-4\downbow | \voiceTwo b,4-1\downbow_\markup { \tiny \italic "ap." } e4-1\downbow a,4\downbow_\markup { \tiny \italic "ap." } | \voiceTwo d4\downbow fis4-3\downbow a,4\downbow_\markup { \tiny \italic "ap." } | \voiceTwo g4-4\downbow c4-2\downbow_\markup { \tiny \italic "ap." } d4\downbow | \voiceTwo g2.-4\downbow | } >>
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -33,15 +33,25 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \time 3/4
-        << \new TabVoice { s8 <a\2>8 <b\2>8 <c'\2>8 <d'\2>4 | s8 <e'\1>8 <fis'\1>8 <g'\1>8 <a'\1>4 | <a\2 g'\1>2 <c'\2 e'\1>4 | <c'\2 fis'\1>2 <a\2 g'\1>4 | <b\2 g'\1>4 <a\2 e'\1>4 <c'\2 a'\1>4 | <c'\2 fis'\1>4 <a'\1>4 <c'\2 e'\1>4 | <a\2 g'\1>4 <c'\2 e'\1>4 <a\2 fis'\1>4 | <b\2 g'\1>2. | \bar "|." } \new TabVoice { s2. | <c'\2>2 <a\2>4 | s8 <b,\4>8 <c\4>8 <d\3>8 <e\3>4 | <d\3>4 <fis\3>4 <g\3>4 | <b,\4>4 <e\3>4 <a,\4>4 | <d\3>4 <fis\3>4 <a,\4>4 | <b,\4>4 <c\4>4 <d\3>4 | <b,\4>2. | } >>
+        << \new TabVoice { s8 <a\2>8 <b\2>8 <c'\2>8 <d'\2>4 | s8 <e'\1>8 <fis'\1>8 <g'\1>8 <a'\1>4 | <b\2 g'\1>2 <c'\2 e'\1>4 | <c'\2 fis'\1>2 <b\2 g'\1>4 | <b\2 g'\1>4 <b\2 e'\1>4 <c'\2 a'\1>4 | <c'\2 fis'\1>4 <a'\1>4 <c'\2 e'\1>4 | <b\2 g'\1>4 <c'\2 e'\1>4 <c'\2 fis'\1>4 | <b\2 g'\1>2. | \bar "|." } \new TabVoice { s2. | <c'\2>2 <a\2>4 | s8 <b,\4>8 <c\4>8 <d\3>8 <e\3>4 | <fis\3>4 <d\3>4 <g\3>4 | <b,\4>4 <e\3>4 <a,\4>4 | <d\3>4 <fis\3>4 <a,\4>4 | <g\3>4 <c\4>4 <d\3>4 | <g\3>2. | } >>
       }
     >>
     
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

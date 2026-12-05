@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4. = 62
+        \tempo 4. = 58
         \key d \major
         \time 6/8
-        d8\downbow^\markup { \sans \bold \small "3+3 en un orden" } d8\upbow d8\downbow a8\downbow a8\upbow a8\downbow | a,8\downbow^\markup { \sans \bold \small "Contigua (D) vs Salto (ap.)" } d8\upbow d8\downbow a,8\downbow^\markup { \tiny \italic "ap." } a8\upbow a8\downbow | d8\downbow^\markup { \sans \bold \small "Ascenso ternario" } a8\upbow a8\downbow a8\downbow e'8\upbow e'8\downbow | a,8\downbow^\markup { \sans \bold \small "Cadencia rítmica" } d8\upbow a8\downbow d4.\downbow^\markup { \tiny \italic "ap." } | \bar "|."
+        d8\downbow^\markup { \sans \bold \small "3+3 en un orden" } d8\upbow d8\downbow a8\downbow a8\upbow a8\downbow | a,8\downbow^\markup { \sans \bold \small "Contigua (D) y Salto libre (D)" } d8\upbow d8\downbow a,8\downbow a8\upbow a8\downbow | d8\downbow^\markup { \sans \bold \small "Ascenso ternario" } a8\upbow a8\downbow a8\downbow e'8\upbow e'8\downbow | a,8\downbow^\markup { \sans \bold \small "Cadencia rítmica" } d8\upbow a8\downbow d4.\downbow^\markup { \tiny \italic "ap." } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning

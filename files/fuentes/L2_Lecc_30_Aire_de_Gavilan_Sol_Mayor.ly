@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4. = 64
         \key g \major
         \time 6/8
-        <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G (Llamado de Gavilán)" } <d' b'>8_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <c' a'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <b g'>8_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | g8-4\downbow->^\markup { \sans \bold \small "G" } a8\upbow g'8-2\downbow b'4.-4\downbow-> | <d' c''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "C" } <c' a'>8_\markup { \halign #0.45 \tiny \italic \bold "P+a" } g'8-1\downbow e'8\upbow c'8-2\downbow | d8\downbow->^\markup { \sans \bold \small "D7" } fis8-3\upbow a8\downbow c'4.-2\downbow^\markup { \tiny \italic "ap." } | \break g8-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G (Segundeo)" } g'8-2_\markup { \italic \bold "c↑" } fis8-3\downbow^\markup { \tiny \italic "ap." } g'8-2_\markup { \italic \bold "c↑" } e8-1\downbow^\markup { \tiny \italic "ap." } g'8-2_\markup { \italic \bold "c↑" } | c8-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C" } e'8_\markup { \italic \bold "c↑" } e8-1\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } c'8-3\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7" } fis'8-1_\markup { \italic \bold "a↑" } fis8-3\downbow^\markup { \tiny \italic "ap." } fis'8-1_\markup { \italic \bold "a↑" } c'8-2\downbow a8\upbow | g4.-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } <d g d' b'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        <d' b'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G (Llamado de Gavilán)" } <d' b'>8_\markup { \tiny \italic \bold "P+a↑" } <c' a'>4_\markup { \tiny \italic \bold "P+a↑" } <b g'>8_\markup { \tiny \italic \bold "P+a↑" } | g8-4\downbow->^\markup { \sans \bold \small "G" } a8\upbow g'8-2\downbow b'4.-4\downbow-> | <d' c''>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "C" } <c' a'>8_\markup { \tiny \italic \bold "P+a↑" } g'8-1\downbow e'8\upbow c'8-2\downbow | d8\downbow->^\markup { \sans \bold \small "D7" } fis8-3\upbow a8\downbow c'4.-2\downbow^\markup { \tiny \italic "ap." } | \break g8-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G (Segundeo)" } g'8-2_\markup { \italic \bold "c↑" } fis8-3\downbow^\markup { \tiny \italic "ap." } g'8-2_\markup { \italic \bold "c↑" } e8-1\downbow^\markup { \tiny \italic "ap." } g'8-2_\markup { \italic \bold "c↑" } | c8-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C" } e'8_\markup { \italic \bold "c↑" } e8-1\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } c'8-3\downbow e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7" } fis'8-1_\markup { \italic \bold "a↑" } fis8-3\downbow^\markup { \tiny \italic "ap." } fis'8-1_\markup { \italic \bold "a↑" } c'8-2\downbow a8\upbow | g4.-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } <d g d' b'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

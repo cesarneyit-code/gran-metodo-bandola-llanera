@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 76
         \key a \major
         \time 2/4
-        \mark \markup { \box \bold \small "1. Alternado" } a,16\downbow^\markup { \sans \bold \small "A (2 octavas ↗)" } b,16-1\upbow cis16-3\downbow d16\upbow e16-1\downbow fis16-3\upbow gis16-4\downbow a16\upbow | b16-1\downbow^\markup { \sans \bold \small "E7 → A" } cis'16-3\upbow e'16\downbow fis'16-1\upbow gis'16-3\downbow a'16-4\upbow-> b'16-2\downbow cis''16-4\upbow | \mark \markup { \box \bold \small "2. Risha 3+3" } e''8-4\downbow->^\markup { \sans \bold \small "A (Pos. IX → II)" } d''16-2\downbow cis''16-1\upbow b'8^\markup { \tiny \bold "-1" }\downbow a'16^\markup { \tiny \bold "-1" }\downbow gis'16^\markup { \tiny \bold "-1" }\upbow | fis'8-1\downbow^\markup { \sans \bold \small "D → E7" } e'16\downbow cis'16-3\upbow b8-1\downbow a8\downbow^\markup { \tiny \italic "ap." } | \break \mark \markup { \box \bold \small "3. Economy" } a,16\downbow^\markup { \sans \bold \small "A (3 por cuerda)" } b,16-1\upbow cis16-3\downbow^\markup { \tiny \bold "DSX↘" } d16\downbow e16-1\upbow fis16-3\downbow^\markup { \tiny \bold "DSX↘" } a8\downbow-> | b16-1\downbow^\markup { \sans \bold \small "E7" } cis'16-3\upbow d'16-4\downbow^\markup { \tiny \bold "DSX↘" } e'16\downbow fis'16-1\upbow gis'16-3\downbow a'8-4\upbow-> | \mark \markup { \box \bold \small "4. Híbrido P-m-a" } a,16\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A → D → E7" } e16-1_\markup { \italic \bold "m↑" } cis'16-3_\markup { \italic \bold "a↑" } a'16-4_\markup { \italic \bold "c↑>" } gis'16-3_\markup { \italic \bold "a↑" } fis'16-1_\markup { \italic \bold "a↑" } e'8_\markup { \italic \bold "a↑" } | cis'8-3\downbow^\markup { \sans \bold \small "A" } a,8\downbow^\markup { \tiny \italic "ap." } <a, e cis' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        \mark \markup { \box \bold \small "1. Alternado" } a,16\downbow^\markup { \sans \bold \small "A (2 octavas ↗)" } b,16-1\upbow cis16-3\downbow d16\upbow e16-1\downbow fis16-3\upbow gis16-4\downbow a16\upbow | b16-1\downbow^\markup { \sans \bold \small "E7 → A" } cis'16-3\upbow e'16\downbow fis'16-1\upbow gis'16-3\downbow a'16-4\upbow-> b'16-2\downbow cis''16-4\upbow | \mark \markup { \box \bold \small "2. Risha 3+3" } e''8-4\downbow->^\markup { \sans \bold \small "A (Pos. IX → II)" } d''16-2\downbow cis''16-1\upbow b'8^\markup { \tiny \bold "-1" }\downbow a'16^\markup { \tiny \bold "-1" }\downbow gis'16^\markup { \tiny \bold "-1" }\upbow | fis'8-1\downbow^\markup { \sans \bold \small "D → E7" } e'16\downbow cis'16-3\upbow b8-1\downbow a8\downbow | \break \mark \markup { \box \bold \small "3. Economy" } a,16\downbow^\markup { \sans \bold \small "A (3 por cuerda)" } b,16-1\upbow cis16-3\downbow^\markup { \tiny \italic "press" } d16\downbow e16-1\upbow fis16-3\downbow^\markup { \tiny \italic "press" } a8\downbow-> | b16-1\downbow^\markup { \sans \bold \small "E7" } cis'16-3\upbow d'16-4\downbow^\markup { \tiny \italic "press" } e'16\downbow fis'16-1\upbow gis'16-3\downbow a'8-4\upbow-> | \mark \markup { \box \bold \small "4. Híbrido P-m-a" } a,16\downbow^\markup { \sans \bold \small "A → D → E7" } e16-1_\markup { \italic \bold "m↑" } cis'16-3_\markup { \italic \bold "a↑" } a'16-4_\markup { \italic \bold "c↑>" } gis'16-3_\markup { \italic \bold "a↑" } fis'16-1_\markup { \italic \bold "a↑" } e'8_\markup { \italic \bold "a↑" } | cis'8-3\downbow^\markup { \sans \bold \small "A" } a,8\downbow <a, e cis' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

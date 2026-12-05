@@ -250,7 +250,7 @@
     `;
   }
 
-  // ==================== STUDIO (193 PIECES) ====================
+  // ==================== STUDIO (361 PIECES) ====================
   function initStudioFilters() {
     const cats = state.catalog.pieceCategories;
     const box = el('studioFilterPills');
@@ -630,6 +630,8 @@
     el('countBooks').textContent = state.catalog.books.length;
     el('countPieces').textContent = state.catalog.pieces.length;
     el('countPlates').textContent = state.catalog.plates.length;
+    if (el('statBooksTotal')) el('statBooksTotal').textContent = state.catalog.books.length;
+    if (el('statPiecesTotal')) el('statPiecesTotal').textContent = state.catalog.pieces.length;
     el('statMp3Total').textContent = state.catalog.stats.totalMp3Files;
 
     renderHomeShelves();

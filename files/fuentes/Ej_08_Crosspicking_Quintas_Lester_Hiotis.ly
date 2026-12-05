@@ -22,7 +22,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4. = 62
+        \tempo 4. = 58
         \key d \major
         \time 6/8
         d8\downbow^\markup { \sans \bold \small "Barrido Hiotis (∏ ∏ ∨)" } a8\downbow e'8\upbow d8\downbow a8\downbow e'8\upbow | d8\downbow^\markup { \sans \bold \small "Alternado Lester (∏ ∨ ∏)" } a8\upbow e'8\downbow a8\upbow d8\downbow a8\upbow | a,8\downbow^\markup { \sans \bold \small "Hemiola 2+2+2 (Corrío)" } a8\upbow d8\downbow e'8\upbow a,8\downbow a8\upbow | d8\downbow^\markup { \sans \bold \small "Resolución en 5ªs" } a8\downbow e'8\upbow d4.\downbow^\markup { \tiny \italic "ap." } | \bar "|."

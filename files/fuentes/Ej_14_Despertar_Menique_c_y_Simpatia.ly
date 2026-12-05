@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4. = 58
+        \tempo 4. = 56
         \key d \major
         \time 6/8
-        d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Salto 3ª (ap.) + 1ª (c↑)" } e'8_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D: 3ª (ap.) + Fa#4 (c↑)" } fis'8-1_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } fis'8-1_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } fis'8-1_\markup { \italic \bold "c↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Par simpático a↑ ↔ c↑" } a8_\markup { \italic \bold "a↑" } e'8_\markup { \italic \bold "c↑" } a,8\downbow^\markup { \tiny \italic "ap." } cis'8-3_\markup { \italic \bold "a↑" } g'8-2_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bicordio P + c↑" } a8_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "c↑" } <d fis'>4._\markup { \halign #0.45 \tiny \italic \bold "P+c" } | \bar "|."
+        d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Salto 3ª (ap.) + 1ª (c↑)" } e'8_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D: 3ª (ap.) + Fa#4 (c↑)" } fis'8-1_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } fis'8-1_\markup { \italic \bold "c↑" } d8\downbow^\markup { \tiny \italic "ap." } fis'8-1_\markup { \italic \bold "c↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Par simpático a↑ ↔ c↑" } a8_\markup { \italic \bold "a↑" } e'8_\markup { \italic \bold "c↑" } a,8\downbow^\markup { \tiny \italic "ap." } cis'8-3_\markup { \italic \bold "a↑" } g'8-2_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \sans \bold \small "Bicordio P + c↑" } a8_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "c↑" } <d fis'>4._\markup { \halign #0.45 \tiny \italic \bold "P+c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning

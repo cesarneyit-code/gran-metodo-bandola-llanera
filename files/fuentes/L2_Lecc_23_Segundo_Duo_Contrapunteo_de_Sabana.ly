@@ -49,7 +49,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \clef "treble_8"
         \key d \major
         \time 6/8
-        d4.-4\downbow^\markup { \tiny \italic "ap." } d8\downbow-> a8\upbow d'8-4\downbow | g8-4\downbow-> b8-1\upbow d'8-4\downbow g4.-4\downbow^\markup { \tiny \italic "ap." } | e8-1\downbow-> d8\upbow cis8-3\downbow a8\downbow-> fis8-3\upbow e8-1\downbow | d4.\downbow^\markup { \tiny \italic "ap." } fis4.-3\downbow^\markup { \tiny \italic "ap." } | g4.-1\downbow^\markup { \tiny \italic "ap." } d'8-1\downbow-> e'8-3\upbow f'8-4\downbow | fis8-1\downbow-> d'8-2\upbow e'8-4\downbow fis4.-1\downbow^\markup { \tiny \italic "ap." } | e8-1\downbow-> d8\upbow b,8-1\downbow a,8\downbow-> e8-1\upbow fis8-3\downbow | d4.\downbow^\markup { \tiny \italic "ap." } <d fis>4._\markup { \halign #0.45 \tiny \italic \bold "P+m" } |
+        d4.-4\downbow^\markup { \tiny \italic "ap." } d8\downbow-> a8\upbow d'8-4\downbow | g8-4\downbow-> b8-1\upbow d'8-4\downbow g4.-4\downbow^\markup { \tiny \italic "ap." } | e8-1\downbow-> d8\upbow cis8-3\downbow a8\downbow-> fis8-3\upbow e8-1\downbow | d4.\downbow^\markup { \tiny \italic "ap." } fis4.-3\downbow^\markup { \tiny \italic "ap." } | g4.-1\downbow^\markup { \tiny \italic "ap." } d'8-1\downbow-> e'8-3\upbow fis'8-4\downbow | fis8-1\downbow-> d'8-2\upbow e'8-4\downbow fis4.-1\downbow^\markup { \tiny \italic "ap." } | e8-1\downbow-> d8\upbow b,8-1\downbow a,8\downbow-> e8-1\upbow fis8-3\downbow | d4.\downbow^\markup { \tiny \italic "ap." } <d fis>4._\markup { \halign #0.45 \tiny \italic \bold "P+m" } |
         \bar "|."
       }
       \new TabStaff \with {
@@ -59,15 +59,25 @@ bandolaTuning = \stringTuning <a, d a e'>
         \override StaffSymbol.staff-space = #(magstep -1.5)
       } {
         \time 6/8
-        <d\4>4. <d\3>8 <a\2>8 <d'\2>8 | <g\3>8 <b\2>8 <d'\2>8 <g\3>4. | <e\3>8 <d\3>8 <cis\4>8 <a\2>8 <fis\3>8 <e\3>8 | <d\3>4. <fis\3>4. | <g\3>4. <d'\2>8 <e'\2>8 <f'\2>8 | <fis\3>8 <d'\2>8 <e'\2>8 <fis\3>4. | <e\3>8 <d\3>8 <b,\4>8 <a,\4>8 <e\3>8 <fis\3>8 | <d\3>4. <d\4 fis\3>4. |
+        <d\4>4. <d\3>8 <a\2>8 <d'\2>8 | <g\3>8 <b\2>8 <d'\2>8 <g\3>4. | <e\3>8 <d\3>8 <cis\4>8 <a\2>8 <fis\3>8 <e\3>8 | <d\3>4. <fis\3>4. | <g\3>4. <d'\2>8 <e'\2>8 <fis'\2>8 | <fis\3>8 <d'\2>8 <e'\2>8 <fis\3>4. | <e\3>8 <d\3>8 <b,\4>8 <a,\4>8 <e\3>8 <fis\3>8 | <d\3>4. <d\4 fis\3>4. |
         \bar "|."
       }
     >>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

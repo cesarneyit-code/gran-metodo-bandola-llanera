@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 84
         \key a \major
         \time 3/4
-        << \new Voice { \voiceOne r8^\markup { \sans \bold \small "A" } a'8-4_\markup { \italic \bold "c↑>" } gis'8-3_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "a↑" } a'4-4_\markup { \italic \bold "c↑>" } | \voiceOne r8^\markup { \sans \bold \small "E7" } gis'8-3_\markup { \italic \bold "c↑>" } fis'8-1_\markup { \italic \bold "a↑" } e'8_\markup { \italic \bold "a↑" } d'4-4_\markup { \italic \bold "m↑>" } | \oneVoice b,8-1\downbow^\markup { \sans \bold \small "E7" } cis8-3\upbow e8-1\downbow b8-1\upbow gis'4-3\downbow-> | \oneVoice a'4-4\downbow->^\markup { \sans \bold \small "A" } <a, e cis' a'>4\downbow^\markup { \tiny \bold "0°/90°" } a,4\downbow^\markup { \tiny \italic "ap." } | \break \oneVoice a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A → A7" } a'8-4_\markup { \italic \bold "c↑>" } cis'8-3_\markup { \italic \bold "m↑" } g'8-2_\markup { \italic \bold "a↑>" } cis'4-3_\markup { \italic \bold "m↑" } | \oneVoice <d a fis'>4_\markup { \halign #0.55 \tiny \italic \bold "P+m+a" }^\markup { \sans \bold \small "D → B7" } a'4-4_\markup { \italic \bold "c↑>" } <b, dis b fis'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \oneVoice \tuplet 3/2 { gis'8-3\downbow^\markup { \sans \bold \small "E7" } fis'8-1\upbow e'8\downbow } cis'4-3\downbow b4-1\downbow^\markup { \tiny \italic "ap." } | \oneVoice a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } <a, e cis' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|." } \new Voice { \voiceTwo a,2\downbow^\markup { \tiny \italic "ap." } e4-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,2-1\downbow^\markup { \tiny \italic "ap." } e4-1\downbow^\markup { \tiny \italic "ap." } | s2. | s2. | s2. | s2. | s2. | s2. | } >>
+        << \new Voice { \voiceOne r8^\markup { \sans \bold \small "A" } a'8-4_\markup { \italic \bold "c↑>" } gis'8-3_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "a↑" } a'4-4_\markup { \italic \bold "c↑>" } | \voiceOne r8^\markup { \sans \bold \small "E7" } gis'8-3_\markup { \italic \bold "c↑>" } fis'8-1_\markup { \italic \bold "a↑" } e'8_\markup { \italic \bold "a↑" } d'4-4_\markup { \italic \bold "m↑>" } | \oneVoice b,8-1\downbow^\markup { \sans \bold \small "E7" } cis8-3\upbow e8-1\downbow b8-1\upbow gis'4-3\downbow-> | \oneVoice a'4-4\downbow->^\markup { \sans \bold \small "A" } <a, e cis' a'>4\downbow^\markup { \tiny \bold "0°/90°" } a,4\downbow^\markup { \tiny \italic "ap." } | \break \oneVoice a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A → A7" } a'8-4_\markup { \italic \bold "c↑>" } cis'8-3_\markup { \italic \bold "m↑" } g'8-2_\markup { \italic \bold "a↑>" } cis'4-3_\markup { \italic \bold "m↑" } | \oneVoice <d a fis'>4_\markup { \halign #0.55 \tiny \italic \bold "P+m+a" }^\markup { \sans \bold \small "D → B7" } a'4-4_\markup { \italic \bold "c↑>" } <b, dis b fis'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \oneVoice \tuplet 3/2 { gis'8-3\downbow^\markup { \sans \bold \small "E7" } fis'8-1\upbow e'8\downbow } cis'4-3\downbow b4-1\downbow^\markup { \tiny \italic "ap." } | \oneVoice a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } <a, e cis' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|." } \new Voice { \voiceTwo a,2\downbow_\markup { \tiny \italic "ap." } e4-1\downbow | \voiceTwo b,2-1\downbow_\markup { \tiny \italic "ap." } e4-1\downbow | s2. | s2. | s2. | s2. | s2. | s2. | } >>
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

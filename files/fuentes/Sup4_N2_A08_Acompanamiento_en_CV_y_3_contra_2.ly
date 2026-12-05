@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 96
         \key d \minor
         \time 3/4
-        d8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Dm (CV)" } <a f' a'>8\upbow <d a f' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <a f' a'>8\upbow <d a f' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | d8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Gm (CV)" } <g d' bes'>8\upbow <d g d' bes'>8\downbow-.->^\markup { \tiny \bold "ch" } <g d' bes'>8\upbow <d g d' bes'>4\downbow^\markup { \tiny \bold "0°/90°" } | cis8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7 (IV)" } <g cis' a'>8\upbow <cis g cis' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <g cis' a'>8\upbow <cis g cis' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | d8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Dm (CV)" } <a f' a'>8\upbow <d a f' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <a f' a'>8\upbow <d a f' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | \break c8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C (Pos. III)" } <g c' g'>8\upbow <c g c' g'>8\downbow-.->^\markup { \tiny \bold "ch" } <g c' g'>8\upbow <c g c' g'>4\downbow^\markup { \tiny \bold "0°/90°" } | c8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "F (Pos. III)" } <f d' a'>8\upbow <c f d' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <f d' a'>8\upbow <c f d' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | <bes, d bes f'>4\downbow^\markup { \tiny \bold "0°/90°" }^\markup { \sans \bold \small "Bb → A7" } <bes, d bes f'>8\downbow-.->^\markup { \tiny \bold "ch" } <cis g cis' a'>4.\downbow^\markup { \tiny \bold "0°/90°" } | d4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Dm (CV)" } <d a f' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        d8-1\downbow^\markup { \sans \bold \small "Dm (CV)" } <a f' a'>8\upbow <d a f' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <a f' a'>8\upbow <d a f' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | d8-1\downbow^\markup { \sans \bold \small "Gm (CV)" } <g d' bes'>8\upbow <d g d' bes'>8\downbow-.->^\markup { \tiny \bold "ch" } <g d' bes'>8\upbow <d g d' bes'>4\downbow^\markup { \tiny \bold "0°/90°" } | cis8-1\downbow^\markup { \sans \bold \small "A7 (IV)" } <g cis' a'>8\upbow <cis g cis' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <g cis' a'>8\upbow <cis g cis' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | d8-1\downbow^\markup { \sans \bold \small "Dm (CV)" } <a f' a'>8\upbow <d a f' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <a f' a'>8\upbow <d a f' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | \break c8-1\downbow^\markup { \sans \bold \small "C (Pos. III)" } <g c' g'>8\upbow <c g c' g'>8\downbow-.->^\markup { \tiny \bold "ch" } <g c' g'>8\upbow <c g c' g'>4\downbow^\markup { \tiny \bold "0°/90°" } | c8-1\downbow^\markup { \sans \bold \small "F (Pos. III)" } <f d' a'>8\upbow <c f d' a'>8\downbow-.->^\markup { \tiny \bold "ch" } <f d' a'>8\upbow <c f d' a'>4\downbow^\markup { \tiny \bold "0°/90°" } | <bes, d bes f'>4\downbow^\markup { \tiny \bold "0°/90°" }^\markup { \sans \bold \small "Bb → A7" } <bes, d bes f'>8\downbow-.->^\markup { \tiny \bold "ch" } <cis g cis' a'>4.\downbow^\markup { \tiny \bold "0°/90°" } | d4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Dm (CV)" } <d a f' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

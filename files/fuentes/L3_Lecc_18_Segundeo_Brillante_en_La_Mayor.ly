@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4. = 72
         \key a \major
         \time 6/8
-        a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } a'8-4_\markup { \italic \bold "c↑>" } cis'8-3_\markup { \italic \bold "m↑" } e8-1\downbow^\markup { \tiny \italic "ap." } a'8-4_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D/A" } fis'8-1_\markup { \italic \bold "a↑>" } d'8-4_\markup { \italic \bold "m↑" } d8\downbow^\markup { \tiny \italic "ap." } a'8-4_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } | b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "E7" } gis'8-3_\markup { \italic \bold "c↑>" } b8-1_\markup { \italic \bold "m↑" } e8-1\downbow^\markup { \tiny \italic "ap." } gis'8-3_\markup { \italic \bold "c↑>" } e'8_\markup { \italic \bold "a↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } a'8-4_\markup { \italic \bold "c↑>" } cis'8-3_\markup { \italic \bold "m↑" } a,4.\downbow^\markup { \tiny \italic "ap." } | \break a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7 (I7 → IV)" } g'8-2_\markup { \italic \bold "a↑>" } cis'8-3_\markup { \italic \bold "m↑" } e8-1\downbow^\markup { \tiny \italic "ap." } a'8-4_\markup { \italic \bold "c↑>" } g'8-2_\markup { \italic \bold "a↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D → B7" } fis'8-1_\markup { \italic \bold "a↑>" } d'8-4_\markup { \italic \bold "m↑" } b,8-2\downbow^\markup { \tiny \italic "ap." } fis'8-2_\markup { \italic \bold "a↑>" } dis8-1\downbow | b,8-1\downbow^\markup { \sans \bold \small "E7" } e8-1\downbow b8-1\upbow gis'8-3\downbow-> fis'8-1\upbow e'8\downbow | cis'8-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } a8_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "c↑>" } <a, e cis' a'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } a'8-4_\markup { \italic \bold "c↑>" } cis'8-3_\markup { \italic \bold "m↑" } e8-1\downbow^\markup { \tiny \italic "ap." } a'8-4_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D/A" } fis'8-1_\markup { \italic \bold "a↑>" } d'8-4_\markup { \italic \bold "m↑" } d8\downbow^\markup { \tiny \italic "ap." } a'8-4_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } | b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "E7" } gis'8-3_\markup { \italic \bold "c↑>" } b8-1_\markup { \italic \bold "m↑" } e8-1\downbow^\markup { \tiny \italic "ap." } gis'8-3_\markup { \italic \bold "c↑>" } e'8_\markup { \italic \bold "a↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } a'8-4_\markup { \italic \bold "c↑>" } cis'8-3_\markup { \italic \bold "m↑" } a,4.\downbow^\markup { \tiny \italic "ap." } | \break a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7 (I7 → IV)" } g'8-2_\markup { \italic \bold "a↑>" } cis'8-3_\markup { \italic \bold "m↑" } e8-1\downbow^\markup { \tiny \italic "ap." } a'8-4_\markup { \italic \bold "c↑>" } g'8-2_\markup { \italic \bold "a↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D → B7" } fis'8-1_\markup { \italic \bold "a↑>" } d'8-4_\markup { \italic \bold "m↑" } b,8-2\downbow^\markup { \tiny \italic "ap." } fis'8-2_\markup { \italic \bold "a↑>" } dis8-1\downbow | b,8-1\downbow^\markup { \sans \bold \small "E7" } e8-1\downbow b8-1\upbow gis'8-3\downbow-> fis'8-1\upbow e'8\downbow | cis'8-3\downbow^\markup { \sans \bold \small "A" } a8_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "c↑>" } <a, e cis' a'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

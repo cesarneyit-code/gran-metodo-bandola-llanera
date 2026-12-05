@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 80
         \key d \major
         \time 3/4
-        <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "D (Pregunta en 6as)" } <e' cis''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <d fis>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" }^\markup { \sans \bold \small "D (Respuesta en 3as)" } <cis e>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" } <d fis>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" } | <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G (6as altas)" }\glissando <fis' d''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <e' cis''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <cis e>2_\markup { \halign #0.45 \tiny \italic \bold "P+m" }^\markup { \sans \bold \small "A7 (3as graves)" } a,4\downbow^\markup { \tiny \italic "ap." } | \break <b fis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "Bm (6as)" }\glissando <d' a'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <cis' a'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <b, d>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" }^\markup { \sans \bold \small "Em (3as)" } <e a>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" } <fis b>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" } | <b g'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G → A7" } <a fis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <cis e>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" } | <d fis>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        <d' b'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "D (Pregunta en 6as)" } <e' cis''>4_\markup { \tiny \italic \bold "P+a↑" } <d' b'>4_\markup { \tiny \italic \bold "P+a↑" } | <d fis>4_\markup { \tiny \italic \bold "P+m↑" }^\markup { \sans \bold \small "D (Respuesta en 3as)" } <cis e>4_\markup { \tiny \italic \bold "P+m↑" } <d fis>4_\markup { \tiny \italic \bold "P+m↑" } | <d' b'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G (6as altas)" }\glissando <fis' d''>4_\markup { \tiny \italic \bold "P+a↑" } <e' cis''>4_\markup { \tiny \italic \bold "P+a↑" } | <cis e>2_\markup { \tiny \italic \bold "P+m↑" }^\markup { \sans \bold \small "A7 (3as graves)" } a,4\downbow^\markup { \tiny \italic "ap." } | \break <b fis'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "Bm (6as)" }\glissando <d' a'>4_\markup { \tiny \italic \bold "P+a↑" } <cis' a'>4_\markup { \tiny \italic \bold "P+a↑" } | <b, d>4_\markup { \tiny \italic \bold "P+m↑" }^\markup { \sans \bold \small "Em (3as)" } <e a>4_\markup { \tiny \italic \bold "P+m↑" } <fis b>4_\markup { \tiny \italic \bold "P+m↑" } | <b g'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G → A7" } <a fis'>4_\markup { \tiny \italic \bold "P+a↑" } <cis e>4_\markup { \tiny \italic \bold "P+m↑" } | <d fis>4_\markup { \tiny \italic \bold "P+m↑" }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

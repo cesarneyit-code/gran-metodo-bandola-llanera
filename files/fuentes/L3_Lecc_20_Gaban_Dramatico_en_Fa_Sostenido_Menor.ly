@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 82
         \key fis \minor
         \time 3/4
-        r8^\markup { \sans \bold \small "F#m (CII)" } fis'8-1\downbow a'8-4\upbow fis'8-1\downbow cis'4-3\downbow^\markup { \tiny \italic "ap." } | <cis fis a fis'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "F#m" } a'8-4\downbow(^\markup { \tiny \bold "P.O." } fis'8)-1 a4\downbow^\markup { \tiny \italic "ap." } | cis4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C#7" } f8-2\downbow cis'8-3\upbow gis'4-3\downbow-> | a'8-4\downbow^\markup { \sans \bold \small "C#7" } gis'8-3\upbow fis'8-1\downbow f'8-1\upbow cis'4-3\downbow^\markup { \tiny \italic "ap." } | \break fis4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "F#m → F#7" } fis'4-1_\markup { \italic \bold "a↑" } e4-1\downbow^\markup { \tiny \italic "ap." } | b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm → G#7/B#" } fis'8-1_\markup { \italic \bold "a↑" } d'4-4\downbow^\markup { \tiny \italic "ap." } c4-2\downbow^\markup { \tiny \italic "ap." } | cis8-3\downbow^\markup { \sans \bold \small "C#7 (Bordoneo)" } f8-2\upbow fis8-3\downbow cis'8-3\upbow gis'4-3\downbow-> | fis'4-1\downbow->^\markup { \sans \bold \small "F#m" } <cis fis a fis'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        r8^\markup { \sans \bold \small "F#m (CII)" } fis'8-1\downbow a'8-4\upbow fis'8-1\downbow cis'4-3\downbow^\markup { \tiny \italic "ap." } | <cis fis a fis'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "F#m" } a'8-4\downbow(^\markup { \tiny \bold "P.O." } fis'8)-1 a4\downbow^\markup { \tiny \italic "ap." } | cis4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C#7" } f8-2\downbow cis'8-3\upbow gis'4-3\downbow-> | a'8-4\downbow^\markup { \sans \bold \small "C#7" } gis'8-3\upbow fis'8-1\downbow f'8^\markup { \tiny \bold "-1" }\upbow cis'4-3\downbow^\markup { \tiny \italic "ap." } | \break fis4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "F#m → F#7" } fis'4-1_\markup { \italic \bold "a↑" } e4-1\downbow^\markup { \tiny \italic "ap." } | b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm → G#7/B#" } fis'8-1_\markup { \italic \bold "a↑" } d'4-4\downbow c4-2\downbow^\markup { \tiny \italic "ap." } | cis8-3\downbow^\markup { \sans \bold \small "C#7 (Bordoneo)" } f8-2\upbow fis8-3\downbow cis'8-3\upbow gis'4-3\downbow-> | fis'4-1\downbow->^\markup { \sans \bold \small "F#m" } <cis fis a fis'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

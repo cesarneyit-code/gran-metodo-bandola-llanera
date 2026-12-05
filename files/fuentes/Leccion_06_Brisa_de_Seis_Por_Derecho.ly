@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4. = 62
+        \tempo 4. = 58
         \key d \major
         \time 6/8
-        \mark \markup { \box \bold \small "A" } d8\downbow^\markup { \sans \bold \small "D" } a8\upbow fis'8-1\downbow a'8-4\downbow fis'8-1\upbow a8\downbow | b,8-1\downbow^\markup { \sans \bold \small "G/B" } d8\upbow b8-2\downbow g'8-3\downbow b8-2\upbow d8\downbow | a,8\downbow^\markup { \sans \bold \small "A7" } e8-1\upbow cis'8-3\downbow g'8-2\downbow e'8\upbow cis'8-3\downbow | d'8-4\downbow^\markup { \sans \bold \small "D" } a8\upbow fis8-3\downbow d4.\downbow^\markup { \tiny \italic "ap." } | \mark \markup { \box \bold \small "B" } fis'8-1\downbow^\markup { \sans \bold \small "D" } g'8-2\upbow a'8-4\downbow fis'8-1\downbow d'8-4\upbow a8\downbow | e'8\downbow^\markup { \sans \bold \small "Em" } fis'8-1\upbow g'8-2\downbow e'8\downbow b8-1\upbow e8-1\downbow | a,8\downbow^\markup { \sans \bold \small "A7" } a8\upbow cis'8-3\downbow e'8\downbow cis'8-3\upbow b8-1\downbow | d'4.-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } d4.\downbow^\markup { \tiny \italic "ap." } | \bar "|."
+        \mark \markup { \box \bold \small "A" } d8\downbow^\markup { \sans \bold \small "D" } a8\upbow fis'8-1\downbow a'8-4\downbow fis'8-1\upbow a8\downbow | b,8-1\downbow^\markup { \sans \bold \small "G/B" } d8\upbow b8-2\downbow g'8-3\downbow b8-2\upbow d8\downbow | a,8\downbow^\markup { \sans \bold \small "A7" } e8-1\upbow cis'8-3\downbow g'8-2\downbow e'8\upbow cis'8-3\downbow | d'8-4\downbow^\markup { \sans \bold \small "D" } a8\upbow fis8-3\downbow d4.\downbow^\markup { \tiny \italic "ap." } | \mark \markup { \box \bold \small "B" } fis'8-1\downbow^\markup { \sans \bold \small "D" } g'8-2\upbow a'8-4\downbow fis'8-1\downbow d'8-4\upbow a8\downbow | e'8\downbow^\markup { \sans \bold \small "Em" } fis'8-1\upbow g'8-2\downbow e'8\downbow b8-2\upbow e8-1\downbow | a,8\downbow^\markup { \sans \bold \small "A7" } a8\upbow cis'8-3\downbow e'8\downbow cis'8-3\upbow b8-1\downbow | d'4.-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } d4.\downbow^\markup { \tiny \italic "ap." } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning

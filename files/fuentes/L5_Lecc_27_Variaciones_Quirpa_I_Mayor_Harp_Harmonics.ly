@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 80
         \key d \major
         \time 3/4
-        d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d''\harmonic>8-4^\markup { \tiny \italic \bold "Arm.8va(m+a↑)" } fis'8-1_\markup { \italic \bold "c↑" } <a''\harmonic>4-4_\markup { \tiny \italic "m+a↑" } fis'8-1_\markup { \italic \bold "a↑" } | fis8-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7 (I7 → IV)" } c'8-2_\markup { \italic \bold "m↑" } <fis c' fis'>8\upbow-.->^\markup { \tiny \bold "ch" } a'4-4_\markup { \italic \bold "c↑>" } fis'8-1_\markup { \italic \bold "a↑" } | g8-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } <a'\harmonic>8_\markup { \tiny \italic "m+a↑" } g'8-2_\markup { \italic \bold "c↑" } b'4-4_\markup { \italic \bold "a↑!" } g'8-1_\markup { \italic \bold "a↑" } | <b, e b gis'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "E7 (II7 de Quirpa)" } b'4-4_\markup { \italic \bold "c↑>" } gis'4-2_\markup { \italic \bold "a↑" } | \break a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } <cis''\harmonic>8-3_\markup { \tiny \italic "m+a↑" } a'8-4_\markup { \italic \bold "c↑>" } g'8-2\downbow fis'8-1\upbow e'8\downbow | d'4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D → B7" } <b, dis b fis'>2_\markup { \tiny \italic \bold "P-m-a-c [T]" } | b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "E7 → A7" } gis'8-3_\markup { \italic \bold "a↑!" } b8-1_\markup { \italic \bold "m↑" } a,8\downbow^\markup { \tiny \italic "ap." } cis'4-3_\markup { \italic \bold "m↑>" } | d'4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        d8\downbow^\markup { \sans \bold \small "D" } <d''\harmonic>8-4^\markup { \tiny \italic \bold "Arm.8va(m+a↑)" } fis'8-1_\markup { \italic \bold "c↑" } <a''\harmonic>4-4_\markup { \tiny \italic "m+a↑" } fis'8-1_\markup { \italic \bold "a↑" } | fis8-3\downbow^\markup { \sans \bold \small "D7 (I7 → IV)" } c'8-2_\markup { \italic \bold "m↑" } <fis c' fis'>8\upbow-.->^\markup { \tiny \bold "ch" } a'4-4_\markup { \italic \bold "c↑>" } fis'8-1_\markup { \italic \bold "a↑" } | g8-4\downbow^\markup { \sans \bold \small "G" } <a'\harmonic>8_\markup { \tiny \italic "m+a↑" } g'8-2_\markup { \italic \bold "c↑" } b'4-4_\markup { \italic \bold "a↑!" } g'8-1_\markup { \italic \bold "a↑" } | <b, e b gis'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "E7 (II7 de Quirpa)" } b'4-4_\markup { \italic \bold "c↑>" } gis'4-2_\markup { \italic \bold "a↑" } | \break a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } <cis''\harmonic>8-3_\markup { \tiny \italic "m+a↑" } a'8-4_\markup { \italic \bold "c↑>" } g'8-2\downbow fis'8-1\upbow e'8\downbow | d'4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D → B7" } <b, dis b fis'>2_\markup { \tiny \italic \bold "P-m-a-c [T]" } | b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "E7 → A7" } gis'8-3_\markup { \italic \bold "a↑!" } b8-1_\markup { \italic \bold "m↑" } a,8\downbow^\markup { \tiny \italic "ap." } cis'4-3_\markup { \italic \bold "m↑>" } | d'4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

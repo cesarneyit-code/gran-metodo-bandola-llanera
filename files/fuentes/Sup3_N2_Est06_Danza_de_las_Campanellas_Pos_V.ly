@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4. = 64
         \key d \major
         \time 6/8
-        a8-3\downbow^\markup { \circle \tiny \bold "3" }^\markup { \sans \bold \small "D (Deja vibrar las abiertas)" } a8_\markup { \italic \bold "m↑" } fis'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } e'8-2\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } | d8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G/D" } d'8-1_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } b'8-3_\markup { \italic \bold "c↑" } e'8_\markup { \italic \bold "a↑" } d'8-1_\markup { \italic \bold "m↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } a8-3\downbow^\markup { \circle \tiny \bold "3" } a8_\markup { \italic \bold "m↑" } cis'8-1\downbow e'8_\markup { \italic \bold "a↑" } g'8-2_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D → D7" } e'8-3\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } fis8-1\downbow^\markup { \tiny \italic "ap." } c'8-1_\markup { \italic \bold "m↑" } fis'8-1_\markup { \italic \bold "a↑" } | \break g8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G (Pos. V-VII)" } a8_\markup { \italic \bold "m↑" } fis'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } d''8-4_\markup { \italic \bold "c↑" } e'8_\markup { \italic \bold "a↑" } | fis8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D/F#" } e'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } d'8-2\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } e'8-4\downbow^\markup { \circle \tiny \bold "2" } | e8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em → A7" } a8_\markup { \italic \bold "m↑" } g'8-2_\markup { \italic \bold "a↑" } a,8\downbow^\markup { \tiny \italic "ap." } cis'8-3_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } e'8-3\downbow^\markup { \circle \tiny \bold "2" } fis'8-1_\markup { \italic \bold "a↑" } <d fis d' a'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        a8-3\downbow^\markup { \circle \tiny \bold "3" }^\markup { \sans \bold \small "D (Deja vibrar las abiertas)" } a8_\markup { \italic \bold "m↑" } fis'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } e'8-2\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } | d8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G/D" } d'8-1_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } b'8-3_\markup { \italic \bold "c↑" } e'8_\markup { \italic \bold "a↑" } d'8-1_\markup { \italic \bold "m↑" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } a8-3\downbow^\markup { \circle \tiny \bold "3" } a8_\markup { \italic \bold "m↑" } cis'8-1\downbow e'8_\markup { \italic \bold "a↑" } g'8-2_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D → D7" } e'8-3\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } fis8-1\downbow c'8-1_\markup { \italic \bold "m↑" } fis'8-1_\markup { \italic \bold "a↑" } | \break g8-1\downbow^\markup { \sans \bold \small "G (Pos. V-VII)" } a8_\markup { \italic \bold "m↑" } fis'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } d''8-4_\markup { \italic \bold "c↑" } e'8_\markup { \italic \bold "a↑" } | fis8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D/F#" } e'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } d'8-2\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "a↑" } e'8-4\downbow^\markup { \circle \tiny \bold "2" } | e8-1\downbow^\markup { \sans \bold \small "Em → A7" } a8_\markup { \italic \bold "m↑" } g'8-2_\markup { \italic \bold "a↑" } a,8\downbow^\markup { \tiny \italic "ap." } cis'8-3_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } e'8-3\downbow^\markup { \circle \tiny \bold "2" } fis'8-1_\markup { \italic \bold "a↑" } <d fis d' a'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

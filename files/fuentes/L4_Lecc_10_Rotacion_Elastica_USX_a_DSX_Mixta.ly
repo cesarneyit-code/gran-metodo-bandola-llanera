@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4. = 72
         \key d \major
         \time 6/8
-        d8\downbow^\markup { \sans \bold \small "D (DSX → USX)" } e8-1\upbow fis8-3\downbow^\markup { \tiny \bold "DSX↘" } a8\upbow^\markup { \tiny \bold "USX↗" } fis'8-1\downbow a'8-4\upbow | b'8-4\downbow->^\markup { \sans \bold \small "G" } a'8-2\upbow g'8-1\downbow^\markup { \tiny \bold "DSX↘" } d'8-3\upbow b8-1\downbow a8\upbow^\markup { \tiny \bold "USX↗" } | e8-1\downbow^\markup { \sans \bold \small "A7" } g8-4\upbow^\markup { \tiny \bold "USX↗" } cis'8-3\downbow a8\upbow^\markup { \tiny \bold "USX↗" } g'8-2\downbow e'8\upbow | fis'8-1\downbow->^\markup { \sans \bold \small "D" } d'8-4\upbow fis8-3\downbow^\markup { \tiny \italic "ap." } d4.\downbow^\markup { \tiny \italic "ap." } | \break b,8-1\downbow^\markup { \sans \bold \small "Bm → E7" } cis8-3\upbow^\markup { \tiny \bold "USX↗" } fis8-3\downbow e8-1\upbow gis8-4\downbow^\markup { \tiny \bold "DSX↘" } d'8-2\upbow | cis'8-1\downbow^\markup { \sans \bold \small "A7" } e'8-4\upbow^\markup { \tiny \bold "USX↗" } a'8-1\downbow cis''8-4\upbow b'8-2\downbow a'8-1\upbow^\markup { \tiny \bold "USX↗" } | d'8-1\downbow^\markup { \sans \bold \small "D → G → A7" } fis'8^\markup { \tiny \bold "-1" }\upbow g'8-2\downbow e'8\upbow^\markup { \tiny \bold "USX↗" } cis'8-3\downbow a8\upbow | d'8-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } fis'8-1_\markup { \italic \bold "a↑" } a'8-4_\markup { \italic \bold "c↑>" } <d a fis'>4._\markup { \halign #0.55 \tiny \italic \bold "P+m+a" } | \bar "|."
+        d8\downbow^\markup { \sans \bold \small "D (DSX → USX)" } e8-1\upbow fis8-3\downbow^\markup { \tiny \bold "DSX↘" } a8\upbow^\markup { \tiny \bold "USX↗" } fis'8-1\downbow a'8-4\upbow | b'8-4\downbow->^\markup { \sans \bold \small "G" } a'8-2\upbow g'8-1\downbow^\markup { \tiny \bold "DSX↘" } d'8-3\upbow b8-1\downbow a8\upbow^\markup { \tiny \bold "USX↗" } | e8-1\downbow^\markup { \sans \bold \small "A7" } g8-4\upbow^\markup { \tiny \bold "USX↗" } cis'8-3\downbow a8\upbow^\markup { \tiny \bold "USX↗" } g'8-2\downbow e'8\upbow | fis'8-1\downbow->^\markup { \sans \bold \small "D" } d'8-4\upbow fis8-3\downbow^\markup { \tiny \italic "ap." } d4.\downbow^\markup { \tiny \italic "ap." } | \break b,8-1\downbow^\markup { \sans \bold \small "Bm → E7" } cis8-3\upbow^\markup { \tiny \bold "USX↗" } fis8-3\downbow e8-1\upbow gis8-4\downbow^\markup { \tiny \bold "DSX↘" } d'8-2\upbow | cis'8-1\downbow^\markup { \sans \bold \small "A7" } e'8-4\upbow^\markup { \tiny \bold "USX↗" } a'8-1\downbow cis''8-4\upbow b'8-2\downbow a'8-1\upbow^\markup { \tiny \bold "USX↗" } | d'8-3\downbow^\markup { \tiny \bold "DSX↘" }^\markup { \sans \bold \small "D → G → A7" } fis'8-1\upbow g'8-2\downbow e'8\upbow^\markup { \tiny \bold "USX↗" } cis'8-3\downbow a8\upbow | d'8-4\downbow^\markup { \sans \bold \small "D" } fis'8-1_\markup { \italic \bold "a↑" } a'8-4_\markup { \italic \bold "c↑>" } <d a fis'>4._\markup { \halign #0.55 \tiny \italic \bold "P+m+a" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

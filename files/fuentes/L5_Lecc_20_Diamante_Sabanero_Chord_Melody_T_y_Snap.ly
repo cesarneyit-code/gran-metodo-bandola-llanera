@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 78
         \key g \major
         \time 3/4
-        <b, d b g'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "G ([T])" } b'4-4_\markup { \italic \bold "a↑!" } g'4-1_\markup { \italic \bold "a↑" } | <b, dis b fis'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "B7 → Em" } g'8-2\downbow <e a e'>8\upbow-.->^\markup { \tiny \bold "ch" } b,4-1\downbow^\markup { \tiny \italic "ap." } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7 → G" } fis'8-1_\markup { \italic \bold "a↑!" } c'8-2_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "c↑>" } <b, d a g'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" } | <b, e b gis'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "E7 → Am" } a'4-4_\markup { \italic \bold "a↑!" } <a, e c' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \break <c e c' g'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "C → Cm6" } a'4-4_\markup { \italic \bold "c↑>" } <c dis c' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G/D → E7" } a8_\markup { \italic \bold "m↑" } <a g'>8\upbow-.->^\markup { \tiny \bold "ch" } b,8-1\downbow^\markup { \tiny \italic "ap." } gis'4-3_\markup { \italic \bold "a↑!" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am7 → D7" } g'8-2_\markup { \italic \bold "a↑!" } c'8-2_\markup { \italic \bold "m↑" } d8\downbow^\markup { \tiny \italic "ap." } fis'4-1_\markup { \italic \bold "a↑>" } | g4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } <b, d b g'>2_\markup { \tiny \italic \bold "P-m-a-c [T]" } | \bar "|."
+        <b, d b g'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "G ([T])" } b'4-4_\markup { \italic \bold "a↑!" } g'4-1_\markup { \italic \bold "a↑" } | <b, dis b fis'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "B7 → Em" } g'8-2\downbow <e a e'>8\upbow-.->^\markup { \tiny \bold "ch" } b,4-1\downbow^\markup { \tiny \italic "ap." } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7 → G" } fis'8-1_\markup { \italic \bold "a↑!" } c'8-2_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "c↑>" } <b, d a g'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" } | <b, e b gis'>4_\markup { \tiny \italic \bold "P-m-a-c [T]" }^\markup { \sans \bold \small "E7 → Am" } a'4-4_\markup { \italic \bold "a↑!" } <a, e c' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \break <c e c' g'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "C → Cm6" } a'4-4_\markup { \italic \bold "c↑>" } <c dis c' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | d8\downbow^\markup { \sans \bold \small "G/D → E7" } a8_\markup { \italic \bold "m↑" } <a g'>8\upbow-.->^\markup { \tiny \bold "ch" } b,8-1\downbow^\markup { \tiny \italic "ap." } gis'4-3_\markup { \italic \bold "a↑!" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am7 → D7" } g'8-2_\markup { \italic \bold "a↑!" } c'8-2_\markup { \italic \bold "m↑" } d8\downbow^\markup { \tiny \italic "ap." } fis'4-1_\markup { \italic \bold "a↑>" } | g4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } <b, d b g'>2_\markup { \tiny \italic \bold "P-m-a-c [T]" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

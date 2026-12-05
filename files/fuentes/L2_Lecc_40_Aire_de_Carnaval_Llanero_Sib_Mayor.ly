@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 86
         \key bes \major
         \time 3/4
-        <d g d' bes'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "Gm (CV)" } a'8-1\downbow g'8^\markup { \tiny \bold "-1" }\upbow d'4-3\downbow | fis4-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7" } c'8-1\downbow fis'8-1\upbow a'4-4\downbow-> | g'4-1\downbow^\markup { \sans \bold \small "Gm → F7" } c'4-1\downbow <c f d' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | d4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bb (Pos. III)" } <f c' bes'>2_\markup { \halign #0.55 \tiny \italic \bold "P+m+a" } | \break bes,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bb" } <bes f'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } c'4^\markup { \tiny \bold "-3" }\downbow | a'8-3\downbow(^\markup { \tiny \bold "P.O." }^\markup { \sans \bold \small "F7 (CIII)" } g'8)-1 f'4^\markup { \tiny \bold "-1" }\downbow c'4-3\downbow | c4-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Cm → D7" } g8-4\downbow fis8-3\upbow c'4-2\downbow | g4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Gm" } <bes, d bes g'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        <d g d' bes'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" }^\markup { \sans \bold \small "Gm (CV)" } a'8-1\downbow g'8^\markup { \tiny \bold "-1" }\upbow d'4-3\downbow | fis4-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7" } c'8-1\downbow fis'8-1\upbow a'4-4\downbow-> | g'4-1\downbow^\markup { \sans \bold \small "Gm → F7" } c'4-1\downbow <c f d' a'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | d4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bb (Pos. III)" } <f c' bes'>2_\markup { \halign #0.55 \tiny \italic \bold "P+m+a" } | \break bes,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bb" } <bes f'>4_\markup { \tiny \italic \bold "P+a↑" } c'4^\markup { \tiny \bold "-3" }\downbow | a'8-3\downbow(^\markup { \tiny \bold "P.O." }^\markup { \sans \bold \small "F7 (CIII)" } g'8)-1 f'4^\markup { \tiny \bold "-1" }\downbow c'4-3\downbow | c4-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Cm → D7" } g8-4\downbow fis8-3\upbow c'4-2\downbow | g4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Gm" } <bes, d bes g'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

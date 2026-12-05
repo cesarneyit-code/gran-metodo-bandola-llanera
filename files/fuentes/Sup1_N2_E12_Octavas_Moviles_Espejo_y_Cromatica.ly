@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 78
         \key d \major
         \time 3/4
-        <a, a>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "Mismo traste en 4ª y 2ª (P+a)" } <b, b>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <cis cis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <d d'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }\glissando <e e'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }\glissando <fis fis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <g g'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "Cumbre en X y regreso" } <fis fis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <e e'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <d d'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <cis cis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <b, b>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | \break <d d'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "Frase melódica en octavas (D → G)" } <e e'>8_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <fis fis'>8_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <g g'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <fis fis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G → D/F#" } <e e'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <d d'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <b, b>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "Em → A7" } <cis cis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <a, a>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d d'>2_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | \bar "|."
+        <a, a>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "Mismo traste en 4ª y 2ª (P+a)" } <b, b>4_\markup { \tiny \italic \bold "P+a↑" } <cis cis'>4_\markup { \tiny \italic \bold "P+a↑" } | <d d'>4_\markup { \tiny \italic \bold "P+a↑" }\glissando <e e'>4_\markup { \tiny \italic \bold "P+a↑" }\glissando <fis fis'>4_\markup { \tiny \italic \bold "P+a↑" } | <g g'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "Cumbre en X y regreso" } <fis fis'>4_\markup { \tiny \italic \bold "P+a↑" } <e e'>4_\markup { \tiny \italic \bold "P+a↑" } | <d d'>4_\markup { \tiny \italic \bold "P+a↑" } <cis cis'>4_\markup { \tiny \italic \bold "P+a↑" } <b, b>4_\markup { \tiny \italic \bold "P+a↑" } | \break <d d'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "Frase melódica en octavas (D → G)" } <e e'>8_\markup { \tiny \italic \bold "P+a↑" } <fis fis'>8_\markup { \tiny \italic \bold "P+a↑" } <g g'>4_\markup { \tiny \italic \bold "P+a↑" } | <fis fis'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G → D/F#" } <e e'>4_\markup { \tiny \italic \bold "P+a↑" } <d d'>4_\markup { \tiny \italic \bold "P+a↑" } | <b, b>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "Em → A7" } <cis cis'>4_\markup { \tiny \italic \bold "P+a↑" } <a, a>4_\markup { \tiny \italic \bold "P+a↑" } | d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d d'>2_\markup { \tiny \italic \bold "P+a↑" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

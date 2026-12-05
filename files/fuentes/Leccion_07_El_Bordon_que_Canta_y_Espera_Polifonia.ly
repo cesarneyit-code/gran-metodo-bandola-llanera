@@ -22,12 +22,12 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 78
+        \tempo 4 = 72
         \key d \major
         \time 3/4
         <<
           \new Voice { \mark \markup { \box \bold \small "A" } \voiceOne r4^\markup { \sans \bold \small "D" } a8_\markup { \italic \bold "m↑" } fis'8-1_\markup { \italic \bold "a↑" } a'4-4_\markup { \italic \bold "c↑" } | \voiceOne r4^\markup { \sans \bold \small "Bm/D" } d'8-4_\markup { \italic \bold "m↑" } b8-1_\markup { \italic \bold "m↑" } fis'4-2_\markup { \italic \bold "a↑" } | \voiceOne r4^\markup { \sans \bold \small "G/B" } b8-2_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } g'4-3_\markup { \italic \bold "c↑" } | \voiceOne r4^\markup { \sans \bold \small "A7" } e'4_\markup { \italic \bold "c↑" } cis'4-3_\markup { \italic \bold "a↑" } | \mark \markup { \box \bold \small "B" } \voiceOne r4^\markup { \sans \bold \small "D/F#" } d'8-4_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "c↑" } a'4-4_\markup { \italic \bold "c↑" } | \voiceOne r4^\markup { \sans \bold \small "G" } g'8-2_\markup { \italic \bold "c↑" } d'8-4_\markup { \italic \bold "a↑" } b4-1_\markup { \italic \bold "m↑" } | \voiceOne r8^\markup { \sans \bold \small "A7" } a8_\markup { \italic \bold "m↑" } cis'4-3_\markup { \italic \bold "a↑" } e'4_\markup { \italic \bold "c↑" } | \voiceOne fis'2.-1_\markup { \italic \bold "c↑" }^\markup { \sans \bold \small "D (Raíz)" } | \bar "|." }
-          \new Voice { \voiceTwo d2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo d2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,2.-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo fis2.-3\downbow^\markup { \tiny \italic "ap." } | \voiceTwo g2.-4\downbow^\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo <d a>2._\markup { \halign #0.45 \tiny \italic \bold "P+m" } | }
+          \new Voice { \voiceTwo d2.\downbow_\markup { \tiny \italic "ap." } | \voiceTwo d2.\downbow_\markup { \tiny \italic "ap." } | \voiceTwo b,2.-1\downbow_\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow_\markup { \tiny \italic "ap." } | \voiceTwo fis2.-3\downbow_\markup { \tiny \italic "ap." } | \voiceTwo g2.-3\downbow_\markup { \tiny \italic "ap." } | \voiceTwo a,2.\downbow_\markup { \tiny \italic "ap." } | \voiceTwo <d a>2._\markup { \halign #0.45 \tiny \italic \bold "P+m" } | }
         >>
       }
       \new TabStaff \with {

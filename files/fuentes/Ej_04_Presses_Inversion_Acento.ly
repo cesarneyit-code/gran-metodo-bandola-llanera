@@ -22,7 +22,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 76
+        \tempo 4 = 74
         \key d \major
         \time 4/4
         d8\downbow^\markup { \sans \bold \small "Iniciando abajo (∏ ∨)" } d8\upbow d8\downbow d8\upbow a8\downbow a8\upbow a8\downbow a8\upbow | d8\upbow^\markup { \sans \bold \small "Iniciando ARRIBA (∨ ∏)" } d8\downbow d8\upbow d8\downbow a8\upbow a8\downbow a8\upbow a8\downbow | e'8\upbow^\markup { \sans \bold \small "1ª cuerda (∨ en pulso)" } e'8\downbow e'8\upbow e'8\downbow a8\upbow a8\downbow a8\upbow a8\downbow | d4\downbow^\markup { \sans \bold \small "Equilibrio logrado" } d4\upbow a4\downbow a4\upbow | \bar "|."

@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 84
         \key d \major
         \time 3/4
-        d4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } fis8-3\downbow a8\upbow fis4-3\downbow | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm" } fis4-3\downbow b4-1\downbow | g4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } fis4-3\downbow b,4-1\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } b,8-1\downbow cis8-3\upbow e4-1\downbow | \break fis4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D/F#" } d4\downbow d4-2\downbow | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } d4\downbow g4-4\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } e4-1\downbow cis4-3\downbow | d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis>2_\markup { \halign #0.45 \tiny \italic \bold "P+m" } | \bar "|."
+        d4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } fis8-3\downbow a8\upbow fis4-3\downbow | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm" } fis4-3\downbow b4-1\downbow | g4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } fis4-3\downbow b,4-1\downbow | a,4\downbow^\markup { \sans \bold \small "A7" } b,8-1\downbow cis8-3\upbow e4-1\downbow | \break fis4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D/F#" } d4\downbow d4-2\downbow | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } d4\downbow g4-4\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } e4-1\downbow cis4-3\downbow | d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis>2_\markup { \tiny \italic \bold "P+m↑" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

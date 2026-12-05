@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4. = 84
         \key e \minor
         \time 6/8
-        b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } b8-1_\markup { \italic \bold "m↑" } g'8-2_\markup { \italic \bold "c↑>" } b'8-4\downbow-> g'8-1\upbow e'8\downbow | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am" } c'8-2_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "c↑>" } c''8-4\downbow-> a'8-1\upbow e'8\downbow | b,8-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "B7" } dis8-1_\markup { \italic \bold "m↑" } fis'8-3_\markup { \italic \bold "a↑!" } b'8-4\downbow-> a'8-2\upbow fis'8-1\downbow | cis'8-3\downbow^\markup { \sans \bold \small "B7 → Em" } b8-1\upbow e'8\downbow <e''\harmonic>4.^\markup { \tiny \italic \bold "Arm. XII" } | \break e'8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em (Campanella)" } e'8_\markup { \italic \bold "c↑" } fis'8-3\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } g'8-4\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } | a'8-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am" } e'8_\markup { \italic \bold "c↑" } g'8-2\downbow^\markup { \tiny \italic "ap." } e'8_\markup { \italic \bold "c↑" } c''4-1_\markup { \italic \bold "c↑>" } | b'8-3\downbow^\markup { \sans \bold \small "B7" } a'8-1\upbow g'8^\markup { \tiny \bold "-2" }\downbow fis'8-1\upbow cis'8-3\downbow fis'8-1\upbow-> | e'8\downbow->^\markup { \sans \bold \small "Em" } b8-1\upbow e8-1\downbow^\markup { \tiny \italic "ap." } <b, e a e'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } b8-1_\markup { \italic \bold "m↑" } g'8-2_\markup { \italic \bold "c↑>" } b'8-4\downbow-> g'8-1\upbow e'8\downbow | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am" } c'8-2_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "c↑>" } c''8-4\downbow-> a'8-1\upbow e'8\downbow | b,8-2\downbow^\markup { \sans \bold \small "B7" } dis8-1_\markup { \italic \bold "m↑" } fis'8-3_\markup { \italic \bold "a↑!" } b'8-4\downbow-> a'8-2\upbow fis'8-1\downbow | cis'8-3\downbow^\markup { \sans \bold \small "B7 → Em" } b8-1\upbow e'8\downbow <e''\harmonic>4.^\markup { \tiny \italic \bold "Arm. XII" } | \break e'8-1\downbow^\markup { \circle \tiny \bold "2" }^\markup { \sans \bold \small "Em (Campanella)" } e'8_\markup { \italic \bold "c↑" } fis'8-3\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "c↑" } g'8-4\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "c↑" } | a'8-4\downbow^\markup { \circle \tiny \bold "2" }^\markup { \sans \bold \small "Am" } e'8_\markup { \italic \bold "c↑" } g'8-2\downbow^\markup { \circle \tiny \bold "2" } e'8_\markup { \italic \bold "c↑" } c''4-1_\markup { \italic \bold "c↑>" } | b'8-3\downbow^\markup { \sans \bold \small "B7" } a'8-1\upbow g'8^\markup { \tiny \bold "-2" }\downbow fis'8-1\upbow cis'8-3\downbow fis'8-1\upbow-> | e'8\downbow->^\markup { \sans \bold \small "Em" } b8-1\upbow e8-1\downbow <b, e a e'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

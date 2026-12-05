@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 68
+        \tempo 4 = 64
         \key d \major
         \time 4/4
-        a,2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "4ª→reposa en 3ª" } a,4\downbow^\markup { \tiny \italic "ap." } a,4\downbow^\markup { \tiny \italic "ap." } | d2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "3ª→reposa en 2ª" } d4\downbow^\markup { \tiny \italic "ap." } d4\downbow^\markup { \tiny \italic "ap." } | a2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "2ª→reposa en 1ª" } a4\downbow^\markup { \tiny \italic "ap." } a4\downbow^\markup { \tiny \italic "ap." } | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "1ª (freno en aire 4 mm)" } d4\downbow^\markup { \tiny \italic "ap." } a4\downbow^\markup { \tiny \italic "ap." } e'4\downbow^\markup { \tiny \italic "ap. aire" } | \bar "|."
+        a,2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "4ª→reposa en 3ª" } a,4\downbow^\markup { \tiny \italic "ap." } a,4\downbow^\markup { \tiny \italic "ap." } | d2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "3ª→reposa en 2ª" } d4\downbow^\markup { \tiny \italic "ap." } d4\downbow^\markup { \tiny \italic "ap." } | a2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "2ª→reposa en 1ª" } a4\downbow^\markup { \tiny \italic "ap." } a4\downbow^\markup { \tiny \italic "ap." } | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "1ª (arco libre)" } d4\downbow^\markup { \tiny \italic "ap." } a4\downbow^\markup { \tiny \italic "ap." } e'4\downbow | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning

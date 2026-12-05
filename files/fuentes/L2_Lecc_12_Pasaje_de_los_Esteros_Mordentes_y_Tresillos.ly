@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 82
         \key d \major
         \time 3/4
-        d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } \tuplet 3/2 { fis'16-1\downbow(^\markup { \tiny \bold "Mord." } g'16-2 fis'16)-1 } a'8-4\upbow b'4-3\downbow | <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G (Pos. V)" }\glissando <e' cis''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | e4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } \tuplet 3/2 { g'8-3\downbow fis'8-1\upbow e'8\downbow } b4-2\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } cis'2-3\downbow^\markup { \tiny \italic "ap." } | \break b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm (Pos. II)" } fis'8-1\downbow a'8-4\upbow b'4-4\downbow-> | \tuplet 3/2 { a'16-1\downbow(^\markup { \tiny \bold "Mord." }^\markup { \sans \bold \small "G" } b'16-3 a'16)-1 } g'8-1\upbow d'4-3\downbow g4-3\downbow | \tuplet 3/2 { cis'8-3\downbow^\markup { \sans \bold \small "A7" } b8-1\upbow a8\downbow } e'4_\markup { \italic \bold "a↑" } cis'4-3\downbow | d'4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } \tuplet 3/2 { fis'16-1\downbow(^\markup { \tiny \bold "Mord." } g'16-2 fis'16)-1 } a'8-4\upbow b'4-3\downbow | <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "G (Pos. V)" }\glissando <e' cis''>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <d' b'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | e4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } \tuplet 3/2 { g'8-3\downbow fis'8-1\upbow e'8\downbow } b4-2\downbow | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } cis'2-3\downbow^\markup { \tiny \italic "ap." } | \break b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm (Pos. II)" } fis'8-1\downbow a'8-4\upbow b'4-4\downbow-> | \tuplet 3/2 { a'16-1\downbow(^\markup { \tiny \bold "Mord." }^\markup { \sans \bold \small "G" } b'16-3 a'16)-1 } g'8^\markup { \tiny \bold "-1" }\upbow d'4-4\downbow g4-3\downbow | \tuplet 3/2 { cis'8-3\downbow^\markup { \sans \bold \small "A7" } b8-1\upbow a8\downbow } e'4_\markup { \italic \bold "a↑" } cis'4-3\downbow | d'4-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <d fis d' a'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

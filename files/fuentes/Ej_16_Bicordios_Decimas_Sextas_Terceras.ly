@@ -1,5 +1,5 @@
 \version "2.24.4"
-#(set-global-staff-size 18.2)
+#(set-global-staff-size 16.2)
 
 \paper {
   paper-width = 174\mm
@@ -22,7 +22,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 74
+        \tempo 4 = 70
         \key d \major
         \time 3/4
         <d fis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+c" }^\markup { \sans \bold \small "Décimas (3ª+1ª: P+c)" } <e g'>4_\markup { \halign #0.45 \tiny \italic \bold "P+c" } <fis a'>4_\markup { \halign #0.45 \tiny \italic \bold "P+c" } | <a fis'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "Sextas (2ª+1ª: P+a)" } <b g'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } <cis' a'>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" } | <d fis>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" }^\markup { \sans \bold \small "Terceras (4ª+3ª: P+m)" } <cis e>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" } <b, d>4_\markup { \halign #0.45 \tiny \italic \bold "P+m" } | <cis a>4_\markup { \halign #0.45 \tiny \italic \bold "P+a" }^\markup { \sans \bold \small "Cadencia A7 → D" } <d fis'>2_\markup { \halign #0.45 \tiny \italic \bold "P+c" } | \bar "|."

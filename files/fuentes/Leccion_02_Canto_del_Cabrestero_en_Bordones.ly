@@ -22,10 +22,10 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \clef "treble_8"
-        \tempo 4 = 84
+        \tempo 4 = 76
         \key d \major
         \time 3/4
-        \mark \markup { \box \bold \small "A" } d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } e4-1\downbow fis4-3\downbow | g2-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } fis4-3\downbow | e4-1\downbow^\markup { \sans \bold \small "A7" } d4\downbow cis4-3\downbow | d2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } a,4\downbow | \mark \markup { \box \bold \small "B" } a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A7" } b,8-1\downbow cis8-3\upbow d4\downbow | b,4-1\downbow^\markup { \sans \bold \small "G/B" } d4\downbow g4-4\downbow | fis8-3\downbow^\markup { \sans \bold \small "A7" } e8-1\upbow d4\downbow cis4-3\downbow | d4-4\downbow^\markup { \sans \bold \small "D" } d2\downbow^\markup { \tiny \italic "ap." } | \bar "|."
+        \mark \markup { \box \bold \small "A" } d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } e4-1\downbow fis4-3\downbow | g2-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G" } fis4-3\downbow | e4-1\downbow^\markup { \sans \bold \small "A7" } d4\downbow cis4-3\downbow | d2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } a,4\downbow | \mark \markup { \box \bold \small "B" } a,4\downbow^\markup { \sans \bold \small "A7" } b,8-1\downbow cis8-3\upbow d4\downbow | b,4-1\downbow^\markup { \sans \bold \small "G/B" } d4\downbow g4-4\downbow | fis8-3\downbow^\markup { \sans \bold \small "A7" } e8-1\upbow d4\downbow cis4-3\downbow | d4-4\downbow^\markup { \sans \bold \small "D" } d2\downbow^\markup { \tiny \italic "ap." } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning

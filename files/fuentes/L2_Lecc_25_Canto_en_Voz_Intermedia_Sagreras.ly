@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4. = 56
         \key d \major
         \time 6/8
-        d8\downbow^\markup { \sans \bold \small "D (Destaca m↑> en voz central)" } a8_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } d8\downbow b8-2_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } | b,8-1\downbow^\markup { \sans \bold \small "G/B" } d'8-4_\markup { \italic \bold "m↑>" } g'8-2_\markup { \italic \bold "c↑" } b,8-1\downbow b8-1_\markup { \italic \bold "m↑>" } g'8-2_\markup { \italic \bold "c↑" } | a,8\downbow^\markup { \sans \bold \small "A7" } cis'8-3_\markup { \italic \bold "m↑>" } e'8_\markup { \italic \bold "c↑" } a,8\downbow b8-1_\markup { \italic \bold "m↑>" } e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \sans \bold \small "D → D7" } d'8-4_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } fis8-3\downbow c'8-2_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } | \break d8-1\downbow^\markup { \sans \bold \small "G (Pos. V)" } e'8-3_\markup { \italic \bold "m↑>" } b'8-4_\markup { \italic \bold "c↑" } d8-1\downbow d'8-1_\markup { \italic \bold "m↑>" } b'8-4_\markup { \italic \bold "c↑" } | fis8-1\downbow^\markup { \sans \bold \small "D/F#" } d'8-2_\markup { \italic \bold "m↑>" } a'8-3_\markup { \italic \bold "c↑" } fis8-1\downbow cis'8-1_\markup { \italic \bold "m↑>" } a'8-3_\markup { \italic \bold "c↑" } | e8-1\downbow^\markup { \sans \bold \small "Em → A7" } b8-2_\markup { \italic \bold "m↑>" } g'8-3_\markup { \italic \bold "c↑" } a,8\downbow cis'8-3_\markup { \italic \bold "m↑>" } e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } d'4-4_\markup { \italic \bold "m↑>" } <a, d a fis'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        d8\downbow^\markup { \sans \bold \small "D (Destaca m↑> en voz central)" } a8_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } d8\downbow b8-2_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } | b,8-1\downbow^\markup { \sans \bold \small "G/B" } d'8-4_\markup { \italic \bold "m↑>" } g'8-2_\markup { \italic \bold "c↑" } b,8-1\downbow b8-1_\markup { \italic \bold "m↑>" } g'8-2_\markup { \italic \bold "c↑" } | a,8\downbow^\markup { \sans \bold \small "A7" } cis'8-3_\markup { \italic \bold "m↑>" } e'8_\markup { \italic \bold "c↑" } a,8\downbow b8-1_\markup { \italic \bold "m↑>" } e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \sans \bold \small "D → D7" } d'8-4_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } fis8-3\downbow c'8-2_\markup { \italic \bold "m↑>" } fis'8-1_\markup { \italic \bold "c↑" } | \break d8-1\downbow^\markup { \sans \bold \small "G (Pos. V)" } e'8-3_\markup { \italic \bold "m↑>" } b'8-4_\markup { \italic \bold "c↑" } d8-1\downbow d'8-1_\markup { \italic \bold "m↑>" } b'8-4_\markup { \italic \bold "c↑" } | fis8-1\downbow^\markup { \sans \bold \small "D/F#" } d'8-2_\markup { \italic \bold "m↑>" } a'8-3_\markup { \italic \bold "c↑" } fis8-1\downbow cis'8-1_\markup { \italic \bold "m↑>" } a'8-3_\markup { \italic \bold "c↑" } | e8-1\downbow^\markup { \sans \bold \small "Em → A7" } b8-2_\markup { \italic \bold "m↑>" } g'8-3_\markup { \italic \bold "c↑" } a,8\downbow cis'8-3_\markup { \italic \bold "m↑>" } e'8_\markup { \italic \bold "c↑" } | d8\downbow^\markup { \sans \bold \small "D" } d'4-4_\markup { \italic \bold "m↑>" } <a, d a fis'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

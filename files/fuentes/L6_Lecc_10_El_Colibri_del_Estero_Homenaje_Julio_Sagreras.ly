@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 82
         \key e \minor
         \time 2/4
-        b,16-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } b16-1_\markup { \italic \bold "m↑" } g'16-2_\markup { \italic \bold "c↑>" } fis'16-1_\markup { \italic \bold "a↑" } e'16\downbow cis'16-3\upbow b16-1\downbow a16\upbow | a,16\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am" } c'16-2_\markup { \italic \bold "m↑" } a'16-4_\markup { \italic \bold "c↑>" } g'16-2_\markup { \italic \bold "a↑" } fis'16-1\downbow e'16\upbow c'16-2\downbow b16-1\upbow | b,16-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "B7" } dis16-1_\markup { \italic \bold "m↑" } b16-2_\markup { \italic \bold "a↑" } fis'16-3_\markup { \italic \bold "c↑>" } g'16-4\downbow(^\markup { \tiny \bold "P.O." } fis'16)-3 cis'16-4\upbow b16-2\downbow | e'16\downbow->^\markup { \sans \bold \small "Em" } b16-1_\markup { \italic \bold "m↑" } g'16-2_\markup { \italic \bold "a↑" } b'16-4_\markup { \italic \bold "c↑>" } <e''\harmonic>4^\markup { \tiny \italic \bold "Arm. XII" } | \break g16-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G → D7" } a16_\markup { \italic \bold "m↑" } g'16-2_\markup { \italic \bold "a↑" } b'16-4_\markup { \italic \bold "c↑>" } d16\downbow^\markup { \tiny \italic "ap." } c'16-2_\markup { \italic \bold "m↑" } fis'16-1_\markup { \italic \bold "a↑" } a'16-4_\markup { \italic \bold "c↑>" } | c16-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C → B7" } c'16-3_\markup { \italic \bold "m↑" } e'16_\markup { \italic \bold "a↑" } g'16-4_\markup { \italic \bold "c↑>" } b,16-2\downbow^\markup { \tiny \italic "ap." } dis16-1_\markup { \italic \bold "m↑" } b16-2_\markup { \italic \bold "a↑" } fis'16-3_\markup { \italic \bold "c↑>" } | b'16-4\downbow->^\markup { \sans \bold \small "Em → B7" } a'16-2\upbow g'16-1\downbow fis'16-1\upbow e'16\downbow cis'16-3\upbow b16-1\downbow fis'16-2\upbow-> | e'8\downbow->^\markup { \sans \bold \small "Em" } e8-1\downbow^\markup { \tiny \italic "ap." } <b, e a e'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        b,16-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } b16-1_\markup { \italic \bold "m↑" } g'16-2_\markup { \italic \bold "c↑>" } fis'16-1_\markup { \italic \bold "a↑" } e'16\downbow cis'16-3\upbow b16-1\downbow a16\upbow | a,16\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am" } c'16-2_\markup { \italic \bold "m↑" } a'16-4_\markup { \italic \bold "c↑>" } g'16-2_\markup { \italic \bold "a↑" } fis'16-1\downbow e'16\upbow c'16-2\downbow b16-1\upbow | b,16-2\downbow^\markup { \sans \bold \small "B7" } dis16-1_\markup { \italic \bold "m↑" } b16-2_\markup { \italic \bold "a↑" } fis'16-3_\markup { \italic \bold "c↑>" } g'16-4\downbow(^\markup { \tiny \bold "P.O." } fis'16)-3 cis'16-4\upbow b16-2\downbow | e'16\downbow->^\markup { \sans \bold \small "Em" } b16-1_\markup { \italic \bold "m↑" } g'16-2_\markup { \italic \bold "a↑" } b'16-4_\markup { \italic \bold "c↑>" } <e''\harmonic>4^\markup { \tiny \italic \bold "Arm. XII" } | \break g16-4\downbow^\markup { \sans \bold \small "G → D7" } a16_\markup { \italic \bold "m↑" } g'16-2_\markup { \italic \bold "a↑" } b'16-4_\markup { \italic \bold "c↑>" } d16\downbow c'16-2_\markup { \italic \bold "m↑" } fis'16-1_\markup { \italic \bold "a↑" } a'16-4_\markup { \italic \bold "c↑>" } | c16-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C → B7" } c'16-3_\markup { \italic \bold "m↑" } e'16_\markup { \italic \bold "a↑" } g'16-4_\markup { \italic \bold "c↑>" } b,16-2\downbow dis16-1_\markup { \italic \bold "m↑" } b16-2_\markup { \italic \bold "a↑" } fis'16-3_\markup { \italic \bold "c↑>" } | b'16-4\downbow->^\markup { \sans \bold \small "Em → B7" } a'16-2\upbow g'16-1\downbow fis'16-1\upbow e'16\downbow cis'16-3\upbow b16-1\downbow fis'16-2\upbow-> | e'8\downbow->^\markup { \sans \bold \small "Em" } e8-1\downbow <b, e a e'>4_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

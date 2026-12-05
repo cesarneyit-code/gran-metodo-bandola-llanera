@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 76
         \key g \major
         \time 3/4
-        << \new Voice { \voiceOne <a g'>2._\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G" } | \voiceOne <b gis'>4._\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "E7 → Am" } <c' a'>4._\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <c' fis'>2._\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "D7" } | \voiceOne <a g'>2_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G" } b'4-4_\markup { \italic \bold "c↑>" } | \break \voiceOne <b f'>4._\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G7 → C" } <c' e'>4._\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <cis' g'>4._\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "A7 → D7" } <c' fis'>4._\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <a g'>4_\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G → Em → D7" } <a e'>4_\markup { \tiny \italic \bold "P+a↑" } <c' fis'>4_\markup { \tiny \italic \bold "P+a↑" } | \voiceOne <b g'>2._\markup { \tiny \italic \bold "P+a↑" }^\markup { \sans \bold \small "G" } | \bar "|." } \new Voice { \voiceTwo b,8-1\downbow c8-2\upbow d8-4\downbow d8\upbow g4-4\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,4-1\downbow^\markup { \tiny \italic "ap." } e8-1\downbow a,4.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo d8\downbow e8-1\upbow f8-2\downbow fis4.-3\downbow^\markup { \tiny \italic "ap." } | \voiceTwo g2-4\downbow^\markup { \tiny \italic "ap." } g4-1\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,4-1\downbow^\markup { \tiny \italic "ap." } f8-2\downbow c4.-2\downbow^\markup { \tiny \italic "ap." } | \voiceTwo a,4\downbow^\markup { \tiny \italic "ap." } cis8-3\downbow d4.\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,4-1\downbow^\markup { \tiny \italic "ap." } e4-1\downbow^\markup { \tiny \italic "ap." } d4\downbow^\markup { \tiny \italic "ap." } | \voiceTwo b,2.\downbow^\markup { \tiny \italic "ap." }_\markup { \tiny \bold "[T]" } | } >>
+        << \new Voice { \voiceOne <a g'>2._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G" } | \voiceOne <b gis'>4._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "E7 → Am" } <c' a'>4._\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <c' fis'>2._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "D7" } | \voiceOne <a g'>2_\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G" } b'4-4_\markup { \italic \bold "c↑>" } | \break \voiceOne <b f'>4._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G7 → C" } <c' e'>4._\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <cis' g'>4._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "A7 → D7" } <c' fis'>4._\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <a g'>4_\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G → Em → D7" } <a e'>4_\markup { \tiny \italic \bold "m+a↑" } <c' fis'>4_\markup { \tiny \italic \bold "m+a↑" } | \voiceOne <b g'>2._\markup { \tiny \italic \bold "m+a↑" }^\markup { \sans \bold \small "G" } | \bar "|." } \new Voice { \voiceTwo b,8-1\downbow c8-2\upbow d8-4\downbow d8\upbow g4-4\downbow | \voiceTwo b,4-1\downbow_\markup { \tiny \italic "ap." } e8-1\downbow a,4.\downbow_\markup { \tiny \italic "ap." } | \voiceTwo d8\downbow e8-1\upbow f8-2\downbow fis4.-3\downbow | \voiceTwo g2-4\downbow g4-1\downbow | \voiceTwo b,4-1\downbow_\markup { \tiny \italic "ap." } f8-2\downbow c4.-2\downbow_\markup { \tiny \italic "ap." } | \voiceTwo a,4\downbow_\markup { \tiny \italic "ap." } cis8-3\downbow d4.\downbow | \voiceTwo b,4-1\downbow_\markup { \tiny \italic "ap." } e4-1\downbow d4\downbow | \voiceTwo b,2.\downbow_\markup { \tiny \italic "ap." }_\markup { \tiny \bold "[T]" } | } >>
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

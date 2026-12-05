@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 64
         \key a \major
         \time 3/4
-        a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A (Arm. XII)" } <a'\harmonic>4^\markup { \tiny \italic \bold "Arm. XII" } <e''\harmonic>4^\markup { \tiny \italic \bold "Arm. XII" } | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "E7 (Arm. VII)" } <e''\harmonic>4^\markup { \tiny \italic \bold "Arm. VII" } <b''\harmonic>4 | fis4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "F#m (m+a↑)" } <a'\harmonic>4^\markup { \tiny \italic \bold "Arm.8va(m+a↑)" } <fis''\harmonic>4-1_\markup { \tiny \italic "m+a↑" } | cis4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C#7 (Pellizcado)" } f4-2\downbow <gis''\harmonic>4-3^\markup { \tiny \italic \bold "Arm.Pelliz.(P)" } | \break d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <fis''\harmonic>4-1_\markup { \tiny \italic "m+a↑" } <a''\harmonic>4-4^\markup { \tiny \italic \bold "Arm.Pelliz.(P)" } | b,4-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Bm → E7" } <fis''\harmonic>4-1_\markup { \tiny \italic "m+a↑" } <gis''\harmonic>4-3^\markup { \tiny \italic \bold "Arm.Pelliz.(P)" } | cis'4-3\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A → E7" } <a''\harmonic>4-4_\markup { \tiny \italic "m+a↑" } e'4_\markup { \italic \bold "a↑" } | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } <a'\harmonic>2^\markup { \tiny \italic \bold "Arm. XII" } | \bar "|."
+        a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A (Arm. XII)" } <a'\harmonic>4^\markup { \tiny \italic \bold "Arm. XII" } <e''\harmonic>4^\markup { \tiny \italic \bold "Arm. XII" } | b,8-1\downbow^\markup { \sans \bold \small "E7 (Arm. VII)" } e8-1\upbow <e''\harmonic>4^\markup { \tiny \italic \bold "Arm. VII" } <b''\harmonic>4 | fis4-3\downbow^\markup { \sans \bold \small "F#m (m+a↑)" } <a'\harmonic>4^\markup { \tiny \italic \bold "Arm.8va(m+a↑)" } <fis''\harmonic>4-1_\markup { \tiny \italic "m+a↑" } | cis8-3\downbow^\markup { \sans \bold \small "C#7 (Pellizcado)" } f8-2\upbow cis'4-3\downbow <gis''\harmonic>4-3^\markup { \tiny \italic \bold "Arm.Pelliz.(P)" } | \break d4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D" } <fis''\harmonic>4-1_\markup { \tiny \italic "m+a↑" } <a''\harmonic>4-4_\markup { \tiny \italic "pelliz." } | b,8-1\downbow^\markup { \sans \bold \small "Bm → E7" } fis8-3\upbow <fis''\harmonic>4-1_\markup { \tiny \italic "m+a↑" } <gis''\harmonic>4-3_\markup { \tiny \italic "pelliz." } | cis'4-3\downbow^\markup { \sans \bold \small "A → E7" } <a''\harmonic>4-4_\markup { \tiny \italic "m+a↑" } e'4_\markup { \italic \bold "a↑" } | a,4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "A" } <a'\harmonic>2^\markup { \tiny \italic \bold "Arm. XII" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -33,15 +33,25 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \time 3/4
-        <a,\4>4 <a'\harmonic\2>4 <e''\harmonic\1>4 | <b,\4>4 <e'\harmonic\2>4 <b'\harmonic\1>4 | <fis\3>4 <a\harmonic\2>4^\markup { \tiny "[12]" } <fis'\harmonic\1>4^\markup { \tiny "[14]" } | <cis\4>4 <f\3>4 <gis'\harmonic\1>4^\markup { \tiny "[16]" } | <d\3>4 <fis'\harmonic\1>4^\markup { \tiny "[14]" } <a'\harmonic\1>4^\markup { \tiny "[17]" } | <b,\4>4 <fis'\harmonic\1>4^\markup { \tiny "[14]" } <gis'\harmonic\1>4^\markup { \tiny "[16]" } | <cis'\2>4 <a'\harmonic\1>4^\markup { \tiny "[17]" } <e'\1>4 | <a,\4>4 <a'\harmonic\2>2 | \bar "|."
+        <a,\4>4 <a'\harmonic\2>4 <e''\harmonic\1>4 | <b,\4>8 <e\3>8 <e'\harmonic\2>4 <b'\harmonic\1>4 | <fis\3>4 <a\harmonic\2>4^\markup { \tiny "[12]" } <fis'\harmonic\1>4^\markup { \tiny "[14]" } | <cis\4>8 <f\3>8 <cis'\2>4 <gis'\harmonic\1>4^\markup { \tiny "[16]" } | <d\3>4 <fis'\harmonic\1>4^\markup { \tiny "[14]" } <a'\harmonic\1>4^\markup { \tiny "[17]" } | <b,\4>8 <fis\3>8 <fis'\harmonic\1>4^\markup { \tiny "[14]" } <gis'\harmonic\1>4^\markup { \tiny "[16]" } | <cis'\2>4 <a'\harmonic\1>4^\markup { \tiny "[17]" } <e'\1>4 | <a,\4>4 <a'\harmonic\2>2 | \bar "|."
       }
     >>
     
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }

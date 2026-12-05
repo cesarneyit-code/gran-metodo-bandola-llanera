@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4. = 78
         \key e \minor
         \time 6/8
-        b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } b8-1_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "c↑" } b'8-4_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } g'8-1_\markup { \italic \bold "a↑" } | d8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "D7 → G" } c'8-2_\markup { \italic \bold "m↑" } fis'8-1_\markup { \italic \bold "a↑" } <b, d a g'>4._\markup { \tiny \italic \bold "P-m-a-c [T]" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am → B7" } c'8-2_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "a↑!" } b,8-2\downbow^\markup { \tiny \italic "ap." } dis8-1_\markup { \italic \bold "m↑" } fis'8-3_\markup { \italic \bold "c↑>" } | e8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } e'8_\markup { \italic \bold "a↑" } <e a e'>8\upbow-.->^\markup { \tiny \bold "ch" } <e''\harmonic>4.^\markup { \tiny \italic \bold "Arm. XII" } | \break c8-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C → D7" } c'8-3_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "c↑>" } d8\downbow^\markup { \tiny \italic "ap." } c'8-2_\markup { \italic \bold "m↑" } | g8-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G → E7" } g'8-2_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } b,8-1\downbow^\markup { \tiny \italic "ap." } gis'8-3_\markup { \italic \bold "a↑!" } b8-1_\markup { \italic \bold "m↑" } | a'8-4\downbow^\markup { \sans \bold \small "Am → B7" } g'8-2\upbow fis'8-1\downbow cis'8-3\upbow b8-1\downbow fis'8-1\upbow-> | e'8\downbow->^\markup { \sans \bold \small "Em" } b8-1\upbow e8-1\downbow^\markup { \tiny \italic "ap." } <b, e a e'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        b,8-1\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Em" } b8-1_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "c↑" } b'8-4_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } g'8-1_\markup { \italic \bold "a↑" } | d8\downbow^\markup { \sans \bold \small "D7 → G" } c'8-2_\markup { \italic \bold "m↑" } fis'8-1_\markup { \italic \bold "a↑" } <b, d a g'>4._\markup { \tiny \italic \bold "P-m-a-c [T]" } | a,8\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "Am → B7" } c'8-2_\markup { \italic \bold "m↑" } a'8-4_\markup { \italic \bold "a↑!" } b,8-2\downbow dis8-1_\markup { \italic \bold "m↑" } fis'8-3_\markup { \italic \bold "c↑>" } | e8-1\downbow^\markup { \sans \bold \small "Em" } e'8_\markup { \italic \bold "a↑" } <e a e'>8\upbow-.->^\markup { \tiny \bold "ch" } <e''\harmonic>4.^\markup { \tiny \italic \bold "Arm. XII" } | \break c8-2\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "C → D7" } c'8-3_\markup { \italic \bold "m↑" } e'8_\markup { \italic \bold "a↑" } fis'8-1_\markup { \italic \bold "c↑>" } d8\downbow c'8-2_\markup { \italic \bold "m↑" } | g8-4\downbow^\markup { \tiny \italic "ap." }^\markup { \sans \bold \small "G → E7" } g'8-2_\markup { \italic \bold "c↑>" } a8_\markup { \italic \bold "m↑" } b,8-1\downbow^\markup { \tiny \italic "ap." } gis'8-3_\markup { \italic \bold "a↑!" } b8-1_\markup { \italic \bold "m↑" } | a'8-4\downbow^\markup { \sans \bold \small "Am → B7" } g'8-2\upbow fis'8-1\downbow cis'8-3\upbow b8-1\downbow fis'8-1\upbow-> | e'8\downbow->^\markup { \sans \bold \small "Em" } b8-1\upbow e8-1\downbow <b, e a e'>4._\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -40,8 +40,18 @@ bandolaTuning = \stringTuning <a, d a e'>
   >>
   \layout {
     \context {
+      \Voice
+      \override TupletBracket.direction = #DOWN
+    }
+    \context {
       \TabStaff
       \revert TimeSignature.stencil
+    }
+    \context {
+      \TabVoice
+      \override TextScript.stencil = #ly:text-interface::print
+      \override TextScript.direction = #UP
+      \override TextScript.staff-padding = #0.9
     }
   }
 }
