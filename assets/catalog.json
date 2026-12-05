@@ -3,7 +3,7 @@
     "totalBooks": 19,
     "totalPlates": 15,
     "totalPieces": 193,
-    "totalMp3Files": 435
+    "totalMp3Files": 443
   },
   "shelves": [
     {
@@ -35,7 +35,7 @@
       "badgeClass": "badge-terra",
       "title": "Las Primeras Lecciones de Bandola Llanera — Parte 1 (La Bandola, la Púa y Lecciones 1 a 30)",
       "description": "¡Empieza aquí! Incluye Guía Visual 0 (Anatomía de la Bandola Llanera y sus 4 cuerdas), Guías I–IV (tipos de púa, agarre en 5 pasos, postura y lectura Sol 8vb + TAB) y Lecciones 1 a 30.",
-      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=172c1542",
+      "pdf": "files/libros_pdf/Libro_I_Las_Primeras_Lecciones_Bandola_Parte_1.pdf?v=c5f568c7",
       "pages": [
         "img/paginas/libro1_p1/p-01.webp?v=61779cb9",
         "img/paginas/libro1_p1/p-02.webp?v=c00936db",
@@ -50,9 +50,9 @@
         "img/paginas/libro1_p1/p-11.webp?v=765fdee2",
         "img/paginas/libro1_p1/p-12.webp?v=b844f1ca",
         "img/paginas/libro1_p1/p-13.webp?v=abcd30f4",
-        "img/paginas/libro1_p1/p-14.webp?v=1f42d0ba",
-        "img/paginas/libro1_p1/p-15.webp?v=31770639",
-        "img/paginas/libro1_p1/p-16.webp?v=9cae9003",
+        "img/paginas/libro1_p1/p-14.webp?v=06864da4",
+        "img/paginas/libro1_p1/p-15.webp?v=70ceab45",
+        "img/paginas/libro1_p1/p-16.webp?v=c7e66dd9",
         "img/paginas/libro1_p1/p-17.webp?v=7506a2b9",
         "img/paginas/libro1_p1/p-18.webp?v=282ec608",
         "img/paginas/libro1_p1/p-19.webp?v=958766ea",
@@ -104,7 +104,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento I — Cuaderno de Escalas e Intervalos (Nivel 1: E.1 a E.6)",
       "description": "Escalas mayores, menores melódicas/armónicas y terceras/sextas llaneras en primera posición.",
-      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=36f63ce3",
+      "pdf": "files/libros_pdf/Suplemento_I_Cuaderno_de_Escalas_e_Intervalos_Nivel_1.pdf?v=a511475d",
       "pages": [
         "img/paginas/sup1_n1/p-01.webp?v=5f54290b",
         "img/paginas/sup1_n1/p-02.webp?v=f1ba1060",
@@ -120,7 +120,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento II — Gimnasio Diario de la Púa y Arpegios P-m-a-c (Nivel 1: G.1 a G.6)",
       "description": "Rutinas diarias de cruces de púa, independencia P-m-a-c y coordinación mecánica.",
-      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=3fad372f",
+      "pdf": "files/libros_pdf/Suplemento_II_Gimnasio_Diario_Pua_y_Arpegios_PMAC_Nivel_1.pdf?v=5997d40b",
       "pages": [
         "img/paginas/sup2_n1/p-01.webp?v=d797ca34",
         "img/paginas/sup2_n1/p-02.webp?v=ce4cec95",
@@ -136,7 +136,7 @@
       "badgeClass": "badge-green",
       "title": "Suplemento III — Primeros Estudios Característicos (Nivel 1: Estudios I a IV)",
       "description": "Cuatro estudios melódicos sobre zonas tímbricas Z1–Z4, ligados, arpegios y jalao con bordón.",
-      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=fe415698",
+      "pdf": "files/libros_pdf/Suplemento_III_Primeros_Estudios_Caracteristicos_Nivel_1.pdf?v=6793e0e7",
       "pages": [
         "img/paginas/sup3_n1/p-01.webp?v=c10517eb",
         "img/paginas/sup3_n1/p-02.webp?v=3f933541"
@@ -1860,127 +1860,127 @@
       "scoreImg": "img/partituras/L1_Lecc_12_Entrada_de_Anacrusa_Pasaje.webp?v=10952f63"
     },
     {
-      "slug": "L1_Lecc_13_Espejo_de_Octavas_4a_y_2a",
+      "slug": "L1_Lecc_13_Base_2a_Cuerda_Puente",
       "badge": "13",
-      "title": "Lección 13 — El Espejo de Octava (4ª La2 ↔ 2ª La3)",
-      "shortTitle": "El Espejo de Octava (4ª La2 ↔ 2ª La3)",
+      "title": "Lección 13 — Base 2ª en la Cuerda Puente (2ª = La3): 4 y 2 Golpes",
+      "shortTitle": "Base 2ª en la Cuerda Puente (2ª = La3): 4 y 2 Golpes",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 76,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a_score.pdf?v=3d077e2c",
-      "mscz": "files/musescore/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a.mscz?v=61baf59a",
-      "musicxml": "files/fuentes/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a.musicxml?v=c2eabb45",
-      "ly": "files/fuentes/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a.ly?v=93d9cf8b",
+      "bpm": 68,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_13_Base_2a_Cuerda_Puente_score.pdf?v=1a9c6931",
+      "mscz": "files/musescore/L1_Lecc_13_Base_2a_Cuerda_Puente.mscz?v=696c38ab",
+      "musicxml": "files/fuentes/L1_Lecc_13_Base_2a_Cuerda_Puente.musicxml?v=01a59a7f",
+      "ly": "files/fuentes/L1_Lecc_13_Base_2a_Cuerda_Puente.ly?v=675bf892",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 57,
-          "url": "files/audios_mp3/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a_objetivo_76bpm.mp3?v=fe0e1878",
-          "baseRate": 0.75
+          "bpm": 56,
+          "url": "files/audios_mp3/L1_Lecc_13_Base_2a_Cuerda_Puente_lento_56bpm.mp3?v=f4525765",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 67,
-          "url": "files/audios_mp3/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a_objetivo_76bpm.mp3?v=fe0e1878",
-          "baseRate": 0.88
+          "bpm": 68,
+          "url": "files/audios_mp3/L1_Lecc_13_Base_2a_Cuerda_Puente_medio_68bpm.mp3?v=efbfa324",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 76,
-          "url": "files/audios_mp3/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a_objetivo_76bpm.mp3?v=fe0e1878",
+          "bpm": 80,
+          "url": "files/audios_mp3/L1_Lecc_13_Base_2a_Cuerda_Puente_objetivo_80bpm.mp3?v=f8c7d23e",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_13_Espejo_de_Octavas_4a_y_2a.webp?v=1a929729"
+      "scoreImg": "img/partituras/L1_Lecc_13_Base_2a_Cuerda_Puente.webp?v=6a5ead89"
     },
     {
-      "slug": "L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes",
+      "slug": "L1_Lecc_14_Espejo_de_Octavas_4a_y_2a",
       "badge": "14",
-      "title": "Lección 14 — Base 2ª en la Cuerda Puente (La3 a Re4): 4 y 2 Golpes",
-      "shortTitle": "Base 2ª en la Cuerda Puente (La3 a Re4): 4 y 2 Golpes",
+      "title": "Lección 14 — El Espejo de Octava (4ª ↔ 2ª) y Fluidez en 2ª Cuerda",
+      "shortTitle": "El Espejo de Octava (4ª ↔ 2ª) y Fluidez en 2ª Cuerda",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 78,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes_score.pdf?v=e9b6b17f",
-      "mscz": "files/musescore/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes.mscz?v=2ca9bcdf",
-      "musicxml": "files/fuentes/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes.musicxml?v=e9641140",
-      "ly": "files/fuentes/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes.ly?v=0f757295",
+      "bpm": 68,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a_score.pdf?v=30d8f6bc",
+      "mscz": "files/musescore/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a.mscz?v=fea373c5",
+      "musicxml": "files/fuentes/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a.musicxml?v=5e1ae262",
+      "ly": "files/fuentes/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a.ly?v=c6339155",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 58,
-          "url": "files/audios_mp3/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes_objetivo_78bpm.mp3?v=7d56fcb3",
-          "baseRate": 0.75
+          "bpm": 56,
+          "url": "files/audios_mp3/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a_lento_56bpm.mp3?v=3de23620",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 69,
-          "url": "files/audios_mp3/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes_objetivo_78bpm.mp3?v=7d56fcb3",
-          "baseRate": 0.88
+          "bpm": 68,
+          "url": "files/audios_mp3/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a_medio_68bpm.mp3?v=aad00ca9",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 78,
-          "url": "files/audios_mp3/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes_objetivo_78bpm.mp3?v=7d56fcb3",
+          "bpm": 80,
+          "url": "files/audios_mp3/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a_objetivo_80bpm.mp3?v=fef3c84d",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_14_Base_2a_Cuatro_y_Dos_Golpes.webp?v=9bc77e0b"
+      "scoreImg": "img/partituras/L1_Lecc_14_Espejo_de_Octavas_4a_y_2a.webp?v=4d29ea3a"
     },
     {
       "slug": "L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda",
       "badge": "15",
-      "title": "Lección 15 — Unión Fluida de la 3ª y la 2ª Cuerda (Una Octava de Re)",
-      "shortTitle": "Unión Fluida de la 3ª y la 2ª Cuerda (Una Octava de Re)",
+      "title": "Lección 15 — Unión Fluida de 3ª y 2ª Cuerda (Una Octava de Re Mayor)",
+      "shortTitle": "Unión Fluida de 3ª y 2ª Cuerda (Una Octava de Re Mayor)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 82,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_score.pdf?v=17af32b1",
-      "mscz": "files/musescore/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.mscz?v=27736531",
-      "musicxml": "files/fuentes/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.musicxml?v=ab1e3649",
-      "ly": "files/fuentes/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.ly?v=d04ad8ce",
+      "bpm": 70,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_score.pdf?v=55be02b2",
+      "mscz": "files/musescore/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.mscz?v=b5beec47",
+      "musicxml": "files/fuentes/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.musicxml?v=d64e2691",
+      "ly": "files/fuentes/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.ly?v=9ba14f21",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 62,
-          "url": "files/audios_mp3/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_objetivo_82bpm.mp3?v=75443213",
-          "baseRate": 0.75
+          "bpm": 56,
+          "url": "files/audios_mp3/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_lento_56bpm.mp3?v=5e387c4c",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 72,
-          "url": "files/audios_mp3/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_objetivo_82bpm.mp3?v=75443213",
-          "baseRate": 0.88
+          "bpm": 70,
+          "url": "files/audios_mp3/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_medio_70bpm.mp3?v=fba81c26",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 82,
-          "url": "files/audios_mp3/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_objetivo_82bpm.mp3?v=75443213",
+          "bpm": 84,
+          "url": "files/audios_mp3/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda_objetivo_84bpm.mp3?v=3135158e",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.webp?v=55db5bf7"
+      "scoreImg": "img/partituras/L1_Lecc_15_Union_Tercera_y_Segunda_Cuerda.webp?v=e5c737a2"
     },
     {
       "slug": "L1_Lecc_16_Sendero_del_Estero",
@@ -1992,118 +1992,118 @@
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "3/4",
-      "bpm": 88,
+      "bpm": 80,
       "bars": 8,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_16_Sendero_del_Estero_score.pdf?v=44a6ba88",
-      "mscz": "files/musescore/L1_Lecc_16_Sendero_del_Estero.mscz?v=597d9b58",
-      "musicxml": "files/fuentes/L1_Lecc_16_Sendero_del_Estero.musicxml?v=7c47a0c5",
-      "ly": "files/fuentes/L1_Lecc_16_Sendero_del_Estero.ly?v=aa4c96ab",
+      "scorePdf": "files/partituras_pdf/L1_Lecc_16_Sendero_del_Estero_score.pdf?v=ae7115ff",
+      "mscz": "files/musescore/L1_Lecc_16_Sendero_del_Estero.mscz?v=d1004668",
+      "musicxml": "files/fuentes/L1_Lecc_16_Sendero_del_Estero.musicxml?v=3560b5c7",
+      "ly": "files/fuentes/L1_Lecc_16_Sendero_del_Estero.ly?v=61d6f47e",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
           "bpm": 64,
-          "url": "files/audios_mp3/L1_Lecc_16_Sendero_del_Estero_lento_64bpm.mp3?v=3d1267e3",
+          "url": "files/audios_mp3/L1_Lecc_16_Sendero_del_Estero_lento_64bpm.mp3?v=0c64f9be",
           "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
           "bpm": 80,
-          "url": "files/audios_mp3/L1_Lecc_16_Sendero_del_Estero_medio_80bpm.mp3?v=753e0f21",
+          "url": "files/audios_mp3/L1_Lecc_16_Sendero_del_Estero_medio_80bpm.mp3?v=b4086ba3",
           "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
           "bpm": 96,
-          "url": "files/audios_mp3/L1_Lecc_16_Sendero_del_Estero_objetivo_96bpm.mp3?v=0be6cdca",
+          "url": "files/audios_mp3/L1_Lecc_16_Sendero_del_Estero_objetivo_96bpm.mp3?v=261bc86c",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_16_Sendero_del_Estero.webp?v=e1ee319f"
+      "scoreImg": "img/partituras/L1_Lecc_16_Sendero_del_Estero.webp?v=0f9c8d06"
     },
     {
       "slug": "L1_Lecc_17_Base_3a_Prima_Dos_Octavas",
       "badge": "17",
-      "title": "Lección 17 — Base 3ª en la Prima (Mi4 a La4) y Escala en las 4 Cuerdas",
-      "shortTitle": "Base 3ª en la Prima (Mi4 a La4) y Escala en las 4 Cuerdas",
+      "title": "Lección 17 — Base 3ª en la Prima (Mi4 a La4) y las Cuatro Cuerdas",
+      "shortTitle": "Base 3ª en la Prima (Mi4 a La4) y las Cuatro Cuerdas",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "4/4",
-      "bpm": 82,
-      "bars": 4,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_score.pdf?v=6f1e7d9e",
-      "mscz": "files/musescore/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.mscz?v=2808303f",
-      "musicxml": "files/fuentes/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.musicxml?v=10088e72",
-      "ly": "files/fuentes/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.ly?v=3d887e54",
+      "bpm": 72,
+      "bars": 8,
+      "scorePdf": "files/partituras_pdf/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_score.pdf?v=13af4c01",
+      "mscz": "files/musescore/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.mscz?v=2d956229",
+      "musicxml": "files/fuentes/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.musicxml?v=4c6a4fe3",
+      "ly": "files/fuentes/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.ly?v=fd1310d3",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 62,
-          "url": "files/audios_mp3/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_objetivo_82bpm.mp3?v=f609f140",
-          "baseRate": 0.75
+          "bpm": 58,
+          "url": "files/audios_mp3/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_lento_58bpm.mp3?v=566a75fa",
+          "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
           "bpm": 72,
-          "url": "files/audios_mp3/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_objetivo_82bpm.mp3?v=f609f140",
-          "baseRate": 0.88
+          "url": "files/audios_mp3/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_medio_72bpm.mp3?v=648641e0",
+          "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 82,
-          "url": "files/audios_mp3/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_objetivo_82bpm.mp3?v=f609f140",
+          "bpm": 86,
+          "url": "files/audios_mp3/L1_Lecc_17_Base_3a_Prima_Dos_Octavas_objetivo_86bpm.mp3?v=58cc44fc",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.webp?v=2db822aa"
+      "scoreImg": "img/partituras/L1_Lecc_17_Base_3a_Prima_Dos_Octavas.webp?v=e3ea227d"
     },
     {
       "slug": "L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4",
       "badge": "18",
-      "title": "Lección 18 — Tonada del Alba y su Eco (Contraste Z2 Concierto vs. Z4 Sul tasto)",
-      "shortTitle": "Tonada del Alba y su Eco (Contraste Z2 Concierto vs. Z4 Sul tasto)",
+      "title": "Lección 18 — Tonada del Alba y su Eco (Zonas Z2 vs. Z4)",
+      "shortTitle": "Tonada del Alba y su Eco (Zonas Z2 vs. Z4)",
       "category": "LIBRO_1",
       "categoryLabel": "Libro Primero (Lecc. 1–60)",
       "categoryShort": "Libro I",
       "bookId": "libro1_p1",
       "timeSig": "3/4",
-      "bpm": 90,
+      "bpm": 78,
       "bars": 8,
-      "scorePdf": "files/partituras_pdf/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_score.pdf?v=faa4adac",
-      "mscz": "files/musescore/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.mscz?v=41daf55e",
-      "musicxml": "files/fuentes/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.musicxml?v=3d4c0e4d",
-      "ly": "files/fuentes/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.ly?v=8c6edd43",
+      "scorePdf": "files/partituras_pdf/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_score.pdf?v=deca5edb",
+      "mscz": "files/musescore/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.mscz?v=fad1cad8",
+      "musicxml": "files/fuentes/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.musicxml?v=ada9b61b",
+      "ly": "files/fuentes/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.ly?v=5d6f1e2e",
       "speeds": [
         {
           "label": "Lento",
           "icon": "🐢",
-          "bpm": 66,
-          "url": "files/audios_mp3/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_lento_66bpm.mp3?v=c3a95c7c",
+          "bpm": 62,
+          "url": "files/audios_mp3/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_lento_62bpm.mp3?v=a1fcd1c8",
           "baseRate": 1.0
         },
         {
           "label": "Medio",
           "icon": "🚶",
-          "bpm": 84,
-          "url": "files/audios_mp3/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_medio_84bpm.mp3?v=e4bc8779",
+          "bpm": 78,
+          "url": "files/audios_mp3/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_medio_78bpm.mp3?v=64bb6455",
           "baseRate": 1.0
         },
         {
           "label": "Objetivo",
           "icon": "🔥",
-          "bpm": 100,
-          "url": "files/audios_mp3/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_objetivo_100bpm.mp3?v=3fec0355",
+          "bpm": 94,
+          "url": "files/audios_mp3/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4_objetivo_94bpm.mp3?v=27e27b24",
           "baseRate": 1.0
         }
       ],
-      "scoreImg": "img/partituras/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.webp?v=9a2389cd"
+      "scoreImg": "img/partituras/L1_Lecc_18_Tonada_del_Alba_Z2_y_Z4.webp?v=2ddfda68"
     },
     {
       "slug": "L1_Lecc_19_Celula_6_8_Apoyo_vs_Acento",
