@@ -25,7 +25,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         \tempo 4 = 76
         \key d \minor
         \time 3/4
-        d4\downbow^\markup { \box \tiny \bold "Z1" }^\markup { \sans \bold \small "Dm (Z1 Bravo)" } a8\downbow f'8-1\upbow d'4-4\downbow | d4\downbow^\markup { \box \tiny \bold "Z2" }^\markup { \sans \bold \small "Gm/D (Z2 Concierto)" } bes8-1\downbow g'8-3\upbow a4\downbow | a,4\downbow^\markup { \box \tiny \bold "Z3" }^\markup { \sans \bold \small "A7 (Z3 Boca)" } cis'8-4\downbow e'8\upbow a4\downbow | d4\downbow^\markup { \box \tiny \bold "Z4 (Eco)" }^\markup { \sans \bold \small "Dm (Z4 Eco)" } a4\downbow d'4-4\downbow | \break bes,4-1\downbow^\markup { \box \tiny \bold "Z4 (Eco)" }^\markup { \sans \bold \small "Bb (Z4 Flauta)" } d8\downbow c'8-4\upbow bes4-2\downbow | g4-4\downbow^\markup { \box \tiny \bold "Z3" }^\markup { \sans \bold \small "Gm (Z3 Cálido)" } bes8-1\downbow e'8\upbow g'4-3\downbow | a,4\downbow^\markup { \box \tiny \bold "Z2" }^\markup { \sans \bold \small "A7 (Z2 → Z1)" } cis'8-4\downbow e'8\upbow cis4-4\downbow^\markup { \box \tiny \bold "Z1" } | d4\downbow^\markup { \box \tiny \bold "Z2" }^\markup { \sans \bold \small "Dm (Z2 Pleno)" } <a, d a f'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
+        d8\downbow^\markup { \box \tiny \bold "Z1" }^\markup { \sans \bold \small "Dm (Z1 Bravo)" } a4\upbow-> f'8-1\downbow d'4-4\upbow | d8\downbow^\markup { \box \tiny \bold "Z2" }^\markup { \sans \bold \small "Gm/D (Z2 Concierto)" } bes4-1\upbow-> g'8-3\downbow a4\upbow | a,8\downbow^\markup { \box \tiny \bold "Z3" }^\markup { \sans \bold \small "A7 (Z3 Boca)" } cis'4-4\upbow-> e'8\downbow a4\upbow | d4\downbow^\markup { \box \tiny \bold "Z4 (Eco)" }^\markup { \sans \bold \small "Dm (Z4 Eco)" } a4\downbow d'4-4\downbow | \break bes,8-1\downbow^\markup { \box \tiny \bold "Z4 (Eco)" }^\markup { \sans \bold \small "Bb (Z4 Flauta)" } d4\upbow-> c'8-3\downbow bes4-1\upbow | g8-4\downbow^\markup { \box \tiny \bold "Z3" }^\markup { \sans \bold \small "Gm (Z3 Cálido)" } bes4-1\upbow-> e'8\downbow g'4-3\upbow | a,8\downbow^\markup { \box \tiny \bold "Z2" }^\markup { \sans \bold \small "A7 (Z2 → Z1)" } cis'4-4\upbow-> e'8\downbow cis4-4\downbow^\markup { \box \tiny \bold "Z1" } | d4\downbow^\markup { \box \tiny \bold "Z2" }^\markup { \sans \bold \small "Dm (Z2 Pleno)" } <a, d a f'>2_\markup { \halign #0.65 \tiny \italic \bold "P-m-a-c" } | \bar "|."
       }
       \new TabStaff \with {
         stringTunings = #bandolaTuning
@@ -33,7 +33,7 @@ bandolaTuning = \stringTuning <a, d a e'>
         midiInstrument = "acoustic guitar (nylon)"
       } {
         \time 3/4
-        <d\3>4 <a\2>8 <f'\1>8 <d'\2>4 | <d\3>4 <bes\2>8 <g'\1>8 <a\2>4 | <a,\4>4 <cis'\2>8 <e'\1>8 <a\2>4 | <d\3>4 <a\2>4 <d'\2>4 | <bes,\4>4 <d\3>8 <c'\2>8 <bes\2>4 | <g\3>4 <bes\2>8 <e'\1>8 <g'\1>4 | <a,\4>4 <cis'\2>8 <e'\1>8 <cis\4>4 | <d\3>4 <a,\4 d\3 a\2 f'\1>2 | \bar "|."
+        <d\3>8 <a\2>4 <f'\1>8 <d'\2>4 | <d\3>8 <bes\2>4 <g'\1>8 <a\2>4 | <a,\4>8 <cis'\2>4 <e'\1>8 <a\2>4 | <d\3>4 <a\2>4 <d'\2>4 | <bes,\4>8 <d\3>4 <c'\2>8 <bes\2>4 | <g\3>8 <bes\2>4 <e'\1>8 <g'\1>4 | <a,\4>8 <cis'\2>4 <e'\1>8 <cis\4>4 | <d\3>4 <a,\4 d\3 a\2 f'\1>2 | \bar "|."
       }
     >>
     
